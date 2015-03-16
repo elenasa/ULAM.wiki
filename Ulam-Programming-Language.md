@@ -25,21 +25,16 @@ Underscores are treated as a letter. Upper and lower case letters are different.
 
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|  | Types | Control | Preprocess |
-|:--|:--|:--|:--| 
-|as| Atom | break | load |
-|constant| Bits | continue | ulam |
-|element| Bool | else | use |
-|false| Int | goto ||
-|has| Nav | if ||
-|false| Unsigned | return ||
-|is| Unary | while ||
-|native| Void |||
-|true||||
-|typedef||||
-|quark||||
-|union||||
-
+| Keys | Types | Control | Preprocess | Conditional | Values |
+|:--|:--|:--|:--| :--| :-- |
+|constant| Atom | break | load | as | false |
+|element| Bits | continue | ulam | has | self |
+|native| Bool | else | use | is | true |
+|typedef| Int | _goto_ |||u|
+|quark| _Nav_ | if |||
+|union| Unsigned | return |||
+|| Unary | while |||
+|| Void ||||
 
 
 
