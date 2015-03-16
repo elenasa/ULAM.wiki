@@ -25,7 +25,7 @@ Underscores are treated as a letter. Upper and lower case letters are different.
 
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-| Leading | Types | Control | Preprocess | Conditional | Values | Functions |
+| Initial | Types | Control | Preprocess | Conditional | Values | Methods |
 |:--|:--|:--|:--| :--| :-- | :--|
 |constant| Atom | break | load | as | false | aref|
 |element| Bits | continue | ulam | has | maxof | aset|
@@ -55,6 +55,22 @@ Named constants are preceded by the keyword `constant`.
 Identifiers, or names, refer to a variety of things: functions, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object, also called a variable. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
+
+#### Storage Class
+
+For indefinite scalability, the only persistent data memory is a spatial grid of *Atom* storage; there is no dedicated heap or randoim-access main membory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
+
+#### Basic Types
+
+There are several fundamental, or primitive, types that can be declared in any width from 1 to 32 bits, except Bool uses only odd widths.
+
+| Ualmtype | Interpretation |
+|:--:| :---:|
+| `Unary`(_k_) | Base 1 (population count) |
+| `Unsigned`(_k_) | Base 2 positional |
+| `Int`(_k_) | Two's complement base 2 | 
+| `Bool`(_k_) | Boolean (majority of pop. count) |
+| `Bits`(_k_) | Uninterpreted bit values |
 
 
 
