@@ -25,16 +25,16 @@ Underscores are treated as a letter. Upper and lower case letters are different.
 
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-| Initial | Types | Control | Preprocess | Conditional | Values | Methods |
-|:--|:--|:--|:--| :--| :-- | :--|
-|constant| Atom | break | load | as | false | aref|
-|element| Bits | continue | ulam | has | maxof | aset|
-|typedef| Bool | else | use | is | minof | behave |
-|quark| Int | _goto_ |||self| native |
-|union| _Nav_ | if |||sizeof| test |
-|| Unsigned | return |||true|toInt|
-|| Unary | while |||||
-|| Void |||||
+| Derived Types | Primitive Types | Control | Pre-process | Conditional | Values | 
+|:--|:--|:--|:--| :--| :-- |
+|constant| Atom | break | load | as | false |
+|element| Bits | continue | ulam | has | maxof | 
+|typedef| Bool | else | use | is | minof |
+|quark| Int | for |||self|
+|union| Unsigned | _goto_ |||sizeof| 
+|| Unary | if |||true|
+|native| Void | return ||||
+||  |while|||
 
 Note: Table entries italicized are for internal use only. Also reserved is the three letter sequence,
 `U?_`,  where ? is any lower case letter, used for C++ name mangling by the _ulam_ compiler.
