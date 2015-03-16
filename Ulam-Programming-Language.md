@@ -6,3 +6,6 @@ This manual describes the **ulam** language following the broad outline of the p
 
 ### Lexical Conventions
 
+A program consists of one or more files with the `.ulam` suffix. It is translated in several phases, the low-level lexical transformation carrys out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+
+
