@@ -31,8 +31,8 @@ The following identifiers are reserved for use as keywords and may not be used o
 |element| Bits | continue | ulam | has | maxof | aset|
 |typedef| Bool | else | use | is | minof | behave |
 |quark| Int | _goto_ |||self| native |
-|union| _Nav_ | if |||sizeof| toInt |
-|| Unsigned | return |||true||
+|union| _Nav_ | if |||sizeof| test |
+|| Unsigned | return |||true|toInt|
 || Unary | while |||||
 || Void |||||
 
@@ -52,19 +52,19 @@ Named constants are preceded by the keyword `constant`.
 
 #### Meaning of Identifiers
 
-Identifiers, or names, refer to a variety of things: functions, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object, also called a variable. 
+Identifiers, or names, refer to a variety of things: functions, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object is also called a variable. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
 
-#### Storage Class
+#### Storage
 
-For indefinite scalability, the only persistent data memory is a spatial grid of *Atom* storage; there is no dedicated heap or randoim-access main membory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
+For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap or randoim-access main membory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
 
 #### Basic Types
 
 There are several fundamental, or primitive, types that can be declared in any width from 1 to 32 bits, except Bool uses only odd widths.
 
-| Ualmtype | Interpretation |
+| Ulam type | Interpretation |
 |:--:| :---:|
 | `Unary`(_k_) | Base 1 (population count) |
 | `Unsigned`(_k_) | Base 2 positional |
