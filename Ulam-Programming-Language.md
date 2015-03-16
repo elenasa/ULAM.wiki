@@ -36,7 +36,28 @@ The following identifiers are reserved for use as keywords and may not be used o
 || Unary | while |||||
 || Void |||||
 
+Note: Table entries italicized are for internal use only.
 
 ##### Constants
 
-There are several kinds of constants. Each has a data type.
+A subset of the C constants that _ulam_ supports include: integer and boolean. 
+
+An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceeded by `0x` or `0X` (dgiti zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
+
+Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
+
+Named constants are preceded by the keyword `constant`.
+
+#### Syntax Notation
+
+#### Meaning of Identifiers
+
+Identifiers, or names, refer to a variety of things: functions, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object, also called a variable. 
+
+A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
+
+
+
+
+
+
