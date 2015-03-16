@@ -36,7 +36,8 @@ The following identifiers are reserved for use as keywords and may not be used o
 || Unary | while |||||
 || Void |||||
 
-Note: Table entries italicized are for internal use only.
+Note: Table entries italicized are for internal use only. Also reserved is the three letter sequence,
+`U?_`,  where ? is any lower case letter, used for C++ name mangling by the _ulam_ compiler.
 
 ##### Constants
 
@@ -95,7 +96,21 @@ An _object_ is a named region of storage (?); an _lvalue_ is an expression refer
 
 #### Conversions
 
+Many operators cause conversions. The effect is to bring operands into a common type, which is alos the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arthimetic, logical, bitwise operations follow:
 
+#####Arithmetic
+
+Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A Class (i.e. quark) and anything else always goes to signed integer.
+
+#####Logical
+
+All logical operations are performed as Bool. The bitsize is the left operand size if it is a Bool; otherwise the right operand size if it is a Bool;  and, if neither are Bool, the default Bool bit size is used (currently 1-bit).
+
+
+
+
+
+ 
 
 
 
