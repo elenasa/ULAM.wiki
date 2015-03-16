@@ -6,7 +6,7 @@ This manual describes the **ulam** language following the broad outline of the p
 
 #### Lexical Conventions
 
-A program consists of one or more files with the `.ulam` suffix. It is translated in several phases. The low-level lexical transformation carrys out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+A program consists of one or more files with the `.ulam` suffix. It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
 
 ##### Tokens
 
@@ -19,7 +19,7 @@ Two types of comments are supported: traditional C style comments that begin wit
 ##### Identifiers
 
  An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, functions, and classes.
+Underscores are treated as a letter. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and classes.
 
 ##### Keywords
 
@@ -42,7 +42,7 @@ Note: Table entries italicized are for internal use only.
 
 A subset of the C constants that _ulam_ supports include: integer and boolean. 
 
-An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceeded by `0x` or `0X` (dgiti zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
+An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceeded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
@@ -52,15 +52,15 @@ Named constants are preceded by the keyword `constant`.
 
 #### Meaning of Identifiers
 
-Identifiers, or names, refer to a variety of things: functions, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object is also called a variable. 
+Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object is also called a variable. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
 
-#### Storage
+##### Storage
 
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap or randoim-access main membory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
 
-#### Basic Types
+##### Basic Types
 
 There are several fundamental, or primitive, types that can be declared in any width from 1 to 32 bits, except Bool uses only odd widths.
 
@@ -71,6 +71,30 @@ There are several fundamental, or primitive, types that can be declared in any w
 | `Int`(_k_) | Two's complement base 2 | 
 | `Bool`(_k_) | Boolean (majority of pop. count) |
 | `Bits`(_k_) | Uninterpreted bit values |
+| `Void` | Empty set of values |
+
+##### Derived Types
+
+Derived types are constructed from the fundamental types as follows:
+  - _arrays_ of objects of a given type;
+  - _functions_ returning objects of a given type; declared as class members only;
+  - _structures_ containing a sequence of objects of various types;
+  - _unions_ a quark capable of containing any one of several objects of various types.
+
+##### Type Qualifiers
+
+_ulam_ has two qualifiers that change the space required by an object:
+
+An **element parameter**, indicated by the keyword `element` preceding a declared object is similar to the `static` keyword in C, and has a zero cost in space to the element class it belongs.
+
+The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class it belongs.
+
+#### Objects and Lvalues
+
+An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an lvalue expression. Each operator specifies whether it expects lvalue operands and whether it yields an lvalue. 
+
+#### Conversions
+
 
 
 
