@@ -19,7 +19,7 @@ Two types of comments are supported: traditional C style comments that begin wit
 ##### Identifiers
 
  An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and classes.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and classes.
 
 ##### Keywords
 
