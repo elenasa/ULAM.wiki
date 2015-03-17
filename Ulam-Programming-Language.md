@@ -113,11 +113,13 @@ Same as arithmetic rules.
 
 #####Shift
 
-All shift operations are performed as the lefthand side type.
+All shift operations are performed as the type of the lefthand side.
 
 #####Bitwise
 
-When both operands are the same type, the type is maintained; otherwise they are converted to `Bits`.
+When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to `Bits`.
+
+
 
 
 
