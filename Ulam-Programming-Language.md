@@ -76,7 +76,7 @@ There are several fundamental, or primitive, types that can be declared in any w
 
 ##### Derived Types
 
-Derived types are constructed from the fundamental types as follows:
+Derived types are constructed from the primitive types as follows:
   - _arrays_ of objects of a given type;
   - _functions_ returning objects of a given type; declared as class members only;
   - _structures_ containing a sequence of objects of various types;
@@ -84,9 +84,9 @@ Derived types are constructed from the fundamental types as follows:
 
 ##### Type Qualifiers
 
-_ulam_ has two qualifiers that change the space required by an object:
+_ulam_ has two qualifiers that reduce the space requirements of an object:
 
-An **element parameter**, indicated by the keyword `element` preceding a declared object is similar to the `static` keyword in C, and has a zero cost in space to the element class it belongs.
+An **element parameter**, indicated by the keyword `element` preceding a declared object, is similar to the `static` keyword in C, and has a zero cost in space to the element class it belongs.
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class it belongs.
 
@@ -95,16 +95,30 @@ The **constant** keyword preceding a declared object with a value, announces its
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an lvalue expression. Each operator specifies whether it expects lvalue operands and whether it yields an lvalue. 
 
 #### Conversions
-
-Many operators cause conversions. The effect is to bring operands into a common type, which is alos the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arthimetic, logical, bitwise operations follow:
+'
+/
+Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations follow:
 
 #####Arithmetic
 
-Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A Class (i.e. quark) and anything else always goes to signed integer.
+Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A Class (i.e. quark) along with anything else always goes to Int.
 
 #####Logical
 
-All logical operations are performed as Bool. The bitsize is the left operand size if it is a Bool; otherwise the right operand size if it is a Bool;  and, if neither are Bool, the default Bool bit size is used (currently 1-bit).
+All logical operations are performed as Bool. The bitsize is the left operand size if it is a Bool; otherwise the right operand size if it is a Bool; and, if neither are Bool, the default bitsize is used (currently 1-bit).
+
+#####Comparison
+
+Same as arithmetic rules.
+
+#####Shift
+
+All shift operations are performed as the lefthand side type.
+
+#####Bitwise
+
+When both operands are the same type, the type is maintained; otherwise they are converted to `Bits`.
+
 
 
 
