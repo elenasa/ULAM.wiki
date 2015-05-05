@@ -337,6 +337,9 @@ Pointers are not part of the _ulam_ language.
 When the constant expression is present within square brackets, it must have integral type, and value
 greater than 0. ?  Multi-dimensional arrays are based on a single-dimensional array.
 
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
+
+
 ######Function Declarators
 
 A function with parameters return a type:
@@ -364,6 +367,39 @@ A special keyword, `native`, at the end of a function declaration:
 indicates to the _ulam_ compiler that the C++ code is provided by the programmer
 and does not need to be generated.
 
+######Initialization
+
+When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by =.
+
+`<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
+
+Members of elements or quarks may not be initialized as part of their declaration.
+Arrays cannot be initialized in their declaration at this time.
+
+######Type Names
+
+######Typedef
+
+Declarations whose storage class specifier is `typedef` do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names.
+
+`<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
+
+`<TYPE> := <TYPE_NAME> | <TYPE_NAME> + '(' + <EXPRESSION> + ')'`
+
+`<TYPE_NAME> := <TYPE_TOKEN> | <TYPE_IDENT> | <TYPE_IDENT> + ( '.' + <TYPE_IDENT>)*`
+
+`<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
+
+A _typdedef_ declaration attributes a type to each name among its declarators. Thereafter, each such _typedef_ name is syntactically equivalent to a type specifier keyword for the associated type.
+
+A _typedef_ does not introduce new types, only synonyms for types that could be specified in another way.
+
+Typedef names may be redeclared in an inner scope.
+
+Typedef names may refer to typedefs in another element or quark.
+
+
+######Type Equivalence
 
 
 
@@ -375,6 +411,3 @@ and does not need to be generated.
 
 
 
-
-
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
