@@ -98,8 +98,7 @@ Class parameters are treated as constants (no keyword needed); their values are 
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an lvalue expression. Each operator specifies whether it expects lvalue operands and whether it yields an lvalue. 
 
 #### Conversions
-'
-/
+
 Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations follow. 
 
 #####Arithmetic
@@ -125,13 +124,75 @@ When both operands of a bitwise operation are the same type, the type is maintai
 Furthermore, in _ulam_, arithmetic operations saturate the bitsize of their type. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
 
+####Expressions
 
+The grammar in XXXX incorporates the precedence and associativity of the operators.
 
+#####Primary Expressions
 
+Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in _ulam_. Its type is specified by its declaration. 
 
+#####Postfix Expressions
+
+The operators in postfix expressions group left to right. They currently include: array references, function calls, and structure references.
+
+######Array References
+
+An expression in square brackets is a postfix expression denoting a subscripted array reference.
+    [ expression ]
+
+######Function Calls
+
+A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
+    ( argument-expression-list )
+
+The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
+
+All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ context, and the `self` object.
+
+The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
+
+The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
+######Structure References
+
+A postfix expression followed by a dot followed by an identifier is a postfix expression. The first operand expression must be a class, structure or a union, and the identifier must name a member of the class, structure or union. The value is the named member of the class, structure or union, and its type is the type of the member.
+
+    . identifier
 
 
+######Postfix Incrementation
+
+Postfix incrementation/decrementaiton is unsupported at this time.
+
+#####Unary Operators
+
+Expressions with unary operators group right-to-left.
+
+######Prefix Incrementation
+
+A unary expression preceded by a ++ or -- operator is a unary expression. The operand is incremented (++) or decremented (--) by 1. The value of the expression is the value after the incrementation (decrementation). 
+The operand must be an lvalue; the result is not an lvalue.
 
 
+######Unary Plus Operator
+The operand of the unary + operator muyst have arithmetic type, and the result is the value of the operand.
+
+######Unary Minus Operator
+The operand of the unary - operator muyst have arithmetic type, and the result is the negative of its operand.
+
+######One's Complement Operator
+Is not supported at this time.
+
+######Logical Negation Operator
+
+The operand of the ! operator must have arithmetic type, and the result is 1 is the value of its operand compare equal to 0, and 0 otherwise. The type of the result is Int.
+
+######Sizeof Operator
+
+The sizeof operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When sizeof is applied to an array, the result is the total number of bits in the array, that is, the number of elements  times the size of one element. When applied to a class, structure, or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+
+######Casts
+
+A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a _cast_.  An expression with a cast is not an lvalue.
 
