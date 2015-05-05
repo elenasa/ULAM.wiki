@@ -288,6 +288,8 @@ Expressions that evaluate to a constant are required in several contexts: array 
 
 ####Declarations
 
+The distinction between 'declaration' and 'definition' is considerable in _ulam_.
+
 Declarations specify the interpretation given to each identifier; they do not necessarily reserve storage associated with the identifier. Declarations that reserve storage are called _definitions_. ?
 
 The _typedef_ specifier does not reserve storage. It is an _alias_ for a type.
@@ -329,7 +331,7 @@ Declarations with the same base type may be declared as a list:
 
 ######Pointer Declarators
 
-Pointers are not part of the _ulam_ language.
+Pointers are not visible to the _ulam_ programmer.
 
 
 ######Array Declarators
@@ -390,7 +392,7 @@ Declarations whose storage class specifier is `typedef` do not declare objects; 
 
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
 
-A _typdedef_ declaration attributes a type to each name among its declarators. Thereafter, each such _typedef_ name is syntactically equivalent to a type specifier keyword for the associated type.
+A _typedef_ declaration attributes a type to each name among its declarators. Thereafter, each such _typedef_ name is syntactically equivalent to a type specifier keyword for the associated type.
 
 A _typedef_ does not introduce new types, only synonyms for types that could be specified in another way.
 
@@ -400,6 +402,11 @@ Typedef names may refer to typedefs in another element or quark.
 
 
 ######Type Equivalence
+
+Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
+
+In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
+
 
 
 
