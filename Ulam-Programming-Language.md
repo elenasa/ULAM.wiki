@@ -6,7 +6,13 @@ This manual describes the **ulam** language adhering closely to the broad outlin
 
 #### Lexical Conventions
 
-A program consists of one or more files with the `.ulam` suffix. It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+A program consists of one or more files with the `.ulam` suffix. 
+
+`<LIBRARY> := <PROGRAM_DEF>* + <EOF>`
+
+`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
+
+It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
 
 ##### Tokens
 
@@ -100,7 +106,7 @@ An _object_ is a named region of storage (?); an _lvalue_ is an expression refer
 
 #### Conversions
 
-Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations follow. 
+Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow. 
 
 #####Arithmetic
 
@@ -262,12 +268,113 @@ Logical OR operator guarantees left-to-right evaluation: the first operand is ev
 
 Not currently supported at this time.
 
-####Assignment Expressions
-All assignment expressions group left-to-right.
+#####Assignment Expressions
+All assignment expressions group left-to-right. All require an lvalue as left operand, and the lvalue must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
 
+The type of an assignment expression is that of its left operand,and the value is the value stored in the left operand after the assignment has taken place.
+
 An expression of the form E1 op = E2 is equivalent to E1 = E1 op (E2) except that E1 is evaluated only once.
 
+#####Comma Operator
+
+Is not currently supported, except in contests where comma is given a special meaning, for example, in lists of function arguments and lists of initializers.
+
+#####Constant Expressions
+
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths size, the value of a named constant, element/quark arguments.
 
 
+####Declarations
+
+Declarations specify the interpretation given to each identifier; they do not necessarily reserve storage associated with the identifier. Declarations that reserve storage are called _definitions_. ?
+
+The _typedef_ specifier does not reserve storage. It is an _alias_ for a type.
+
+#####Type Specifiers
+
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 32 bits, with the exception that Bool uses only odd widths. 
+
+Types may also be qualified, to indicate special properties of the objects being declared:
+constant, and element parameter.
+
+#####Element and Quark Declarations
+
+In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters, and must fit in an `Atom`. 
+
+`<ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>`
+
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), and shall occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum size member; and, all members begin at the same offset 0.
+
+`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + <CLASS_BLOCK>`
+
+#####Enumerations
+
+Are not currently supported except as named constants.
+
+#####Declarators
+
+A declaration has the form "T D," where T is a type and D is a declarator.
+
+`<DECL> := <TYPE> + <VAR_DECLS>`
+
+`<VAR_DECL> := <LVAL_EXPRESSION>`
+
+Declarations with the same base type may be declared as a list:
+
+`<VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>`
+
+
+
+######Pointer Declarators
+
+Pointers are not part of the _ulam_ language.
+
+
+######Array Declarators
+
+When the constant expression is present within square brackets, it must have integral type, and value
+greater than 0. ?  Multi-dimensional arrays are based on a single-dimensional array.
+
+######Function Declarators
+
+A function with parameters return a type:
+
+`<FUNC_DECL> := <TYPE> + <IDENT> + '(' + <FUNC_PARAM_DECLS> + ')'`
+
+where the parameter list 
+
+`<FUNC_PARAMS> := <FUNC_PARAM> | <FUNC_PARAM> + ',' + <FUNC_PARAMS> `
+
+specifies the types of the parameters:
+
+`<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
+
+including the no parameters case:
+
+`<FUNC_PARAM_DECLS> := 0 | '...' | <FUNC_PARAMS> | <FUNC_PARAMS> + ',' + '...'`
+
+If the parameter type list ends with an ellipsis "...", the the function may accept more arugments than the number of parameters explicitly described.
+
+A special keyword, `native`, at the end of a function declaration:
+
+`<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
+
+indicates to the _ulam_ compiler that the C++ code is provided by the programmer
+and does not need to be generated.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
