@@ -2,7 +2,7 @@
 
 #### Introduction
 
-This manual describes the **ulam** language following the broad outline of the proposed C language standard submitted 31 October 1988. Whenever possible, it addresses the same points of interest.
+This manual describes the **ulam** language adhering closely to the broad outline of the proposed C language standard submitted 31 October 1988. Whenever possible, it addresses the same points of interest.
 
 #### Lexical Conventions
 
@@ -79,20 +79,20 @@ There are several fundamental, or primitive, types that can be declared in width
 
 Derived types are constructed from the primitive types as follows:
   - _arrays_ of objects of a given type;
-  - _functions_ returning objects of a given type; declared as class members only;
-  - _class_ containing a sequence of objects of various types, called `element`;
-  - _structures_ containing a sequence of objects of various types, called `quark`;
+  - _functions_ returning objects of a given type; declared as class (or structure) members only;
+  - _element_ a class containing a sequence of objects of various types;
+  - _quark_ a structure containing a sequence of objects of various types;
   - _unions_ a quark capable of containing any one of several objects of various types.
 
 ##### Type Qualifiers
 
 _ulam_ has two qualifiers that reduce the space requirements of an object:
 
-An **element parameter**, indicated by the keyword `element` preceding a declared object, is similar to the `static` keyword in C, and has a zero cost in space to the element class it belongs.
+An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
 
-The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class it belongs.
+The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class or structure it belongs.
 
-Class parameters are treated as constants (no keyword needed); their values are specified per instance and maybe influence the overall size of their object.
+Class parameters, like `template parameters` in C, are treated as constants (no keyword needed); their values are specified per instance and maybe influence the overall size of their object.
 
 #### Objects and Lvalues
 
@@ -135,18 +135,16 @@ Primary expressions are identifiers, constants, or expressions in parentheses. S
 
 #####Postfix Expressions
 
-The operators in postfix expressions group left to right. They currently include: array references, function calls, and structure references.
+The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element or quark.
 
 ######Array References
 
-An expression in square brackets is a postfix expression denoting a subscripted array reference.
-    [ expression ]
+An lval expression in square brackets is a postfix expression denoting a subscripted array reference.
+`<IDENT> + '[' + <EXPRESSION> + ']'`
 
 ######Function Calls
 
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
-    ( argument-expression-list )
-
 
 `<FUNC_CALL> := <IDENT> + '(' + <ARGS> + ')'`
 
@@ -162,12 +160,11 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-######Structure References
+######Member Select Expression
 
-A postfix expression followed by a dot followed by an identifier is a postfix expression. The first operand expression must be a class, structure or a union, and the identifier must name a member of the class, structure or union. The value is the named member of the class, structure or union, and its type is the type of the member.
+A postfix expression followed by a dot followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
 
-    . identifier
-
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
 ######Postfix Incrementation
 
@@ -177,13 +174,15 @@ Postfix incrementation/decrementation is unsupported at this time.
 
 Expressions with unary operators group right-to-left.
 
+`<UNOP> := '-' | '+' | '!' | <CAST>`
+
 ######Prefix Incrementation
 
 A unary expression preceded by a ++ or -- operator is a unary expression. The operand is incremented (++) or decremented (--) by 1. The value of the expression is the value after the incrementation (decrementation). 
 The operand must be an lvalue; the result is not an lvalue.
 
 ######Unary Plus Operator
-The operand of the unary + operator muyst have an arithmetic type, and the result is the value of the operand.
+The operand of the unary + operator must have an arithmetic type, and the result is the value of the operand.
 
 ######Unary Minus Operator
 The operand of the unary - operator must have an arithmetic type, and the result is the negative of its operand.
