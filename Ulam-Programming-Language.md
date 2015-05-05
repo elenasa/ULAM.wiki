@@ -140,6 +140,7 @@ The operators in postfix expressions group left to right. They currently include
 ######Array References
 
 An lval expression in square brackets is a postfix expression denoting a subscripted array reference.
+
 `<IDENT> + '[' + <EXPRESSION> + ']'`
 
 ######Function Calls
@@ -188,22 +189,85 @@ The operand of the unary + operator must have an arithmetic type, and the result
 The operand of the unary - operator must have an arithmetic type, and the result is the negative of its operand.
 
 ######One's Complement Operator
-Is not supported at this time.
+Is not currently supported at this time.
 
 ######Logical Negation Operator
 
 The operand of the ! operator must have arithmetic type, and the result is 1 if the value of its operand compares equal to 0, and 0 otherwise. The type of the result is Int.
 
-######Casts
+#####Casts
 
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a _cast_.  An expression with a cast is not an lvalue.
 
-######Of Operators
+#####Of Operators
 
 The _sizeof_ operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When sizeof is applied to an array, the result is the total number of bits in the array, that is, the number of elements  times the size of one element. When applied to a class, structure, or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
 
 The _minof_ operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
 
 The _maxof_ operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
+
+
+#####Multiplicative Operators
+
+The multiplicative operators group from left-to-right.  The operands of * and / must have arithmetic type; the operands of % must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
+
+`<MULOP> := '*' | '/' | '%'`
+
+#####Additive Operators
+
+The additive operators group from left-to-right. 
+
+`<ADDOP> := '+' | '-'`
+
+#####Shift Operators
+
+The shift operators group from left-to-right. Each operand must be integral, and is subject to integral promotion.
+
+`<SHIFTOP> := '<<' | '>>'`
+
+In _ulam_, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
+
+#####Relational Operators
+
+The relational operators group left-to-right.
+
+`<COMPOP> := '<' | '>' | '<=' | '>='`
+
+The result is 0 if the specified relation is false and 1 if it is true. The type of the result is Bool (1-bit).
+
+#####Equality Operators
+
+`<EQOP> := '==' | '!='`
+
+The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a < b == c<d is 1 whenever a<b and c<d have the same truth-value.)
+
+#####Bitwise Operators
+
+Bitwise operators apply only to integral operands.
+
+`<BITOP> := '&' | '|' | '^'`
+
+#####Logical Operators
+
+Logical operators group left-to-right. The result is Bool.
+
+`<LOGICALOP> := '&&' | '||'`
+
+Logical AND operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is true, the right operand is evaluated.  The expression's value is true iff both operands are true. The result is Bool.
+
+Logical OR operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is 0, the expression takes the value of the second operand; otherwise the expression takes the value of the first operand without evaluating the second.
+
+#####Conditional Operator
+
+Not currently supported at this time.
+
+####Assignment Expressions
+All assignment expressions group left-to-right.
+
+`<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
+
+An expression of the form E1 op = E2 is equivalent to E1 = E1 op (E2) except that E1 is evaluated only once.
+
 
 
