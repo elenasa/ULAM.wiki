@@ -80,6 +80,7 @@ There are several fundamental, or primitive, types that can be declared in width
 Derived types are constructed from the primitive types as follows:
   - _arrays_ of objects of a given type;
   - _functions_ returning objects of a given type; declared as class members only;
+  - _class_ containing a sequence of objects of various types, called `element`;
   - _structures_ containing a sequence of objects of various types, called `quark`;
   - _unions_ a quark capable of containing any one of several objects of various types.
 
@@ -126,7 +127,7 @@ Furthermore, in _ulam_, arithmetic operations saturate the bitsize of their type
 
 ####Expressions
 
-The grammar in XXXX incorporates the precedence and associativity of the operators.
+The grammar in Section XXXX incorporates the precedence and associativity of the operators.
 
 #####Primary Expressions
 
@@ -146,6 +147,13 @@ An expression in square brackets is a postfix expression denoting a subscripted 
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
     ( argument-expression-list )
 
+
+`<FUNC_CALL> := <IDENT> + '(' + <ARGS> + ')'`
+
+`<ARGS> := 0 | <ARG> | <ARG> + ',' + <ARGS>`
+
+`<ARG>  := <ASSIGN_EXPRESSION>`
+
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
 All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ context, and the `self` object.
@@ -163,7 +171,7 @@ A postfix expression followed by a dot followed by an identifier is a postfix ex
 
 ######Postfix Incrementation
 
-Postfix incrementation/decrementaiton is unsupported at this time.
+Postfix incrementation/decrementation is unsupported at this time.
 
 #####Unary Operators
 
@@ -174,25 +182,29 @@ Expressions with unary operators group right-to-left.
 A unary expression preceded by a ++ or -- operator is a unary expression. The operand is incremented (++) or decremented (--) by 1. The value of the expression is the value after the incrementation (decrementation). 
 The operand must be an lvalue; the result is not an lvalue.
 
-
 ######Unary Plus Operator
-The operand of the unary + operator muyst have arithmetic type, and the result is the value of the operand.
+The operand of the unary + operator muyst have an arithmetic type, and the result is the value of the operand.
 
 ######Unary Minus Operator
-The operand of the unary - operator muyst have arithmetic type, and the result is the negative of its operand.
+The operand of the unary - operator must have an arithmetic type, and the result is the negative of its operand.
 
 ######One's Complement Operator
 Is not supported at this time.
 
 ######Logical Negation Operator
 
-The operand of the ! operator must have arithmetic type, and the result is 1 is the value of its operand compare equal to 0, and 0 otherwise. The type of the result is Int.
-
-######Sizeof Operator
-
-The sizeof operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When sizeof is applied to an array, the result is the total number of bits in the array, that is, the number of elements  times the size of one element. When applied to a class, structure, or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+The operand of the ! operator must have arithmetic type, and the result is 1 if the value of its operand compares equal to 0, and 0 otherwise. The type of the result is Int.
 
 ######Casts
 
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a _cast_.  An expression with a cast is not an lvalue.
+
+######Of Operators
+
+The _sizeof_ operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When sizeof is applied to an array, the result is the total number of bits in the array, that is, the number of elements  times the size of one element. When applied to a class, structure, or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+
+The _minof_ operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
+
+The _maxof_ operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
+
 
