@@ -29,7 +29,6 @@ An _identifier_ is a sequence of letters and digits where the first character mu
 Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and class instances. Strings are not supported at this time.
 
 ##### Keywords
-
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
 | Derived Types | Primitive Types | Control | Pre-process | Conditional | Values | 
@@ -91,7 +90,7 @@ The **constant** keyword preceding a declared object with a value, announces its
 
 **Class parameters**, like `template parameters` in C, are treated as named constants (no keyword); their values are specified per instance and maybe influence the overall size of their object.
 
-#### Objects and Lvalues
+####Objects and Lvalues
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 ####Conversions
@@ -178,7 +177,6 @@ The operand of the `!` operator must have arithmetic type, and the result is 1 i
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an `lvalue`.
 
 #####Testing Operators
-
 **ulam** has two new built-in testing operators, **is** and **has**. Their type is Bool.
  
 `<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
@@ -196,42 +194,43 @@ The **minof** operator yields the least possible value of the type of its operan
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
 
-#####Multiplicative Operators
+#####Binary Operators
+
+######Multiplicative Operators
 The multiplicative operators group from left-to-right.  The operands of `*` and `/` must have arithmetic type; the operands of `%` must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
 `<MULOP> := '*' | '/' | '%'`
 
-#####Additive Operators
+######Additive Operators
 The additive operators group from left-to-right. 
 
 `<ADDOP> := '+' | '-'`
 
-#####Shift Operators
+######Shift Operators
 The shift operators group from left-to-right. Each operand must be integral?, and is subject to integral promotion.
 
 `<SHIFTOP> := '<<' | '>>'`
 
 In **ulam**, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
 
-#####Relational Operators
+######Relational Operators
 The relational operators group left-to-right.
 
 `<COMPOP> := '<' | '>' | '<=' | '>='`
 
 The result is 0 if the specified relation is `false` and 1 if it is `true`. The type of the result is Bool (1-bit).
 
-#####Equality Operators
+######Equality Operators
+The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a < b == c<d is 1 whenever a<b and c<d have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
-The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a < b == c<d is 1 whenever a<b and c<d have the same truth-value.)
-
-#####Bitwise Operators
+######Bitwise Operators
 Bitwise operators apply only to integral? operands.
 
 `<BITOP> := '&' | '|' | '^'`
 
-#####Logical Operators
+######Logical Operators
 Logical operators group left-to-right. The result is Bool.
 
 `<LOGICALOP> := '&&' | '||'`
@@ -242,6 +241,9 @@ Logical OR operator guarantees left-to-right evaluation: the first operand is ev
 
 #####Conditional Operator
 The conditional operator is not currently supported at this time.
+
+#####Comma Operator
+Is not currently supported, except in contexts where comma is given a special meaning, for example, in lists of function arguments and lists of initializers.
 
 #####Conditional Expression
 The conditional expression is used in Control Statements to determine the flow of execution. The type is Bool.
@@ -260,9 +262,6 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 The type of an assignment expression is that of its left operand,and the value is the value stored in the left operand after the assignment has taken place.
 
 An expression of the form E1 op = E2 is equivalent to E1 = E1 op (E2) except that E1 is evaluated only once.
-
-#####Comma Operator
-Is not currently supported, except in contests where comma is given a special meaning, for example, in lists of function arguments and lists of initializers.
 
 #####Constant Expressions
 Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths size, the value of a named constant, element/quark arguments.
@@ -374,20 +373,20 @@ In **ulam**, a type is uniquely defined by its: base type, bit size, and array s
 
 An element, quark, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
 
-#####Statements
+####Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
 
-######Labeled Statements
-The **ulam** programmer has no labeled statements.
+#####Labeled Statements
+The **ulam** has only internally labeled statements generated for control statements.
 
-######Expression Statement
+#####Expression Statement
 Most statements are expression statements, and end in a ;.
 
 `<STATEMENT> := <SIMPLE_STATEMENT> | <CONTROL_STATEMENT> | <BLOCK>`
 
 Most expression statements are assignments or function calls. All side effects from the expression are completed before the next statement is executed. If the expression is missing, the construction is called a null statements; it is often used to supply an empty body to an iteration statement.
 
-######Block
+#####Block
 So that several statements can be used where one is expected, the compound statement called a **block** is provided. 
 
 `<BLOCK> := '{' + <STATEMENTS> + '}'`
@@ -396,7 +395,7 @@ So that several statements can be used where one is expected, the compound state
 
 The body of a function definition is a compound statement. As in C, if an identifier in the declaration-list was in scope outside the block, the outer declaration is suspended within the block, after which it resumes its force. An identifier may be declared only once in the same block.
 
-######Control Statement
+#####Control Statement
 Control statements choose one of several flows of control.
 
 `<CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | <BREAK_STATEMENT> 
@@ -412,6 +411,7 @@ The **else** ambiguity is resolved by connecting an `else` with the last encount
 
 The **switch** statement is not supported at this time.
 
+######Iteration Statements
 The iteration statements, **while** and **for**, specify looping. The **do** statement is not supported at this time.
 
 In the **while** statement, the body is executed repeatedly so long as the value of its conditional expression remains `true`.
@@ -436,6 +436,7 @@ If the body does not contain **continue** statement, it is equivalent to a parse
 
 Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing a non-zero constant. ?
 
+#######Jump Statements
 The following jump statements transfer control unconditionally.
 
 The **goto** statement, is used internally only by the **ulam** compiler, and is not available to the **ulam** programmer.
@@ -454,6 +455,7 @@ Simple statements end in a `;`. Most statements are simple statements.
 `<SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | <ASSIGN_EXPRESSION>
                           | <RETURN_STATEMENT> ) + ';'`
 
+#######Decl Statement
 A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, and not to element or quark data members, class parameters, or function parameters.
 
 `<STATEMENT_DECL> := <TYPE> + <VAR_STATEMENT_DECLS>`
@@ -462,6 +464,7 @@ A **decl** statement allows the programmer to declare a list of variables with t
 
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
+######TYpedef Statement
 A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
@@ -472,16 +475,17 @@ A **typedef** statement defines an identifier that names a type. It does not int
 
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
 
-
+######Named Constant Statements
 Named constants are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
-
+######Return Statement
 A function returns to its caller by the **return** statement. When **return** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
+####Definitions
 
 
 
