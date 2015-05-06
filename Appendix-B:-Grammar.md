@@ -5,10 +5,11 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>
     <QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + <CLASS_BLOCK>
     <CLASS_BLOCK> := '{' + <DATA_MEMBERS> + '}'
-    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' |  
+    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | 
                       <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*
 
-    <TYPE_TOKEN> := 'Int' | 'Unsigned' | 'Bool' | 'Unary' | 'Bits' | 'Atom' | 'Void'
+    <TYPE_TOKEN> := 'Int' | 'Unsigned' | 'Bool' | 'Unary' | 'Bits' |
+                    'Atom' | 'Void'
     <TYPE_NAME> := <TYPE_TOKEN> | <TYPE_IDENT> | <TYPE_IDENT> + ( '.' +
                    <TYPE_IDENT>)*
     <TYPE> := <TYPE_NAME> | <TYPE_NAME> + '(' + <EXPRESSION> + ')'
@@ -36,12 +37,12 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <STATEMENTS> := 0 | <STATEMENT> + <STATEMENTS>
     <STATEMENT> := <SIMPLE_STATEMENT> | <CONTROL_STATEMENT> | <BLOCK>
 
-    <CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | 
+    <CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> |
                            <BREAK_STATEMENT> | <CONTINUE_STATEMENT>
-    <IF_STATEMENT> := 'if' + '(' + <CONDITIONAL_EXPRESSION> + ') + <STATEMENT> + 
+    <IF_STATEMENT> := 'if' + '(' + <CONDITIONAL_EXPRESSION> + ') + <STATEMENT> +
                       <OPT_ELSE_STATEMENT>
     <OPT_ELSE_STATEMENT> := 0 | 'else' + <STATEMENT>
-    <WHILE_STATEMENT> := 'while' + '(' + <CONDITIONAL_EXPRESSION> + ')' + 
+    <WHILE_STATEMENT> := 'while' + '(' + <CONDITIONAL_EXPRESSION> + ')' +
                           <STATEMENT>
 
      => equiv to a parse tree shaped like: 
@@ -62,32 +63,33 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>
     <SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>
 
-    <SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | 
+    <SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> |
                           <ASSIGN_EXPRESSION> | <RETURN_STATEMENT> ) + ';'
 
     <RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)
 
-    <ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + 
+    <ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> +
                            <ASSIGN_EXPRESSION>
     <ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='
 
     <LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'
-    <IDENT_EXPRESSION> := <LVAL_EXPRESSION> | <MEMBER_SELECT_EXPRESSION> | <FUNC_CALL>
-    <MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + 
-                                   ( <IDENT_EXPRESSION> | <OF_CONSTANT> )
+    <IDENT_EXPRESSION> := <LVAL_EXPRESSION> | <MEMBER_SELECT_EXPRESSION> | 
+                          <FUNC_CALL>
+    <MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' +
+                                  ( <IDENT_EXPRESSION> | <OF_CONSTANT> )
     <FUNC_CALL> := <IDENT> + '(' + <ARGS> + ')'
     <ARGS> := 0 | <ARG> | <ARG> + ',' + <ARGS>
     <ARG>  := <ASSIGN_EXPRESSION>
-    <EXPRESSION> := <LOGICAL_EXPRESSION> | <EXPRESSION> + <LOGICALOP> + 
+    <EXPRESSION> := <LOGICAL_EXPRESSION> | <EXPRESSION> + <LOGICALOP> +
                     <LOGICAL_EXPRESSION>
     <LOGICALOP> := '&&' | '||'
-    <LOGICAL_EXPRESSION> := <BIT_EXPRESSION> | <LOGICAL_EXPRESSION> + <BITOP> + 
+    <LOGICAL_EXPRESSION> := <BIT_EXPRESSION> | <LOGICAL_EXPRESSION> + <BITOP> +
                             <BIT_EXPRESSION>
     <BITOP> := '&' | '|' | '^'
-    <BIT_EXPRESSION> := <EQ_EXPRESSION> | <BIT_EXPRESSION> + <EQOP> + 
+    <BIT_EXPRESSION> := <EQ_EXPRESSION> | <BIT_EXPRESSION> + <EQOP> +
                         <EQ_EXPRESSION>
     <EQOP> := '==' | '!='
-    <EQ_EXPRESSION> := <COMPARE_EXPRESSION> | <EQ_EXPRESSION> + <COMPOP> + 
+    <EQ_EXPRESSION> := <COMPARE_EXPRESSION> | <EQ_EXPRESSION> + <COMPOP> +
                        <COMPARE_EXPRESSION>
     <COMPOP> := '<' | '>' | '<=' | '>='
     <COMPARE_EXPRESSION> := <SHIFT_EXPRESSION> | <COMPARE_EXPRESSION> + <SHIFTOP> +
@@ -97,9 +99,9 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <ADDOP> := '+' | '-'
     <TERM> := <FACTOR> | <TERM> + <MULOP> + <FACTOR>
     <MULOP> := '*' | '/' | '%'
-    <FACTOR> := <IDENT_EXPRESSION> | <NUMBER> | '(' + <ASSIGN_EXPRESSION> + ')' | 
+    <FACTOR> := <IDENT_EXPRESSION> | <NUMBER> | '(' + <ASSIGN_EXPRESSION> + ')' |
                 <UNOP_EXPRESSION> | <OF_EXPRESSION>
-    <UNOP_EXPRESSION> := <UNOP> + <FACTOR> | <IDENT_EXPRESSION> + ('is' | 'has') + 
+    <UNOP_EXPRESSION> := <UNOP> + <FACTOR> | <IDENT_EXPRESSION> + ('is' | 'has') +
                          <TYPE_IDENT> | <LVAL_UNOP> + <LVAL_EXPRESSION>
     <UNOP> := '-' | '+' | '!' | <CAST>
     <CAST> := '(' + <TYPE> + ')'
