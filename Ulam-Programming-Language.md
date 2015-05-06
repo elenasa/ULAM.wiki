@@ -84,29 +84,29 @@ There are several fundamental, or primitive, types that can be declared in width
 ##### Derived Types
 
 Derived types are constructed from the primitive types as follows:
-  - _arrays_ of objects of a given type;
-  - _functions_ returning objects of a given type; declared as class (or structure) members only;
-  - _element_ a class containing a sequence of objects of various types;
-  - _quark_ a structure containing a sequence of objects of various types;
-  - _unions_ a quark capable of containing any one of several objects of various types.
+  - **arrays** of objects of a given type;
+  - **functions**, returning objects of a given type; declared as class (or structure) members only;
+  - **element**, a class containing a sequence of objects of various types;
+  - **quark**, a structure containing a sequence of objects of various types;
+  - **unions**, a quark capable of containing any one of several objects of various types.
 
 ##### Type Qualifiers
 
-_ulam_ has two qualifiers that reduce the space requirements of an object:
+**ulam** has two qualifiers that reduce the space requirements of an object:
 
 An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class or structure it belongs.
 
-Class parameters, like `template parameters` in C, are treated as constants (no keyword needed); their values are specified per instance and maybe influence the overall size of their object.
+Class parameters, like `template parameters` in C, are treated as named constants (no keyword); their values are specified per instance and maybe influence the overall size of their object.
 
 #### Objects and Lvalues
 
-An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an lvalue expression. Each operator specifies whether it expects lvalue operands and whether it yields an lvalue. 
+An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 #### Conversions
 
-Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow. 
+Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in **ulam** follow. 
 
 #####Arithmetic
 
@@ -128,7 +128,7 @@ All shift operations are performed as the type of the lefthand side.
 
 When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to `Bits`.
 
-Furthermore, in _ulam_, arithmetic operations saturate the bitsize of their type. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
+Furthermore, in **ulam**, arithmetic operations saturate the bitsize of their type. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
 
 ####Expressions
@@ -137,7 +137,7 @@ The grammar in Section XXXX incorporates the precedence and associativity of the
 
 #####Primary Expressions
 
-Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in _ulam_. Its type is specified by its declaration. 
+Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in **ulam**. Its type is specified by its declaration. 
 
 #####Postfix Expressions
 
@@ -145,7 +145,7 @@ The operators in postfix expressions group left to right. They currently include
 
 ######Array References
 
-An lval expression in square brackets is a postfix expression denoting a subscripted array reference.
+An `lvalue` expression in square brackets is a postfix expression denoting a subscripted array reference.
 
 `<IDENT> + '[' + <EXPRESSION> + ']'`
 
@@ -161,7 +161,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ context, and the `self` object.
+All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the **ulam** context, and the **self** object.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
 
@@ -185,38 +185,38 @@ Expressions with unary operators group right-to-left.
 
 ######Prefix Incrementation
 
-A unary expression preceded by a ++ or -- operator is a unary expression. The operand is incremented (++) or decremented (--) by 1. The value of the expression is the value after the incrementation (decrementation). 
-The operand must be an lvalue; the result is not an lvalue.
+A unary expression preceded by a `++` or `--` operator is a unary expression. The operand is incremented (++) or decremented (--) by 1. The value of the expression is the value after the incrementation (decrementation). 
+The operand must be an `lvalue`; the result is not an `lvalue`.
 
 ######Unary Plus Operator
-The operand of the unary + operator must have an arithmetic type, and the result is the value of the operand.
+The operand of the unary `+` operator must have an arithmetic type, and the result is the value of the operand.
 
 ######Unary Minus Operator
-The operand of the unary - operator must have an arithmetic type, and the result is the negative of its operand.
+The operand of the unary `-` operator must have an arithmetic type, and the result is the negative of its operand.
 
 ######One's Complement Operator
 Is not currently supported at this time.
 
 ######Logical Negation Operator
 
-The operand of the ! operator must have arithmetic type, and the result is 1 if the value of its operand compares equal to 0, and 0 otherwise. The type of the result is Int.
+The operand of the `!` operator must have arithmetic type, and the result is 1 if the value of its operand compares equal to 0, and 0 otherwise. The type of the result is Int.
 
 #####Casts
 
-A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a _cast_.  An expression with a cast is not an lvalue.
+A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an `lvalue`.
 
 #####Of Operators
 
-The _sizeof_ operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When sizeof is applied to an array, the result is the total number of bits in the array, that is, the number of elements  times the size of one element. When applied to a class, structure, or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When `sizeof` is applied to an array, the result is the total number of bits in the array, that is, the number of elements times the size of one element. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
 
-The _minof_ operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
 
-The _maxof_ operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
 
 
 #####Multiplicative Operators
 
-The multiplicative operators group from left-to-right.  The operands of * and / must have arithmetic type; the operands of % must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
+The multiplicative operators group from left-to-right.  The operands of `*` and `/` must have arithmetic type; the operands of `%` must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
 `<MULOP> := '*' | '/' | '%'`
 
@@ -228,11 +228,11 @@ The additive operators group from left-to-right.
 
 #####Shift Operators
 
-The shift operators group from left-to-right. Each operand must be integral, and is subject to integral promotion.
+The shift operators group from left-to-right. Each operand must be integral?, and is subject to integral promotion.
 
 `<SHIFTOP> := '<<' | '>>'`
 
-In _ulam_, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
+In **ulam**, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
 
 #####Relational Operators
 
@@ -240,7 +240,7 @@ The relational operators group left-to-right.
 
 `<COMPOP> := '<' | '>' | '<=' | '>='`
 
-The result is 0 if the specified relation is false and 1 if it is true. The type of the result is Bool (1-bit).
+The result is 0 if the specified relation is `false` and 1 if it is `true`. The type of the result is Bool (1-bit).
 
 #####Equality Operators
 
@@ -250,7 +250,7 @@ The equality operators follow the same rules as the relational operators except 
 
 #####Bitwise Operators
 
-Bitwise operators apply only to integral operands.
+Bitwise operators apply only to integral? operands.
 
 `<BITOP> := '&' | '|' | '^'`
 
@@ -260,16 +260,17 @@ Logical operators group left-to-right. The result is Bool.
 
 `<LOGICALOP> := '&&' | '||'`
 
-Logical AND operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is true, the right operand is evaluated.  The expression's value is true iff both operands are true. The result is Bool.
+Logical AND operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is `true`, the right operand is evaluated.  The expression's value is true iff both operands are `true`. The result is Bool.
 
 Logical OR operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is 0, the expression takes the value of the second operand; otherwise the expression takes the value of the first operand without evaluating the second.
 
 #####Conditional Operator
 
-Not currently supported at this time.
+The conditional operator is not currently supported at this time.
 
 #####Assignment Expressions
-All assignment expressions group left-to-right. All require an lvalue as left operand, and the lvalue must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
+
+All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
 
@@ -288,22 +289,22 @@ Expressions that evaluate to a constant are required in several contexts: array 
 
 ####Declarations
 
-The distinction between 'declaration' and 'definition' is considerable in _ulam_.
+The distinction between 'declaration' and 'definition' is considerable in **ulam**. XXX
 
 Declarations specify the interpretation given to each identifier; they do not necessarily reserve storage associated with the identifier. Declarations that reserve storage are called _definitions_. ?
 
-The _typedef_ specifier does not reserve storage. It is an _alias_ for a type.
+The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
 
 #####Type Specifiers
 
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 32 bits, with the exception that Bool uses only odd widths. 
+In **ulam**, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 32 bits, with the exception that Bool uses only odd widths. 
 
 Types may also be qualified, to indicate special properties of the objects being declared:
 constant, and element parameter.
 
 #####Element and Quark Declarations
 
-In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters, and must fit in an `Atom`. 
+In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters, and must fit in an **Atom**. 
 
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>`
 
@@ -328,10 +329,9 @@ Declarations with the same base type may be declared as a list:
 `<VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>`
 
 
-
 ######Pointer Declarators
 
-Pointers are not visible to the _ulam_ programmer.
+Pointers are not visible to the **ulam** programmer.
 
 
 ######Array Declarators
@@ -360,18 +360,18 @@ including the no parameters case:
 
 `<FUNC_PARAM_DECLS> := 0 | '...' | <FUNC_PARAMS> | <FUNC_PARAMS> + ',' + '...'`
 
-If the parameter type list ends with an ellipsis "...", the the function may accept more arugments than the number of parameters explicitly described.
+If the parameter type list ends with an ellipsis "...", the the function may accept more arguments than the number of parameters explicitly described.
 
-A special keyword, `native`, at the end of a function declaration:
+A special keyword, **native**, at the end of a function declaration:
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
 
-indicates to the _ulam_ compiler that the C++ code is provided by the programmer
+indicates to the **ulam** compiler that the C++ code is provided by the programmer
 and does not need to be generated.
 
 ######Initialization
 
-When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by =.
+When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`.
 
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
@@ -392,9 +392,9 @@ Declarations whose storage class specifier is `typedef` do not declare objects; 
 
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
 
-A _typedef_ declaration attributes a type to each name among its declarators. Thereafter, each such _typedef_ name is syntactically equivalent to a type specifier keyword for the associated type.
+A **typedef** declaration attributes a type to each name among its declarators. Thereafter, each such **typedef** name is syntactically equivalent to a type specifier keyword for the associated type.
 
-A _typedef_ does not introduce new types, only synonyms for types that could be specified in another way.
+A **typedef** does not introduce new types, only synonyms for types that could be specified in another way.
 
 Typedef names may be redeclared in an inner scope.
 
@@ -405,17 +405,17 @@ Typedef names may refer to typedefs in another element or quark.
 
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
-In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
+In **ulam**, a type is uniquely defined by its: base type, bit size, and array size.
 
-An _element_, _quark_, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
+An **element**, **quark**, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
 
 #####Statements
 
-Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. The fall into several groups.
+Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
 
 ######Labeled Statements
 
-The _ulam_ programmer has no labeled statements.
+The **ulam** programmer has no labeled statements.
 
 ######Expression Statement
 
@@ -427,7 +427,7 @@ Most expression statements are assignments or function calls. All side effects f
 
 ######Compound Statement
 
-So that several statements can be used where one is expected, the compound statement (also called _block_) is provided. 
+So that several statements can be used where one is expected, the compound statement (also called **block**) is provided. 
 
 `<BLOCK> := '{' + <STATEMENTS> + '}'`
 
@@ -437,9 +437,44 @@ The body of a function definition is a compound statement. As in C, if an identi
 
 ######Control Statement
 
+Control statements choose one of several flows of control.
 
+`<CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | <BREAK_STATEMENT> 
+                        | <CONTINUE_STATEMENT>`
 
+In both forms of the **if** statement, the condition expression, of type Bool, is evaluated. When it compares to `true` the first statement of its body is executed; otherwise, when in its second form, the optional **else** statement is executed.
 
+`<IF_STATEMENT> := 'if' + '(' + <CONDITIONAL_EXPRESSION> + ') + <STATEMENT> + <OPT_ELSE_STATEMENT>`
+
+`<OPT_ELSE_STATEMENT> := 0 | 'else' + <STATEMENT>`
+
+The **else** ambiguity is resolved by connecting an `else` with the last encountered else-less `if` at the same block nesting level.
+
+The **switch** statement is not supported at this time.
+
+The iteration statements, **while** and **for**, specify looping. The **do** statement is not supported at this time.
+
+In the **while** statement, the body is executed repeatedly so long as the value of its conditional expression remains `true`.
+
+`<WHILE_STATEMENT> := 'while' + '(' + <CONDITIONAL_EXPRESSION> + ')' + <STATEMENT>`
+
+With **while**, the test, including all side effects from the expression, occurs before each execution of the statement. It is equivalent to a parse tree shaped like: 
+
+`while(true) { if(! <CONDITIONAL_EXPR) break; <STATEMENT> }`
+
+In the **for** statement, the first expression is evaluated once, and thus specifies initialization for the loop. There is no restriction on its type. The second expression is of type Bool; it is evaluated before each iteration, and if it becomes `false`, the **for** is terminated. The third expression is evaluated after each iteration and thus specifies a re-initialization for the loop. There is no restriction on its type. Side effects from each expression are completed immediately after its evaluation. 
+
+`<FOR_STATEMENT> := 'for' + '('
+		   	+ ( 0 | <STATEMENT_DECL> | <ASSIGN_EXPRESSION>) + ';'
+                        + ( 0 | <CONDITIONAL_EXPRESSION>) + ';'
+                        + ( 0 | <ASSIGN_EXPRESSION>) + ')'
+                        + <STATEMENT>`
+
+If the body does not contain **continue** statement, it is equivalent to a parse tree shaped like: 
+
+`{ <STATEMENT_DECL>  while ( <CONDITIONAL_EXPRESSION> ) { <STATEMENT> <ASSIGN_EXPRESSION> } }`
+
+Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing a non-zero constant. ?
 
 
 
