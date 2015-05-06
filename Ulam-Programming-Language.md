@@ -175,6 +175,18 @@ The operand of the `!` operator must have arithmetic type, and the result is 1 i
 #####Casts
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an `lvalue`.
 
+#####Testing Operators
+
+**ulam** has two new built-in testing operators, **is** and **has**. Their type is Bool.
+ 
+`<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
+
+Using the **is** operator, the **ulam** programmer can _test_ whether an **Atom** or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
+
+Using the **has** operator, the **ulam** programmer can _test_ whether an **Atom**, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
+
+These two operators work in conjunction with the conditional expression, **as**, as described below.
+
 #####Of Operators
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When `sizeof` is applied to an array, the result is the total number of bits in the array, that is, the number of elements times the size of one element. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
 
