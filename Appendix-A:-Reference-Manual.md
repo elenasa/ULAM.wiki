@@ -10,13 +10,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation carries out specific **ulam** directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
-
-The **ulam** directive specifies the version of the language.
-
-The **use** directive limits the number of times an _ulam_ file is processed to once.
-
-The **load** directive does not limit the number of times an _ulam_ file is processed.
+It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
 
 #### Tokens
 There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds, and comments) is ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
@@ -51,7 +45,6 @@ An integer constant may be suffixed by the letter `u` or `U` to indicate that it
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
-
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
 
@@ -82,19 +75,19 @@ Derived types are constructed from the primitive types as follows:
   - **atom**, a _class instance_.
 
 #### Type Qualifiers
-In addition to packed bit types, **ulam** has two qualifiers that reduce the space requirements of an object:
+In addition to packed bit types, _ulam_ has two qualifiers that reduce the space requirements of an object:
 
 An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-**Class parameters**, like _template parameters_ in C++, are treated as named constants (no keyword); their values are specified per instance and maybe influence the overall size of their object.
+**Class parameters**, like _template parameters_ in C++, are treated as named constants (sans keyword); their values are specified per instance and maybe influence the overall size of their object.
 
 ###Objects and Lvalues
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in **ulam** follow: 
+Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
 Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A quark along with anything else always goes to Int (the `toInt` method per quark is responsible for its conversion).
@@ -110,7 +103,7 @@ Same as arithmetic rules.
 ####Shift
 All shift operations are performed as the type of the lefthand side.
 
-Unlike arithmetic operations in **ulam** that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
+Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
 ####Bitwise
 When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to `Bits`.
@@ -119,7 +112,7 @@ When both operands of a bitwise operation are the same type, the type is maintai
 The grammar in Appendix B incorporates the precedence and associativity of the operators.
 
 ####Primary Expressions
-Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in **ulam**. Its type is specified by its declaration. 
+Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in _ulam_. Its type is specified by its declaration. 
 
 ####Postfix Expressions
 The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element or quark.
@@ -140,7 +133,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the **ulam** context, and the **self** object.
+All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ _context_, and the **self** object.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
 
@@ -179,13 +172,13 @@ The operand of the `!` operator must have arithmetic type, and the result is 1 i
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an _lvalue_.
 
 ####Testing Operators
-**ulam** has two new built-in testing operators, **is** and **has**. Their type is Bool.
+_ulam_ has two new built-in testing operators, **is** and **has**. Their type is Bool.
  
 `<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
 
-Using the **is** operator, the **ulam** programmer can _test_ whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
+Using the **is** operator, the _ulam_ programmer can test whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
 
-Using the **has** operator, the **ulam** programmer can _test_ whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
+Using the **has** operator, the _ulam_ programmer can test whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
 
 These two operators work in conjunction with the conditional expression, **as**, as described below.
 
@@ -215,7 +208,7 @@ The shift operators group from left-to-right. Each operand must be integral?, an
 
 `<SHIFTOP> := '<<' | '>>'`
 
-In **ulam**, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
+In _ulam_, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
 
 #####Relational Operators
 The relational operators group left-to-right.
@@ -254,7 +247,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In **ulam**, the new **as** operator allows the **ulam** programmer to _treat_ an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type.
+In **ulam**, the new **as** operator allows the _ulam_ programmer to _treat_ an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
@@ -298,11 +291,11 @@ Declarations with the same base type may be declared as a list:
 `<VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>`
 
 #####Pointer Declarators
-Pointers are  invisible to the **ulam** programmer.
+Pointers are  invisible to the _ulam_ programmer.
 
 #####Array Declarators
 When the constant expression is present within square brackets, it must have integral type, and value 0 or
-greater.  Multi-dimensional arrays are based on a single-dimensional array. Two quark method names, *aref* and *aset*, offer the **ulam** programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access these arrays.
+greater.  Multi-dimensional arrays are based on a single-dimensional array. Two quark method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access these arrays.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
 
@@ -311,7 +304,7 @@ A special keyword, **native**, at the end of a function declaration:
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
 
-indicates to the **ulam** compiler that there is no _ulam_ definition of this function, and that the C++ code is provided by the programmer and does not need to be generated. The provided code must follow internal _ulam_ conventions, including name mangling, and immediate types, as generated by the compiler.
+indicates to the _ulam_ compiler that there is no _ulam_ definition of this function, and that the C++ code is provided by the programmer and does not need to be generated. The provided code must follow internal _ulam_ conventions, including name mangling, and immediate types, as generated by the compiler.
 
 #####Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`.
@@ -329,7 +322,7 @@ Declarations whose storage class specifier is `typedef` do not declare objects; 
 #####Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
-In **ulam**, a type is uniquely defined by its: base type, bit size, and array size.
+In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
 
 An element, quark, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
 
@@ -399,7 +392,7 @@ Any of the three expressions may be dropped. A missing second expression makes t
 #####Jump Statements
 The following jump statements transfer control unconditionally.
 
-The **goto** statement, is used internally only by the **ulam** compiler, and is not available to the **ulam** programmer.
+The **goto** statement, is used internally only by the _ulam_ compiler, and is unavailable to the _ulam_ programmer.
 
 A **continue** statement may appear only within an iteration statement. It causes control to pass to the loop-continuation portion of the smallest enclosing such statement.
 
@@ -516,6 +509,8 @@ _ulam_ generates the **static** specifier for element function definitions. The 
 
 #####Preprocessing
 _ulam_ supports only three preprocessing directives: **use**, **load**, and **ulam**.
+
+The **ulam** directive specifies the version of the language.
 
 #####File Inclusion
 A control line of the form
