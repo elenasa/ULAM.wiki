@@ -10,7 +10,13 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+It is translated in several phases. The low-level lexical transformation carries out specific **ulam** directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+
+The **ulam** directive specifies the version of the language.
+
+The **use** directive limits the number of times an _ulam_ file is processed to once.
+
+The **load** directive does not limit the number of times an _ulam_ file is processed.
 
 ##### Tokens
 There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds, and comments) is ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
@@ -19,7 +25,7 @@ There are 6 classes of token: single, has data, keyword, error, comment, and unc
 Two types of comments are supported: traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; C++ style comments begin with `//` and end a line. Comments do not nest.
 
 ##### Identifiers
- An _identifier_ is a sequence of letters and digits where the first character must be a letter.
+An _identifier_ is a sequence of letters and digits where the first character must be a letter.
 Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and class instances. Strings are not supported at this time.
 
 ##### Keywords
@@ -45,10 +51,6 @@ A subset of the C constants that _ulam_ supports include: integer and boolean.
 An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
-
-Named constants are preceded by the keyword `constant`. 
-
-Special constants: `minof`, `maxof` and `sizeof`, may be used after a type or variable name.
 
 #### Syntax Notation
 
@@ -85,7 +87,7 @@ Derived types are constructed from the primitive types as follows:
 
 An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
 
-The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the class or structure it belongs.
+The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
 **Class parameters**, like `template parameters` in C, are treated as named constants (no keyword); their values are specified per instance and maybe influence the overall size of their object.
 
@@ -385,8 +387,8 @@ Most statements are expression statements, and end in a ;.
 
 Most expression statements are assignments or function calls. All side effects from the expression are completed before the next statement is executed. If the expression is missing, the construction is called a null statements; it is often used to supply an empty body to an iteration statement.
 
-######Compound Statement
-So that several statements can be used where one is expected, the compound statement (also called **block**) is provided. 
+######Block
+So that several statements can be used where one is expected, the compound statement called a **block** is provided. 
 
 `<BLOCK> := '{' + <STATEMENTS> + '}'`
 
@@ -446,15 +448,36 @@ A **break** statement may appear only in an iteration statement, and terminates 
 
 `<BREAK_STATEMENT> := 'break' + ';'`
 
-######Simple Conditional Expression
+#####Simple Statement
+Simple statements end in a `;`. Most statements are simple statements.
 
-`<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
+`<SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | <ASSIGN_EXPRESSION>
+                          | <RETURN_STATEMENT> ) + ';'`
 
-`<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
+A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, and not to element or quark data members, class parameters, or function parameters.
 
-######Simple Statement
+`<STATEMENT_DECL> := <TYPE> + <VAR_STATEMENT_DECLS>`
 
-[Goes somewhere else]
+`<VAR_STATEMENT_DECLS> := <VAR_STATEMENT_DECL> | <VAR_STATEMENT_DECL> + ',' + <VAR_STATEMENT_DECLS>`
+
+`<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
+
+A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark; and, Typedef names may be redeclared in an inner scope.
+
+`<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
+
+`<TYPE> := <TYPE_NAME> | <TYPE_NAME> + '(' + <EXPRESSION> + ')'`
+
+`<TYPE_NAME> := <TYPE_TOKEN> | <TYPE_IDENT> | <TYPE_IDENT> + ( '.' + <TYPE_IDENT>)*`
+
+`<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
+
+
+Named constants are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
+
+`<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
+
+
 A function returns to its caller by the **return** statement. When **return** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
