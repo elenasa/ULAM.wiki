@@ -407,6 +407,39 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 
 In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
 
+An _element_, _quark_, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
+
+#####Statements
+
+Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. The fall into several groups.
+
+######Labeled Statements
+
+The _ulam_ programmer has no labeled statements.
+
+######Expression Statement
+
+Most statements are expression statements, and end in a ;.
+
+`<STATEMENT> := <SIMPLE_STATEMENT> | <CONTROL_STATEMENT> | <BLOCK>`
+
+Most expression statements are assignments or function calls. All side effects from the expression are completed before the next statement is executed. If the expression is missing, the construction is called a null statements; it is often used to supply an empty body to an iteration statement.
+
+######Compound Statement
+
+So that several statements can be used where one is expected, the compound statement (also called _block_) is provided. 
+
+`<BLOCK> := '{' + <STATEMENTS> + '}'`
+
+`<STATEMENTS> := 0 | <STATEMENT> + <STATEMENTS>`
+
+The body of a function definition is a compound statement. As in C, if an identifier in the declaration-list was in scope outside the block, the outer declaration is suspended within the block, after which it resumes its force. An identifier may be declared only once in the same block.
+
+######Control Statement
+
+
+
+
 
 
 
