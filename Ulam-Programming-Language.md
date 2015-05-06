@@ -182,7 +182,6 @@ The **minof** operator yields the least possible value of the type of its operan
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, class, structure or array. The result is the type of the operand.
 
-
 #####Multiplicative Operators
 The multiplicative operators group from left-to-right.  The operands of `*` and `/` must have arithmetic type; the operands of `%` must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
@@ -219,7 +218,6 @@ Bitwise operators apply only to integral? operands.
 `<BITOP> := '&' | '|' | '^'`
 
 #####Logical Operators
-
 Logical operators group left-to-right. The result is Bool.
 
 `<LOGICALOP> := '&&' | '||'`
@@ -231,8 +229,16 @@ Logical OR operator guarantees left-to-right evaluation: the first operand is ev
 #####Conditional Operator
 The conditional operator is not currently supported at this time.
 
-#####Assignment Expressions
+#####Conditional Expression
+The conditional expression is used in Control Statements to determine the flow of execution. The type is Bool.
 
+`<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
+
+In **ulam**, the new **as** operator allows the **ulam** programmer to _treat_ an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type.
+
+`<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
+
+#####Assignment Expressions
 All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
@@ -283,10 +289,8 @@ Declarations with the same base type may be declared as a list:
 
 `<VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>`
 
-
 ######Pointer Declarators
 Pointers are not visible to the **ulam** programmer.
-
 
 ######Array Declarators
 When the constant expression is present within square brackets, it must have integral type, and value
@@ -418,7 +422,30 @@ If the body does not contain **continue** statement, it is equivalent to a parse
 
 Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing a non-zero constant. ?
 
+The following jump statements transfer control unconditionally.
 
+The **goto** statement, is used internally only by the **ulam** compiler, and is not available to the **ulam** programmer.
+
+A **continue** statement may appear only within an iteration statement. It causes control to pass to the loop-continuation portion of the smallest enclosing such statement.
+
+`<CONTINUE_STATEMENT> := 'continue' + ';'`
+
+A **break** statement may appear only in an iteration statement, and terminates execution of the smallest enclosing such statement; control passes to the statement following the terminated statement.
+
+`<BREAK_STATEMENT> := 'break' + ';'`
+
+######Simple Conditional Expression
+
+`<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
+
+`<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
+
+######Simple Statement
+
+[Goes somewhere else]
+A function returns to its caller by the **return** statement. When **return** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
+
+`<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
 
 
