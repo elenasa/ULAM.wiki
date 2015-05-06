@@ -53,10 +53,9 @@ An integer constant may be suffixed by the letter `u` or `U` to indicate that it
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
-#### Syntax Notation
 
 #### Meaning of Identifiers
-Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef alias names, named constants, function call arguments, and objects. An object is also called a variable. 
+Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
 
@@ -186,9 +185,9 @@ A unary expression preceded by the parenthesized name of a type causes conversio
  
 `<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
 
-Using the **is** operator, the **ulam** programmer can _test_ whether an **Atom** or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
+Using the **is** operator, the **ulam** programmer can _test_ whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
 
-Using the **has** operator, the **ulam** programmer can _test_ whether an **Atom**, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
+Using the **has** operator, the **ulam** programmer can _test_ whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
 
 These two operators work in conjunction with the conditional expression, **as**, as described below.
 
@@ -426,7 +425,7 @@ If the body does not contain **continue** statement, it is equivalent to a parse
 
 Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing a non-zero constant. ?
 
-#######Jump Statements
+######Jump Statements
 The following jump statements transfer control unconditionally.
 
 The **goto** statement, is used internally only by the **ulam** compiler, and is not available to the **ulam** programmer.
@@ -445,7 +444,7 @@ Simple statements end in a `;`. Most statements are simple statements.
 `<SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | <ASSIGN_EXPRESSION>
                           | <RETURN_STATEMENT> ) + ';'`
 
-#######Decl Statement
+######Decl Statement
 A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, and not to element and quark data members or their parameters, or function parameters.
 
 `<STATEMENT_DECL> := <TYPE> + <VAR_STATEMENT_DECLS>`
@@ -454,7 +453,7 @@ A **decl** statement allows the programmer to declare a list of variables with t
 
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
-######TYpedef Statement
+######Typedef Statement
 A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
@@ -476,6 +475,94 @@ A function returns to its caller by the **return** statement. When **return** is
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
 ####Definitions
+A **program definition** is a _translational_ unit of input provided to the _ulam_ compiler.
+
+`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
+
+It consists of a sequence of variable declarations, named constant definitions, or function definitions, collectively called **data members**:
+
+`<DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | <TYPE_DEF> + ';' |                 <CONST_DEF> + ';' )*`
+
+The scope of these declarations persists to the end of the translational unit in which they are declared, just as the effect of declarations within blocks persists to the end of the block. The syntax of variable declarations is the same as that of all declarations except without any initialization; furthermore, only at this level may the code for functions be given.
+
+#####Function Definitions
+Function definitions have the form:
+
+`<FUNC_DEF> := <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF>`
+
+`<ULAM_FUNC_DEF> := <FUNC_DECL> + <BLOCK>`
+
+`<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
+
+where,
+
+`<FUNC_DECL> := <TYPE> + <IDENT> + '(' + <FUNC_PARAM_DECLS> + ')'`
+
+specifies the _return_ type, and function parameters are optional:
+
+`<FUNC_PARAM_DECLS> := 0 | '...' | <FUNC_PARAMS> | <FUNC_PARAMS> + ',' + '...'`
+
+`<FUNC_PARAMS> := <FUNC_PARAM> | <FUNC_PARAM> + ',' + <FUNC_PARAMS>`
+
+`<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
+
+A function may return an arithmetic type, an atom, element, quark or union, or **Void**,
+but not a function or an array (? that exceeds 32-bits). 
+
+Parameters are understood to be declared just after the beginning of the copound statement consitutuing the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, however, unlike C, except for numeric constants they are _not_ "converted as necessary". Hence, _ulam_ continues the notion that types of similar base type yet varying bitsizes are distinct types. 
+
+Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
+
+####Scope and Linkage
+Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate `.ulam` file for each translational unit, and that the name of the file corresponds with the name of the element or quark defined within.
+
+Communication among the functions of a program may be carried out both through calls and through manipulation of external data (?).
+
+Therefore, there are two kinds of scope to consider: first, the _lexical scope_ of an identifier, which is the region of the program text within which the identifier's characteristics are understood; and second, the scope associated with objects and functions with external linkage, which determines the connections between identifiers in separately compiled translation units.
+
+######Lexical Scope
+Unlike C, the same identifier may not be used for different purposes, within the same scope. Types and object names are lexically distinct in _ulam_ by the use of capitalization of types. Like C, the lexical scope of an object or function identifier begins at the end of its declarator and persists to the end of the translation unit in which it appears. The scope of a parameter of a function definition begins at the start of the block defining the function, and persists through the function; the scope of a parameter in a function declaration ends at the end of the declarator. The scope of an identifier declared at the head of a block beings at the end of its declarator, and persists to the end of the block. Labels are not used in _ulam_. The scope of a quark or union or named constant, begins at its appearance in a type specifier, and persists to the end of the translation unit, or to the end of the block (for declarations within a function).
+
+If an identifier is explicitly declared at the head of a block, including the block constituting a function, any declaration of the identifier outside the block is suspended until the end of the block. This is known as _shadowing_. 
+
+Data members of elements and quarks may be declared after they are used.
+
+######Linkage
+Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
+
+_ulam_ generates the **static** specifier for element function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
+
+######Preprocessing
+_ulam_ supports only three preprocessing directives: **use**, **load**, and **ulam**.
+
+######File Inclusion
+A control line of the form
+
+`use Filename;`
+
+causes the replacement of that line by the entire contents of the file, Filename.ulam, assuming it hasn't been seen before. The named file is searched for in a sequence of implementation-dependent places.
+
+Similarly, a control line of the form
+
+`load Filename;`
+
+causes the replacement of that line by the entire contents of the file, Filename.ulam, regardless if it has been seen before.
+
+######Line Splicing
+######Macro Definition and Expansion
+######Conditional Compilation
+######Line Control
+######Error Generation
+######Pragmas
+######Null directive
+######Predefined Names
+  Are currently not supported in _ulam_. Applies only in _native_ _ulam_ functions.
+
+
+
+
+
+
 
 
 
