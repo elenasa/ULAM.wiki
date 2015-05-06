@@ -5,8 +5,8 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>
     <QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + <CLASS_BLOCK>
     <CLASS_BLOCK> := '{' + <DATA_MEMBERS> + '}'
-    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | <TYPE_DEF> + ';' 
-                      | <CONST_DEF> + ';' )*
+    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' |  
+                      <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*
 
     <TYPE_TOKEN> := 'Int' | 'Unsigned' | 'Bool' | 'Unary' | 'Bits' | 'Atom' | 'Void'
     <TYPE_NAME> := <TYPE_TOKEN> | <TYPE_IDENT> | <TYPE_IDENT> + ( '.' + <TYPE_IDENT>)*
@@ -19,7 +19,8 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>
     <VAR_DECL> := <LVAL_EXPRESSION>
     <STATEMENT_DECL> := <TYPE> + <VAR_STATEMENT_DECLS>
-    <VAR_STATEMENT_DECLS> := <VAR_STATEMENT_DECL> | <VAR_STATEMENT_DECL> + ',' + <VAR_STATEMENT_DECLS>
+    <VAR_STATEMENT_DECLS> := <VAR_STATEMENT_DECL> | <VAR_STATEMENT_DECL> + ',' 
+                             + <VAR_STATEMENT_DECLS>
     <VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )
 
     <FUNC_DEF> := <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF>
@@ -34,9 +35,10 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <STATEMENTS> := 0 | <STATEMENT> + <STATEMENTS>
     <STATEMENT> := <SIMPLE_STATEMENT> | <CONTROL_STATEMENT> | <BLOCK>
 
-    <CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | <BREAK_STATEMENT> 
-                       | <CONTINUE_STATEMENT>
-    <IF_STATEMENT> := 'if' + '(' + <CONDITIONAL_EXPRESSION> + ') + <STATEMENT> + <OPT_ELSE_STATEMENT>
+    <CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | 
+                           <BREAK_STATEMENT> | <CONTINUE_STATEMENT>
+    <IF_STATEMENT> := 'if' + '(' + <CONDITIONAL_EXPRESSION> + ') + <STATEMENT> + 
+                      <OPT_ELSE_STATEMENT>
     <OPT_ELSE_STATEMENT> := 0 | 'else' + <STATEMENT>
     <WHILE_STATEMENT> := 'while' + '(' + <CONDITIONAL_EXPRESSION> + ')' + <STATEMENT>
      => equiv to a parse tree shaped like: 
@@ -48,34 +50,38 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
                         + ( 0 | <ASSIGN_EXPRESSION>) + ')'
                         + <STATEMENT>
       => equiv to a parse tree shaped like: 
-    { <STATEMENT_DECL>  while ( <CONDITIONAL_EXPRESSION> ) { <STATEMENT> <ASSIGN_EXPRESSION> } }
+         { <STATEMENT_DECL>  
+            while ( <CONDITIONAL_EXPRESSION> ) {
+            <STATEMENT> <ASSIGN_EXPRESSION> } }
 
     <BREAK_STATEMENT> := 'break' + ';'
     <CONTINUE_STATEMENT> := 'continue' + ';'
     <CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>
     <SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>
 
-    <SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | <ASSIGN_EXPRESSION>
-                          | <RETURN_STATEMENT> ) + ';'
+    <SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | 
+                          <ASSIGN_EXPRESSION> | <RETURN_STATEMENT> ) + ';'
 
     <RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)
 
-    <ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + <ASSIGN_EXPRESSION>
+    <ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + 
+                           <ASSIGN_EXPRESSION>
     <ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='
 
     <LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'
     <IDENT_EXPRESSION> := <LVAL_EXPRESSION> | <MEMBER_SELECT_EXPRESSION> | <FUNC_CALL>
-    <MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )
+    <MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + 
+                                   ( <IDENT_EXPRESSION> | <OF_CONSTANT> )
     <FUNC_CALL> := <IDENT> + '(' + <ARGS> + ')'
     <ARGS> := 0 | <ARG> | <ARG> + ',' + <ARGS>
     <ARG>  := <ASSIGN_EXPRESSION>
-    <EXPRESSION> := <LOGICAL_EXPRESSION> | <EXPRESSION> <LOGICALOP> <LOGICAL_EXPRESSION>
+    <EXPRESSION> := <LOGICAL_EXPRESSION> | <EXPRESSION> + <LOGICALOP> + <LOGICAL_EXPRESSION>
     <LOGICALOP> := '&&' | '||'
-    <LOGICAL_EXPRESSION> := <BIT_EXPRESSION> | <LOGICAL_EXPRESSION> <BITOP> <BIT_EXPRESSION>
+    <LOGICAL_EXPRESSION> := <BIT_EXPRESSION> | <LOGICAL_EXPRESSION> + <BITOP> + <BIT_EXPRESSION>
     <BITOP> := '&' | '|' | '^'
-    <BIT_EXPRESSION> := <EQ_EXPRESSION> | <BIT_EXPRESSION> <EQOP> <EQ_EXPRESSION>
+    <BIT_EXPRESSION> := <EQ_EXPRESSION> | <BIT_EXPRESSION> + <EQOP> + <EQ_EXPRESSION>
     <EQOP> := '==' | '!='
-    <EQ_EXPRESSION> := <COMPARE_EXPRESSION> | <EQ_EXPRESSION> <COMPOP> <COMPARE_EXPRESSION>
+    <EQ_EXPRESSION> := <COMPARE_EXPRESSION> | <EQ_EXPRESSION> + <COMPOP> + <COMPARE_EXPRESSION>
     <COMPOP> := '<' | '>' | '<=' | '>='
     <COMPARE_EXPRESSION> := <SHIFT_EXPRESSION> | <COMPARE_EXPRESSION> <SHIFTOP> <SHIFT_EXPRESSION>
     <SHIFTOP> := '<<' | '>>'
