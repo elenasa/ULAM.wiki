@@ -92,8 +92,8 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <EQ_EXPRESSION> := <COMPARE_EXPRESSION> | <EQ_EXPRESSION> + <COMPOP> +
                        <COMPARE_EXPRESSION>
     <COMPOP> := '<' | '>' | '<=' | '>='
-    <COMPARE_EXPRESSION> := <SHIFT_EXPRESSION> | <COMPARE_EXPRESSION> + <SHIFTOP> +
-                            <SHIFT_EXPRESSION>
+    <COMPARE_EXPRESSION> := <SHIFT_EXPRESSION> | <COMPARE_EXPRESSION> + 
+                            <SHIFTOP> + <SHIFT_EXPRESSION>
     <SHIFTOP> := '<<' | '>>'
     <SHIFT_EXPRESSION> := <TERM> | <SHIFT_EXPRESSION> + <ADDOP> + <TERM>
     <ADDOP> := '+' | '-'
