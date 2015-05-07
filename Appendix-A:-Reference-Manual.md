@@ -68,20 +68,20 @@ There are several fundamental, or primitive, types that can be declared in width
 #### Derived Types
 Derived types are constructed from the primitive types as follows:
   - **arrays** of objects of a given type;
-  - **functions**, returning objects of a given type; declared as class (or structure) members only;
+  - **functions**, returning objects of a given type; class (or structure) members;
   - **element**, a _class_ containing a sequence of objects of various types;
   - **quark**, a _structure_ containing a sequence of objects of various types;
   - **unions**, a quark capable of containing any one of several objects of various types;
   - **atom**, a _class instance_.
 
 #### Type Qualifiers
-In addition to packed bit types, _ulam_ has two qualifiers that reduce the space requirements of an object:
+In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce the space requirements of an object:
 
 An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-**Class parameters**, like _template parameters_ in C++, are treated as named constants (sans keyword); their values are specified per instance and maybe influence the overall size of their object.
+**Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
 ###Objects and Lvalues
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
