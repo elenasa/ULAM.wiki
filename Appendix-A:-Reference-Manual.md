@@ -68,7 +68,7 @@ There are several fundamental, or primitive, types that can be declared in width
 #### Derived Types
 Derived types are constructed from the primitive types as follows:
   - **arrays** of objects of a given type;
-  - **functions**, returning objects of a given type; class (or structure) members;
+  - **functions**, returning objects of a given type; class members;
   - **element**, a _class_ containing a sequence of objects of various types;
   - **quark**, a _structure_ containing a sequence of objects of various types;
   - **unions**, a quark capable of containing any one of several objects of various types;
@@ -171,16 +171,16 @@ The operand of the `!` operator must have arithmetic type, and the result is 1 i
 ####Casts
 A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an _lvalue_.
 
-####Testing Operators
-_ulam_ has two new built-in testing operators, **is** and **has**. Their type is Bool.
+####Class Relational Operators
+_ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
  
 `<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
 
-Using the **is** operator, the _ulam_ programmer can test whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type. The value is `true` when it is.
+The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type (rhs). The value is `true` when it is.
 
-Using the **has** operator, the _ulam_ programmer can test whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type. The value is `true` when it does.
+The **has** operator tests whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type (rhs). The value is `true` when it does.
 
-These two operators work in conjunction with the conditional expression, **as**, as described below.
+These two operators work in conjunction with the conditional expression **as**, as described below.
 
 ####Of Operators
 Three "of" operators yield constant values of varying types:
