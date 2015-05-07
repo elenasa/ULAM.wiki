@@ -182,14 +182,20 @@ The **has** operator tests whether an atom, element or quark object referred to 
 
 These two operators work in conjunction with the conditional expression **as**, as described below.
 
-####Of Operators
-Three "of" operators yield constant values of varying types:
+####Descriptive Operators
+Three descriptive "of" operators, applied to objects or types, yield constant values of varying types:
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an expression, which is not evaluated, or a type name. When `sizeof` is applied to an array object, the result is the total number of bits in the array, that is, the number of elements times the size of one element. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof'`
 
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark or array. The result is the type of the operand.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When `sizeof` is applied to an array object, the result is the total number of bits in the array, that is, the number of elements times the size of one element. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
 
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark or array. The result is the type of the operand.
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, or array. The result is the type of the operand.
+
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, or array. The result is the type of the operand.
+
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
+
+`<OF_EXPRESSION> := <TYPE> + '.' + <OF_CONSTANT>`
 
 ####Binary Operators
 
