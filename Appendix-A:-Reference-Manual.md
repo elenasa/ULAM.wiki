@@ -182,8 +182,8 @@ The **has** operator tests whether an atom, element or quark object referred to 
 
 These two operators work in conjunction with the conditional expression **as**, as described below.
 
-####Descriptive Operators
-Three descriptive "of" operators, applied to objects or types, yield constant values of varying types:
+####Bounds-Of Operators
+Three bounds "of" operators, applied to objects or types, yield constant values of varying types:
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof'`
 
