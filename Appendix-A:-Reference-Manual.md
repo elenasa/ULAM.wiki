@@ -461,14 +461,24 @@ The scope of these declarations persists to the end of the translational unit in
 
 The syntax of variable declarations is the same as that of all declarations except without initialization; furthermore, only at this level may the code for functions be given.
 
+Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Each instance of a _template_ class with unique values for its class arguments defines a unique type.
+
+`<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAMS>`
+
+`<CLASS_PARAM>  := <TYPE> + <VAR_DECL>`
+
+
 ####Element and Quark Definitions
 In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an **Atom**. 
 
-`<ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>`
+`<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
+                 ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
 
 A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member; and, all members begin at the same offset 0.
 
-`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + <CLASS_BLOCK>`
+`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + 
+                        ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
+
 
 ####Function Definitions
 Function definitions have the form:
