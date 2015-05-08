@@ -253,7 +253,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In **ulam**, the new **as** operator allows the _ulam_ programmer to _treat_ an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type.
+In **ulam**, the **as** operator treats an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type (rhs).
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
