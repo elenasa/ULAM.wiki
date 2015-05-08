@@ -451,18 +451,22 @@ A **program definition** is a _translational_ unit of input provided to the _ula
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-Each element, quark or union, consists of a sequence of variable declarations, named constant definitions, or function definitions, collectively called **data members**:
+Each element, quark or union, consists of a sequence of variable declarations, typedefs, named constant definitions, or function definitions, collectively called **data members**:
 
 `<DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | <TYPE_DEF> + ';' |                 <CONST_DEF> + ';' )*`
 
-The scope of these declarations persists to the end of the translational unit in which they are declared, just as the effect of declarations within blocks persists to the end of the block. The syntax of variable declarations is the same as that of all declarations except without any initialization; furthermore, only at this level may the code for functions be given.
+The scope of these declarations persists to the end of the translational unit in which they are declared, just as the effect of declarations within blocks persists to the end of the block. A class block may be empty.
+
+`<CLASS_BLOCK> := '{' + <DATA_MEMBERS> + '}'`
+
+The syntax of variable declarations is the same as that of all declarations except without initialization; furthermore, only at this level may the code for functions be given.
 
 ####Element and Quark Definitions
-In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit in an **Atom**. 
+In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an **Atom**. 
 
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> + <CLASS_BLOCK>`
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum size member; and, all members begin at the same offset 0.
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member; and, all members begin at the same offset 0.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + <CLASS_BLOCK>`
 
