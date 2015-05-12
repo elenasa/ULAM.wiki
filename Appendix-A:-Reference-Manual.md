@@ -39,11 +39,14 @@ The following identifiers are reserved for use as keywords and may not be used o
 Note: Table entries italicized are for internal use only.
 
 #### Constants
-A subset of the C constants that _ulam_ supports include: integer and boolean. 
+A subset of the C constants that _ulam_ supports include: integer, unsigned, unary and boolean. 
 
 An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
+
+A unary variable or named constant initialized to a value, `n`, will be stored internally as n-ones.
+
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
@@ -67,11 +70,11 @@ There are several fundamental, or primitive, types that can be declared in width
 
 #### Derived Types
 Derived types are constructed from the primitive types as follows:
-  - **arrays** of objects of a given type;
-  - **functions**, returning objects of a given type; class members;
+  - **array** of objects of a given type;
+  - **function**, returning an object of a given type; a class member;
   - **element**, a _class_ containing a sequence of objects of various types;
   - **quark**, a _structure_ containing a sequence of objects of various types;
-  - **unions**, a quark capable of containing any one of several objects of various types;
+  - **union**, a quark capable of containing any one of several objects of various types;
   - **atom**, a _class instance_.
 
 #### Type Qualifiers
@@ -122,6 +125,8 @@ An `lvalue` expression in square brackets is a postfix expression denoting a sub
 
 `<IDENT> + '[' + <EXPRESSION> + ']'`
 
+The expression value is an integral constant.
+
 #####Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
 
@@ -143,6 +148,8 @@ The order of evaluation of arguments is unspecified, however, the arguments and 
 A postfix expression followed by a dot followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
+
+The **Bounds-Of** constant operators (minof, maxof, sizeof) are described separately below.
 
 #####Postfix Incrementation
 Postfix incrementation/decrementation is unsupported at this time.
@@ -166,10 +173,10 @@ The operand of the unary `-` operator must have an arithmetic type, and the resu
 Is not currently supported at this time.
 
 #####Logical Negation Operator
-The operand of the `!` operator must have arithmetic type, and the result is 1 if the value of its operand compares equal to 0, and 0 otherwise. The type of the result is Int.
+The operand of the `!` operator is a boolean type, and the result is `true` if the value of its operand compares equal to `false`, and `false` otherwise. The type of the result is Bool.
 
 ####Casts
-A unary expression preceded by the parenthesized name of a type causes conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an _lvalue_.
+A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an _lvalue_.
 
 ####Class Relational Operators
 _ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
@@ -210,21 +217,21 @@ The additive operators group from left-to-right.
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right. Each operand must be integral?, and is subject to integral promotion.
+The shift operators group from left-to-right. Each operand must be integral, and is subject to integral promotion.
 
 `<SHIFTOP> := '<<' | '>>'`
 
 In _ulam_, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
 
 #####Relational Operators
-The relational operators group left-to-right.
+The relational operators group left-to-right. The operands are primitive types.
 
 `<COMPOP> := '<' | '>' | '<=' | '>='`
 
 The result is 0 if the specified relation is `false` and 1 if it is `true`. The type of the result is Bool (1-bit).
 
 #####Equality Operators
-The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a < b == c<d is 1 whenever a<b and c<d have the same truth-value.)
+The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a<b == c<d is 1 whenever a<b and c<d have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
@@ -240,20 +247,20 @@ Logical operators group left-to-right. The result is Bool.
 
 Logical AND operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is `true`, the right operand is evaluated.  The expression's value is true _iff_ both operands are `true`. The result is Bool.
 
-Logical OR operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is 0, the expression takes the value of the second operand; otherwise the expression takes the value of the first operand without evaluating the second.
+Logical OR operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is `false`, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
 
 ####Conditional Operator
-The conditional operator is not currently supported at this time.
+The conditional operator (?:) is not currently supported at this time.
 
 ####Comma Operator
-Is not currently supported, except in contexts where comma is given a special meaning, for example, in lists of function arguments and lists of initializers.
+Except in contexts where comma is given a special meaning, for example, in lists of function arguments and lists of initializers, the comma operator is not supported.
 
 ####Conditional Expression
 The conditional expression is used in Control Statements to determine the flow of execution. The type is Bool.
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In **ulam**, the **as** operator treats an **Atom** or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type (rhs).
+In _ulam_, the **as** operator treats an atom or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type (rhs).
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
@@ -267,7 +274,7 @@ The type of an assignment expression is that of its left operand, and the value 
 An expression of the form E1 op = E2 is equivalent to E1 = E1 op (E2) except that E1 is evaluated only once.
 
 ####Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, element/quark arguments.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, and element/quark arguments.
 
 ###Declarations
 The distinction between 'declaration' and 'definition' is different in **ulam** than C, C++, or Java.
@@ -330,7 +337,7 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 
 In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
 
-An element, quark, union or named constant with different identifiers are distinct types. Anonymous classes are not used.
+An element, quark, union or named constant with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
@@ -389,7 +396,7 @@ In the **for** statement, the first expression is evaluated once, and thus speci
                         + ( 0 | <ASSIGN_EXPRESSION>) + ')'
                         + <STATEMENT>`
 
-If the body does not contain **continue** statement, it is equivalent to a parse tree shaped like: 
+If the body does not contain a **continue** statement, it is equivalent to a parse tree shaped like: 
 
 `{ <STATEMENT_DECL>  while ( <CONDITIONAL_EXPRESSION> ) { <STATEMENT> <ASSIGN_EXPRESSION> } }`
 
@@ -469,7 +476,7 @@ Element and quarks optionally may be defined as _template_ with one or more clas
 
 
 ####Element and Quark Definitions
-In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an **Atom**. 
+In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an atom. 
 
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
                  ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
