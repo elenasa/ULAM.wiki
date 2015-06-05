@@ -120,8 +120,7 @@ All shift operations are performed as the type of the lefthand side.
 
 Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
-Left shift by 32 or 64 for 32-bit and 64-bit types, respectively, return 0; in C, the value doesn't change.
-Negative shifts return 0 due to implicit cast to Unsigned.
+In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change. Negative shifts return 0 due to an implicit cast to Unsigned.
 
 ####Bitwise
 When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to `Bits`.
