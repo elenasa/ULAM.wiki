@@ -20,7 +20,7 @@ Two types of comments are supported: traditional C style comments that begin wit
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter are types, and lower case letters are names of variables, constants, methods, and class instances. Strings are not supported at this time.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, constants, methods, and class instances. Strings are not supported at this time.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
@@ -47,17 +47,28 @@ Boolean values, `true` and `false` initialize all bits to one and zero, respecti
 
 A unary variable or named constant initialized to a value, `n`, will be stored internally as n-ones.
 
+Special keyword `self`, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
+
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
 
-A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function (linkage).
+A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
 #### Storage
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
 
+Packed storage designations for objects:
+
+| Storage | 'Fits Into' |
+|:--| :---|
+| PACKED | an Atom |
+| PACKLOADABLE |  32- or 64-bit 'C' variable |
+| UNPACKED | (loop-able) 'C' variables |
+
+
 #### Basic Types
-There are several fundamental, or primitive, types that can be declared in widths ranging from 1 to 32 bits, with the exception that Bool uses only odd widths.
+There are several fundamental, or primitive, types that can be declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
 
 | Ulam type | Interpretation |
 |:--:| :---:|
@@ -90,15 +101,16 @@ The **constant** keyword preceding a declared object with a value, announces its
 An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, which is also the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
+Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A quark along with anything else always goes to Int (the `toInt` method per quark is responsible for its conversion).
+Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit or 64-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A quark along with anything else always goes to Int (the `toInt` method per quark, if present, is responsible for its conversion).
 
-Arithmetic operations saturate the bitsize of their type.
+Arithmetic operations saturate the bitsize of their type. As in C, 32-bit or 64-bit operations may overflow
+and produce incorrect results.
 
 ####Logical
-All logical operations are performed as Bool. The bitsize is the left operand size if it is a Bool; otherwise the right operand size if it is a Bool; and, if neither are Bool, the default bitsize is used (currently 1-bit).
+All logical operations are performed as Bool. The bitsize is the size of the left operand if it is a Bool; otherwise the size of the right operand if it is a Bool; and, if neither are Bool, the default Bool bitsize is used (currently 1-bit).
 
 ####Comparison
 Same as arithmetic rules.
@@ -138,12 +150,14 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing is strictly by value. A function may change the values of its parameters objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ _context_, and the **self** object.
+All argument passing is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ _context_, and the **self** object.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
+Argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only.
+
 #####Member Select Expression
 A postfix expression followed by a dot followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
 
@@ -282,7 +296,7 @@ The distinction between 'declaration' and 'definition' is different in **ulam** 
 In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with named constants where ever they occur. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 32 bits, with the exception that Bool uses only odd widths. 
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. 
 
 Types may also be qualified, to indicate special properties of the objects being declared:
 constant, and element parameter.
