@@ -104,7 +104,7 @@ An _object_ is a named region of storage (?); an _lvalue_ is an expression refer
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit or 64-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit or 64-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable. Constants that do not fit in the bitsize of the other operand produce an error and cannot be used. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 Arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow
 and produce incorrect results.
