@@ -1,5 +1,5 @@
 ### Introduction
-This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard submitted 31 October 1988. Whenever possible, it addresses the same points of interest, while identifying differences to avoid any surprises to the experienced C/C++ programmer.
+This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard submitted 31 October 1988 [K&R, 1988]. Whenever possible, it addresses the same points of interest, while identifying differences to avoid any surprises to the experienced C/C++ programmer.
 
 The **ulam** compiler is written in C++, and its output is heavily templated C++.
 
@@ -45,7 +45,7 @@ An integer constant may be suffixed by the letter `u` or `U` to indicate that it
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
-A unary variable or named constant initialized to a value, `n`, will be stored internally as n-ones.
+A unary variable or named constant initialized to a value, `n`, stored internally as n-ones.
 
 Special keyword `self`, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
@@ -104,9 +104,9 @@ An _object_ is a named region of storage (?); an _lvalue_ is an expression refer
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit or 64-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins. A quark along with anything else always goes to Int (the `toInt` method per quark, if present, is responsible for its conversion).
+Except for 2 Unsigned operands, all arithmetic operations are performed as 32-bit or 64-bit signed integers. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; constants are cast to the unsigned bitsize of the variable. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
-Arithmetic operations saturate the bitsize of their type. As in C, 32-bit or 64-bit operations may overflow
+Arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow
 and produce incorrect results.
 
 ####Logical
@@ -305,6 +305,7 @@ constant, and element parameter.
 
 The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
 
+
 ####Enumerations
 Are not currently supported except as named constants.
 
@@ -346,14 +347,14 @@ Arrays cannot be initialized in their declaration at this time. Named constants 
 #####Type Names
 
 #####Typedef
-Declarations whose storage class specifier is `typedef` do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names.
+Declarations whose storage class specifier is `typedef` do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names. A typedef in another class may be referred to by using the select operator (dot).
 
 #####Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
-In _ulam_, a type is uniquely defined by its: base type, bit size, and array size.
+In _ulam_, a type is uniquely defined by its 'key'.  An ulam key type consists of a: base type, bit size, and array size.
 
-An element, quark, union or named constant with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.
+An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to link to its 'template' class type.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
