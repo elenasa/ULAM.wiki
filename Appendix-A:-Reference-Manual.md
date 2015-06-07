@@ -111,7 +111,7 @@ Arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 6
 and produce incorrect results.
 
 ####Logical
-All logical operations are performed as Bool. The bitsize is the size of the left operand if it is a Bool; otherwise the size of the right operand if it is a Bool; and, if neither are Bool, the default Bool bitsize is used (currently 1-bit).
+All logical operations are performed as Bool. The bitsize is the size of the left operand if it is a Bool type; otherwise the size of the right operand if it is a Bool type; and, if neither are Bool, the default Bool bitsize is used.
 
 ####Comparison
 Same as arithmetic rules.
