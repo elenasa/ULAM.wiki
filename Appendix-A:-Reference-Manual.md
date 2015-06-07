@@ -193,7 +193,9 @@ Is not currently supported at this time.
 The operand of the `!` operator is a boolean type, and the result is `true` if the value of its operand compares equal to `false`, and `false` otherwise. The type of the result is Bool.
 
 ####Casts
-A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is call a **cast**.  An expression with a cast is not an _lvalue_.
+A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. 
+
+Any type may be cast to a 'Void'; a Void type can only be cast to a Void.
 
 ####Class Relational Operators
 _ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
