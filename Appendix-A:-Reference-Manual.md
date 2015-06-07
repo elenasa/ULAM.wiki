@@ -305,7 +305,6 @@ constant, and element parameter.
 
 The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
 
-
 ####Enumerations
 Are not currently supported except as named constants.
 
@@ -498,7 +497,7 @@ In _ulam_, an **element** is an object consisting of a sequence of named members
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
                  ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member; and, all members begin at the same offset 0.
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + 
                         ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
@@ -526,7 +525,7 @@ specifies the _return_ type, and function parameters are optional:
 `<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
 
 A function may return an arithmetic type, an atom, element, quark or union, or **Void**,
-but not a function, or an array (that exceeds 32-bits or 64-bits). 
+but not a function, or an array that exceeds 32-bits or 64-bits. 
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, however, unlike C, except for numeric constants they are _not_ "converted as necessary". Hence, _ulam_ continues the notion that types of similar base type yet varying bitsizes are distinct types. 
 
