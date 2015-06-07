@@ -69,19 +69,19 @@ Packed storage designations for objects:
 
 
 #### Basic Types
-There are several fundamental, or primitive, types that can be declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
+There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
 
-| Ulam type | Interpretation | Ordered/Integral |
-|:--:| :---:|:--:|
-| `Unary(_k_)` | Base 1 (population count) | Y |
-| `Unsigned(_k_)` | Base 2 positional | Y |
-| `Int(_k_)` | Two's complement base 2 | Y |
-| `Bool(_k_)` | Boolean (majority of pop. count) | Y |
-| `Bits(_k_)` | Uninterpreted bit values | N |
-| `Void` | Empty set of values | N |
+| Ulam type | Interpretation | Ordered/Integral | Default (_k_) |
+|:--:| :---:|:--:|:-:|
+| `Unary(_k_)` | Base 1 (population count) | Y | 32 |
+| `Unsigned(_k_)` | Base 2 positional | Y | 32 |
+| `Int(_k_)` | Two's complement base 2 | Y | 32 |
+| `Bool(_k_)` | Boolean (majority of pop. count) | Y | 1 |
+| `Bits(_k_)` | Uninterpreted bit values | N | 32 |
+| `Void` | Empty set of values | N | 0 |
 
 #### Derived Types
-Derived types are constructed from the primitive types as follows:
+Derived types are constructed from the basic types as follows:
   - **array** of objects of a given type;
   - **function**, returning an object of a given type; a class member;
   - **element**, a _class_ containing a sequence of objects of various types;
