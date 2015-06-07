@@ -240,7 +240,7 @@ The shift operators group from left-to-right and must be integral. The result of
 
 `<SHIFTOP> := '<<' | '>>'`
 
-In _ulam_, the bit-size of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
+In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
 
 #####Relational Operators
 The relational operators group left-to-right. The operands are primitive types.
@@ -279,7 +279,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator treats an atom or element object referred to by the lefthand side identifier as a specific element or quark type when the object either **has** a quark, or **is** an element, of this type (rhs).
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **has** a quark, or **is** an element of this type. If more than one of this type exists, the first one is used.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
