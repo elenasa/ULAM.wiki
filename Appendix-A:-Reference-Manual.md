@@ -84,10 +84,10 @@ There are several fundamental, primitive types that can be declared in widths (_
 Derived types are constructed from the basic types as follows:
   - **array** of objects of a given type;
   - **function**, returning an object of a given type; a class member;
-  - **element**, a _class_ containing a sequence of objects of various types;
-  - **quark**, a _structure_ containing a sequence of objects of various types;
-  - **union**, a quark capable of containing any one of several objects of various types;
-  - **atom**, a _class instance_.
+  - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits (= 96-25);
+  - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
+  - **union**, a quark capable of containing any one of several objects of various types; 
+  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type, and error correction.
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce the space requirements of an object:
