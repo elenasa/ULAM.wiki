@@ -25,7 +25,7 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-| Basic Types | Derived Types | Type Qualifiers | Control | Pre-process | Conditional | Values | 
+| Basic Types | Derived Types | Type Qualifiers | Control | Pre- Process | Conditional | Values | 
 |:--|:--|:--|:--|:--| :--| :-- |
 |Bits|element|constant  | break | load | as | false |
 |Bool|quark| element | continue | ulam | has | maxof | 
