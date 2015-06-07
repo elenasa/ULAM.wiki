@@ -101,10 +101,10 @@ The **constant** keyword preceding a declared object with a value, announces its
 An _object_ is a named region of storage; an _lvalue_ is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
+Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned integers. Bool and Unary types convert to Unsigned. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error and cannot be used. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned integers. Bool and Unary types convert to Unsigned. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 Arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow
 and produce incorrect results.
@@ -116,11 +116,11 @@ All logical operations are performed as Bool. The bitsize is the size of the lef
 Same as arithmetic rules.
 
 ####Shift
-All shift operations are performed as the type of the lefthand side.
+All shift operations are performed as the type of the lefthand side. Bool types shift as 'Bits'; Unary types shift as 'Unsigned'.
 
-Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left logical shift operation `3 << 2` for the same type is 4 as bits drop off.   
+Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
-In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change. Negative shifts return 0 due to an implicit cast to Unsigned.
+In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change. Negative shifts return 0 due to an implicit cast of the shift value to Unsigned.
 
 ####Bitwise
 When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to `Bits`.
