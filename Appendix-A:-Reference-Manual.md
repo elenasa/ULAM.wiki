@@ -70,7 +70,7 @@ Packed storage designations for objects:
 #### Basic Types
 There are several fundamental, or primitive, types that can be declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
 
-| Ulam type | Interpretation | Ordered |
+| Ulam type | Interpretation | Ordered/Integral |
 |:--:| :---:|:--:|
 | `Unary(_k_)` | Base 1 (population count) | Y |
 | `Unsigned(_k_)` | Base 2 positional | Y |
@@ -223,17 +223,17 @@ The **maxof** operator yields the greatest possible value of the type of its ope
 ####Binary Operators
 
 #####Multiplicative Operators
-The multiplicative operators group from left-to-right.  The operands of `*` and `/` must have arithmetic type; the operands of `%` must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
+The multiplicative operators group from left-to-right and must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
 `<MULOP> := '*' | '/' | '%'`
 
 #####Additive Operators
-The additive operators group from left-to-right. 
+The additive operators group from left-to-right and must have integral type. 
 
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right. Each operand must be integral, and is subject to integral promotion.
+The shift operators group from left-to-right and must be integral. The result of the shift is the type of the left operand.
 
 `<SHIFTOP> := '<<' | '>>'`
 
