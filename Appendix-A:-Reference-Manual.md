@@ -327,7 +327,7 @@ Pointers are  invisible to the _ulam_ programmer.
 
 #####Array Declarators
 When the constant expression is present within square brackets, it must have integral type, and value 0 or
-greater.  Multi-dimensional arrays are based on a single-dimensional array. Two quark method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access these arrays.
+greater.  Multi-dimensional arrays are based on a single-dimensional array. Two quark method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
 
@@ -495,7 +495,7 @@ Element and quarks optionally may be defined as _template_ with one or more clas
 
 
 ####Element and Quark Definitions
-In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an atom. 
+In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` unless they are qualified as `element` parameters. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
 
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
                  ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
