@@ -551,7 +551,7 @@ Within a translation unit, all declarations of the same object or function ident
 _ulam_ generates the **static** specifier for element function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
 
 #####Preprocessing
-_ulam_ supports only three preprocessing directives: **use**, **load**, and **ulam**.
+_ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
 
 The **ulam** directive specifies the version of the language.
 
