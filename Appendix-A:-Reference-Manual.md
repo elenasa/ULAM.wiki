@@ -25,16 +25,16 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-| Basic Types | Derived Types | Types Qualifiers | Control | Pre-process | Conditional | Values | 
+| Basic Types | Derived Types | Type Qualifiers | Control | Pre-process | Conditional | Values | 
 |:--|:--|:--|:--|:--| :--| :-- |
-|Bits||constant  | break | load | as | false |
-|Bool|element| element | continue | ulam | has | maxof | 
-|Int|typedef| typedef | else | use | is | minof |
-|Unsigned|quark|  | for |||self|
-|Unary|union|  | _goto_ |||sizeof| 
-|Void||  | if |||true|
-||native|  | return ||||
-||Atom|  |while|||
+|Bits|element|constant  | break | load | as | false |
+|Bool|quark| element | continue | ulam | has | maxof | 
+|Int|union| typedef | else | use | is | minof |
+|Unary|Atom|  | for |||self|
+|Unsigned||  | _goto_ |||sizeof| 
+|Void|native|  | if |||true|
+|||  | return ||||
+|||  |while|||
 
 
 Note: Table entries italicized are for internal use only.
@@ -42,14 +42,14 @@ Note: Table entries italicized are for internal use only.
 #### Constants
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary and boolean. 
 
-An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`.
+An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
+as defined in 'C'.
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
-A unary variable or named constant initialized to a value, `n`, stored internally as n-ones.
+A Unary variable or named constant initialized to a value, `n`, stored internally as n-ones.
 
 Special keyword `self`, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
-
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
