@@ -27,14 +27,14 @@ The following identifiers are reserved for use as keywords and may not be used o
 
 | Derived Types | Primitive Types | Control | Pre-process | Conditional | Values | 
 |:--|:--|:--|:--| :--| :-- |
-|constant| Atom | break | load | as | false |
+|constant|  | break | load | as | false |
 |element| Bits | continue | ulam | has | maxof | 
 |typedef| Bool | else | use | is | minof |
 |quark| Int | for |||self|
 |union| Unsigned | _goto_ |||sizeof| 
 || Unary | if |||true|
 |native| Void | return ||||
-||  |while|||
+|Atom|  |while|||
 
 Note: Table entries italicized are for internal use only.
 
