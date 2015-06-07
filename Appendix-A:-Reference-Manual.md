@@ -25,16 +25,17 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-| Derived Types | Primitive Types | Control | Pre-process | Conditional | Values | 
-|:--|:--|:--|:--| :--| :-- |
-|constant|  | break | load | as | false |
-|element| Bits | continue | ulam | has | maxof | 
-|typedef| Bool | else | use | is | minof |
-|quark| Int | for |||self|
-|union| Unsigned | _goto_ |||sizeof| 
-|| Unary | if |||true|
-|native| Void | return ||||
-|Atom|  |while|||
+| Basic Types | Derived Types | Types Qualifiers | Control | Pre-process | Conditional | Values | 
+|:--|:--|:--|:--|:--| :--| :-- |
+|Bits||constant  | break | load | as | false |
+|Bool|element| element | continue | ulam | has | maxof | 
+|Int|typedef| typedef | else | use | is | minof |
+|Unsigned|quark|  | for |||self|
+|Unary|union|  | _goto_ |||sizeof| 
+|Void||  | if |||true|
+||native|  | return ||||
+||Atom|  |while|||
+
 
 Note: Table entries italicized are for internal use only.
 
