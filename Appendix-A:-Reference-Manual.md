@@ -43,7 +43,7 @@ Note: Table entries italicized are for internal use only.
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary and boolean. 
 
 An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
-as defined in 'C'.
+(e.g., bell, backslash, newline, ..) as defined in 'C'.
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
