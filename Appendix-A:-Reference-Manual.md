@@ -193,9 +193,9 @@ Is not currently supported at this time.
 The operand of the `!` operator is a boolean type, and the result is `true` if the value of its operand compares equal to `false`, and `false` otherwise. The type of the result is Bool.
 
 ####Casts
-A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. 
+A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a 'Void'; a Void type can only be cast to a Void.
 
-Any type may be cast to a 'Void'; a Void type can only be cast to a Void.
+In _ulam_, all primitive type casts saturate in the destination type.
 
 ####Class Relational Operators
 _ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
@@ -288,7 +288,7 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
 
-The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place.
+The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type.
 
 An expression of the form E1 op = E2 is equivalent to E1 = E1 op (E2) except that E1 is evaluated only once.
 
@@ -551,7 +551,7 @@ Data members of elements and quarks may be declared after they are used.
 #####Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
 
-_ulam_ generates the **static** specifier for element function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
+_Ulam_ generates the **static** specifier for element function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
 
 #####Preprocessing
 _ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
@@ -579,7 +579,7 @@ causes the replacement of that line by the entire contents of the file, Filename
 ######Pragmas
 ######Null directive
 ######Predefined Names
-  Are currently not supported in _ulam_. However, they may apply to _native_ _ulam_ functions.
+  Currently not supported in _ulam_, however, they may apply to _native_ _ulam_ functions.
 
 
 
