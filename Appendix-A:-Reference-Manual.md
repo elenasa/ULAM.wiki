@@ -70,14 +70,14 @@ Packed storage designations for objects:
 #### Basic Types
 There are several fundamental, or primitive, types that can be declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
 
-| Ulam type | Interpretation |
-|:--:| :---:|
-| `Unary(_k_)` | Base 1 (population count) |
-| `Unsigned(_k_)` | Base 2 positional |
-| `Int(_k_)` | Two's complement base 2 | 
-| `Bool(_k_)` | Boolean (majority of pop. count) |
-| `Bits(_k_)` | Uninterpreted bit values |
-| `Void` | Empty set of values |
+| Ulam type | Interpretation | Ordered |
+|:--:| :---:|:--:|
+| `Unary(_k_)` | Base 1 (population count) | Y |
+| `Unsigned(_k_)` | Base 2 positional | Y |
+| `Int(_k_)` | Two's complement base 2 | Y |
+| `Bool(_k_)` | Boolean (majority of pop. count) | Y |
+| `Bits(_k_)` | Uninterpreted bit values | N |
+| `Void` | Empty set of values | N |
 
 #### Derived Types
 Derived types are constructed from the primitive types as follows:
@@ -98,7 +98,7 @@ The **constant** keyword preceding a declared object with a value, announces its
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
 ###Objects and Lvalues
-An _object_ is a named region of storage (?); an _lvalue_ is an expression referring to an object. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
+An _object_ is a named region of storage; an _lvalue_ is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name "lvalue" originates from the assignment expression `y = x` where the left operand y must be an `lvalue` expression. Each operator specifies whether it expects `lvalue` operands and whether it yields an `lvalue`. 
 
 ###Conversions
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, and bitwise operations in _ulam_ follow: 
@@ -139,7 +139,7 @@ An `lvalue` expression in square brackets is a postfix expression denoting a sub
 
 `<IDENT> + '[' + <EXPRESSION> + ']'`
 
-The expression value is an integral constant.
+The subscript expression must be castable to Int. Out-of-bound array references undetectable by the compiler will cause a runtime failure.  
 
 #####Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
@@ -210,11 +210,11 @@ Three bounds "of" operators, applied to objects or types, yield constant values 
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof'`
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When `sizeof` is applied to an array object, the result is the total number of bits in the array, that is, the number of elements times the size of one element. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned integral constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When `sizeof` is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, or array. The result is the type of the operand.
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array, or unordered type. The result is the type of the operand.
 
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, or array. The result is the type of the operand.
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
