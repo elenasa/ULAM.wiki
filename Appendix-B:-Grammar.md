@@ -9,7 +9,7 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAMS>
     <CLASS_PARAM>  := <TYPE> + <VAR_DECL>
     <CLASS_BLOCK> := '{' + <DATA_MEMBERS> + '}'
-    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | 
+    <DATA_MEMBERS> := ( 0 | <FUNC_DEF> | <PARAMETER_DEF> + ';' | 
                       <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*
 
     <TYPE_TOKEN> := 'Int' | 'Unsigned' | 'Bool' | 'Unary' | 'Bits' |
@@ -20,6 +20,7 @@ Below is a recapitulation of the grammar that was given throughout Appendix A. I
     <TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>
     <TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'
     <CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>
+    <PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>
 
     <DECL> := <TYPE> + <VAR_DECLS>
     <VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>
