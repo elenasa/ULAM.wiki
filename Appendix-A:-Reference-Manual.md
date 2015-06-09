@@ -240,7 +240,9 @@ The shift operators group from left-to-right and must be integral. The result of
 
 `<SHIFTOP> := '<<' | '>>'`
 
-In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits.
+In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
+
+Bool type is not supported; suggest casting to Bits.
 
 #####Relational Operators
 The relational operators group left-to-right. The operands are primitive types.
