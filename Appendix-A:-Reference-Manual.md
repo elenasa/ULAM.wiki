@@ -20,7 +20,7 @@ Two types of comments are supported: traditional C style comments that begin wit
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, constants, methods, and class instances. Strings are not supported at this time.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. _ulam_ extends this difference, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, constants, model parameters, methods, and class instances. Strings are not supported at this time.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
@@ -28,7 +28,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- Process|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|element|constant|break|load| as | false |
-|Bool|quark|element|continue| ulam | has | maxof | 
+|Bool|quark|parameter|continue| ulam | has | maxof | 
 |Int|union|typedef|else| use | is | minof |
 |Unary|Atom||for|||self|
 |Unsigned|| |_goto_|||sizeof| 
@@ -52,7 +52,7 @@ A Unary variable or named constant initialized to a value, `n`, stored internall
 Special keyword `self`, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
 ### Meaning of Identifiers
-Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, function call arguments, and objects. An object is also called a _variable_. 
+Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
@@ -92,9 +92,9 @@ Derived types are constructed from the basic types as follows:
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce the space requirements of an object:
 
-An **element parameter**, indicated by the keyword `element` preceding a declared element object is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs.
-
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
+
+A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is only modifiable by the MFM Simulator.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
@@ -107,8 +107,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 ####Arithmetic
 Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned integers. Bool and Unary types convert to Unsigned. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
-Arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow
-and produce incorrect results.
+In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 ####Logical
 All logical operations are performed as Bool. The bitsize is the size of the left operand if it is a Bool type; otherwise the size of the right operand if it is a Bool type; and, if neither are Bool, the default Bool bitsize is used.
@@ -300,7 +299,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between 'declaration' and 'definition' is different in **ulam** than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with named constants where ever they occur. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with model parameters, and, named constants where ever they occur. Required initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. 
@@ -469,6 +468,11 @@ Named constants are preceded by the keyword `constant`. It announces its value w
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
+#####Model Parameter Statements
+Model parameters are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. It is a data member and occupies no space in the element or quark it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+
+`<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
+
 #####Return Statement
 A function returns to its caller by the **return** statement. When **return** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
 
@@ -481,7 +485,7 @@ A **program definition** is a _translational_ unit of input provided to the _ula
 
 Each element, quark or union, consists of a sequence of variable declarations, typedefs, named constant definitions, or function definitions, collectively called **data members**:
 
-`<DATA_MEMBERS> := ( 0 | <FUNC_DEF> | ('element' | 0 ) + <DECL> + ';' | <TYPE_DEF> + ';' |                 <CONST_DEF> + ';' )*`
+`<DATA_MEMBERS> := ( 0 | <FUNC_DEF> | <PARAMETER_DEF> + ';' | <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*`
 
 The scope of these declarations persists to the end of the translational unit in which they are declared, just as the effect of declarations within blocks persists to the end of the block. A class block may be empty.
 
