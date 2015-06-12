@@ -71,14 +71,14 @@ Packed storage designations for objects:
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
 
-| Ulam type | Interpretation | Ordered/Integral | Default (_k_) |
-|:--:| :---:|:--:|:-:|
-| `Unary(_k_)` | Base 1 (population count) | Y | 32 |
-| `Unsigned(_k_)` | Base 2 positional | Y | 32 |
-| `Int(_k_)` | Two's complement base 2 | Y | 32 |
-| `Bool(_k_)` | Boolean (majority of pop. count) | Y | 1 |
-| `Bits(_k_)` | Uninterpreted bit values | N | 32 |
-| `Void` | Empty set of values | N | 0 |
+| Ulam type | Interpretation | Ordered/Integral | Default (_k_) | Abrv. |
+|:--:| :---:|:--:|:-:|:--:|
+| `Unary(_k_)` | Base 1 (population count) | Y | 32 |y|
+| `Unsigned(_k_)` | Base 2 positional | Y | 32 |u|
+| `Int(_k_)` | Two's complement base 2 | Y | 32 |i|
+| `Bool(_k_)` | Boolean (majority of pop. count) | Y | 1 |b|
+| `Bits(_k_)` | Uninterpreted bit values | N | 32 |t|
+| `Void` | Empty set of values | N | 0 |v|
 
 #### Derived Types
 Derived types are constructed from the basic types as follows:
@@ -474,7 +474,7 @@ Model parameters are preceded by the keyword `parameter`. Unlike a named constan
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Return Statement
-A function returns to its caller by the **return** statement. When **return** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
+A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
@@ -534,7 +534,7 @@ specifies the _return_ type, and function parameters are optional:
 `<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
 
 A function may return an arithmetic type, an atom, element, quark or union, or **Void**,
-but not a function, or an array that exceeds 32-bits or 64-bits. 
+but not a function, or an array that exceeds 64-bits. 
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, however, unlike C, except for numeric constants they are _not_ "converted as necessary". Hence, _ulam_ continues the notion that types of similar base type yet varying bitsizes are distinct types. 
 
