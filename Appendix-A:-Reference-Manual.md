@@ -27,12 +27,12 @@ The following identifiers are reserved for use as keywords and may not be used o
 
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- Process|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
-|Bits|element|constant|break|load| as | false |
-|Bool|quark|parameter|continue| ulam | has | maxof | 
-|Int|union|typedef|else| use | is | minof |
+|Bits|element|constant|break|load|as|false|
+|Bool|quark|parameter|continue|ulam|has|maxof| 
+|Int|union|typedef|else|use|is|minof|
 |Unary|Atom||for|||sizeof|
 |Unsigned|| |_goto_|||true| 
-|Void|native|| if ||||
+|Void|native||if||||
 ||||return||||
 ||||while|||
 
@@ -47,7 +47,7 @@ An integer constant may be suffixed by the letter `u` or `U` to indicate that it
 
 Boolean values, `true` and `false` initialize all bits to one and zero, respectively.
 
-A Unary variable or named constant initialized to a value, `n`, stored internally as n-ones.
+A Unary variable or named constant initialized to a value, `n`, represented internally as n-ones.
 
 Special keyword `self`, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
@@ -69,7 +69,7 @@ Packed storage designations for objects:
 
 
 #### Basic Types
-There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths.
+There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names.
 
 | Ulam type | Interpretation | Ordered/Integral | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:--:|
@@ -103,7 +103,7 @@ The **constant** keyword preceding a declared object with a value, announces its
 
 A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is only modifiable by the MFM Simulator.
 
-The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
+A **typedef**, indicated by the keyword 'typedef' preceding a type is an _alias_ for a type. A 'typedef' specifier does not reserve storage.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
