@@ -103,6 +103,8 @@ The **constant** keyword preceding a declared object with a value, announces its
 
 A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is only modifiable by the MFM Simulator.
 
+The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
+
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
 ###Objects and Lvalues
@@ -201,7 +203,7 @@ The operand of the `!` operator is a boolean type, and the result is `true` if t
 ####Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a 'Void'; a Void type can only be cast to a Void.
 
-In _ulam_, all primitive type casts saturate in the destination type.
+In _ulam_, all primitive type casts saturate in the destination type. A 'quark' casts to an Int when the 'toInt' method is present.
 
 ####Class Relational Operators
 _ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
@@ -309,12 +311,10 @@ The distinction between 'declaration' and 'definition' is different in **ulam** 
 In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with model parameters, and, named constants where ever they occur. Required initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length may declared in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. 
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediate after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared:
-constant, and element parameter.
-
-The **typedef** specifier does not reserve storage. It is an _alias_ for a type.
+constant, and model parameter. The 'typedef' specifier is an _alias_ for a type.
 
 ####Enumerations
 Are not currently supported except as named constants.
