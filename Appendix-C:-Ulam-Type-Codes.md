@@ -56,7 +56,30 @@ An element, scalar, bitsize 32, name 'Foo' with no class parameters:
 `Ue_102323Foo10`
 
 
+A 'custom array' get method for quark Bar:
+
+`Uf_4aref`
+
+
 The "hidden" variable, self:
 
 `Uv_4self`
 
+An immediate Int:
+
+`Ui_Ut_102321i`
+
+An immediate Atom:
+
+`Ui_Ut_102961a`
+
+A function argument, named 'index':
+
+`Uv_5index`
+
+The declaration, for a 'custom array' get method for quark 'Bar' that returns an Atom:
+
+_ulam_ code: `Atom aRef(Int index) native;`
+
+`template<class CC, u32 POS>
+Ui_Ut_102961a<CC> Uq_10133Bar10<CC,POS>::Uf_4aref(UlamContext<CC>& uc, T& Uv_4self, Ui_Ut_102321i Uv_5index);   //native  `                                                                |
