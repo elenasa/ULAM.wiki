@@ -59,7 +59,7 @@ A name also has _scope_, the region of the program in which it is known, and whe
 #### Storage
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
 
-Packed storage designations for objects:
+Packed storage designations for _ulam_ objects:
 
 | Storage | 'Fits Into' |
 |:--| :---|
@@ -101,9 +101,9 @@ In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce 
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is only modifiable by the MFM Simulator.
+A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator.
 
-A **typedef**, indicated by the keyword 'typedef' preceding a type is an _alias_ for a type. A 'typedef' specifier does not reserve storage.
+A **typedef**, indicated by the keyword 'typedef' preceding a type and a type identifier, is an _alias_ for a type. A 'typedef' specifier does not reserve storage.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object.
 
