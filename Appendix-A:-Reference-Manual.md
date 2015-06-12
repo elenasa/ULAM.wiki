@@ -30,9 +30,9 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bits|element|constant|break|load| as | false |
 |Bool|quark|parameter|continue| ulam | has | maxof | 
 |Int|union|typedef|else| use | is | minof |
-|Unary|Atom||for|||self|
-|Unsigned|| |_goto_|||sizeof| 
-|Void|native|| if |||true|
+|Unary|Atom||for|||sizeof|
+|Unsigned|| |_goto_|||true| 
+|Void|native|| if ||||
 ||||return||||
 ||||while|||
 
@@ -87,7 +87,14 @@ Derived types are constructed from the basic types as follows:
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits (= 96-25);
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
-  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type, and error correction.
+  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
+  - **self**, hidden function argument: type Atom in quark, o.w. type of element for elements.
+
+#### Reserved Method Names
+The following 'quark' methods indicate special functionality in _ulam_.
+  - **toInt**, a 'cast' method: takes no arguments and returns an Int type;
+  - **aref**, a _custom array_ 'get' method: takes an Int argument as index, returns array item type value; 
+  - **aset**, a _custom array_ 'set' method: takes an Int argument as index, and array item type value.
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce the space requirements of an object:
