@@ -65,7 +65,7 @@ An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
 `Ue_102323Foo10`
 
 
-Next, a mangled function declaration and a model parameter that use these pieces.
+Next, two rich examples, a mangled function declaration and a model parameter, that use and extend what we've covered so far.
 
 
 ##### Custom Array Method Example
