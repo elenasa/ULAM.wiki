@@ -101,7 +101,7 @@ In addition to packed bit fields, _ulam_ has two qualifiers that help to reduce 
 
 The **constant** keyword preceding a declared object with a value, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator.
+A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type.
 
 A **typedef**, indicated by the keyword 'typedef' preceding a type and a type identifier, is an _alias_ for a type. A 'typedef' specifier does not reserve storage.
 
@@ -471,12 +471,12 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
 
 #####Constant Statements
-Named constants are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
+**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Model Parameter Statements
-Model parameters are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. It is a data member and occupies no space in the element or quark it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model parameters** are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
