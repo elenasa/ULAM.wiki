@@ -41,15 +41,21 @@ Leximited names include the number of characters in the name followed by the nam
 
 ### Mangled Name Examples
 
-A quark, scalar (arraysize 0), bitsize 3, named 'Bar' with no class parameters:
+
+##### Mangled Quark and Element Names
+
+
+A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`10133`) with no class parameters represented by the `10` after the name `3Bar`:
 
 `Uq_10133Bar10`
 
-An array of 2 of these quarks :
+
+An array of 2 of these quarks:
 
 `Ut_Uq_12133Bar10`
 
-A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters, types and values: Unsigned(3) = 5, and Bool = true:
+
+A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters (note `12` after the name), followed by the types and values: Unsigned(3) = 5, and Bool = true, `1013u15` and `1011b11` respectively:
 
 `Uq_10133Bar121013u151011b11`
  
@@ -59,26 +65,8 @@ An element, scalar, bitsize 32, name 'Foo' with no class parameters:
 `Ue_102323Foo10`
 
 
-A 'custom array' get method for quark Bar:
+##### Custom Array Method Example
 
-`Uf_4aref`
-
-
-The "hidden" variable, self:
-
-`Uv_4self`
-
-An immediate Int:
-
-`Ui_Ut_102321i`
-
-An immediate Atom:
-
-`Ui_Ut_102961a`
-
-A function argument, named 'index':
-
-`Uv_5index`
 
 The declaration, for a 'custom array' get method for quark 'Bar' that returns an Atom:
 
@@ -86,3 +74,58 @@ _ulam_ code: `Atom aRef(Int index) native;`
 
 `template<class CC, u32 POS>
 Ui_Ut_102961a<CC> Uq_10133Bar10<CC,POS>::Uf_4aref(UlamContext<CC>& uc, T& Uv_4self, Ui_Ut_102321i Uv_5index);   //native  `                                                                |
+
+Breaking down the pieces:
+
+Bar is a quark template with two C++ template arguments (CC and POS), whose mangled name is:
+
+`Uq_10133Bar10<CC,POS>::`
+
+
+The mangled name of the 'custom array' get method, 'aref':
+
+`Uf_4aref`
+
+
+The mangled name of the "hidden" argument, 'self', a reference to 'T' (typedef for this atom):
+
+`Uv_4self`
+
+
+The mangled type and mangled name of the first real argument, an immediate Int called 'index':
+
+`Ui_Ut_102321i  Uv_5index`
+
+
+The mangled return type, an immediate Atom, templated in CC:
+
+`Ui_Ut_102961a<CC>`
+
+
+The corresponding 'set' method is similar, taking the get method's return type as a second real argument and returning `void`.
+
+
+##### Mangled Model Parameter Name
+
+The mangled name of a _model parameter_ is a special case that includes the mangled name of the class in which it is defined.
+
+A _model parameter_ is like a "static" in 'C'; however, in _ulam_, it is an 'immediate' right-justified basic type that is unique to the element or quark class where it is defined; it is modifiable by the MFM Simulator, and is initialized at construction.
+
+For example, here's a model parameter, 'imp', defined inside a quark with a single _ulam_ class parameter:
+
+_ulam_ code: `quark S(Unsigned a) { parameter Bool(a) imp = true; }`
+
+
+It produces the following C++ code (type, name, and default value), for two unique S quarks with distinct arguments, S(1) and S(3):
+ 
+  `Ui_Ut_10111b  Uc_Uq_10101S11102321u11_Up_3imp(1u); //model parameter for S(1)`
+
+  `Ui_Ut_10131b  Uc_Uq_10101S11102321u13_Up_3imp(7u); //model parameter for S(3)`
+
+
+In this example, the model parameter type, 'Bool(a)', depends on S's class parameter 'a'. Their mangled names are: `Ui_Ut_10111b` and `Ui_Ut_10131b`.
+
+The mangled name for 'imp' starts with `Uc_` followed by the mangled name of S(1) or S(3), and `_Up_` preceding the mangled name of 'imp' (`3imp`). The default value, 'true', is the Unsigned representation for its corresponding Bool bitsize.
+
+
+
