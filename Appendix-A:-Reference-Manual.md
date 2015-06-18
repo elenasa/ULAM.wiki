@@ -10,7 +10,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: `ulam`, `use`, and `load`, and reduces the program to a sequence of tokens.
+It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: **ulam**, **use**, and **load**, and reduces the program to a sequence of tokens.
 
 #### Tokens
 There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds, and comments) is ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
@@ -171,7 +171,7 @@ The order of evaluation of arguments is unspecified, however, the arguments and 
 Argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only.
 
 #####Member Select Expression
-A postfix expression followed by a **dot** followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
+A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
@@ -276,9 +276,9 @@ Logical operators group left-to-right. The result is Bool.
 
 `<LOGICALOP> := '&&' | '||'`
 
-Logical AND operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is _true_, the right operand is evaluated.  The expression's value is true _iff_ both operands are _true_. The result is Bool.
+Logical **and** operator guarantees left-to-right evaluation: the first operand is evaluated including all of its side-effects; if it is _true_, the right operand is evaluated.  The expression's value is true _iff_ both operands are _true_. The result is Bool.
 
-Logical OR operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is _false_, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
+Logical **or** operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is _false_, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
 
 ####Conditional Operator
 The conditional operator (?:) is not currently supported at this time.
@@ -316,7 +316,7 @@ In _ulam_, identifiers are declared as: **data members** of element, quark, or u
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediate after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared:
-constant, and model parameter. The 'typedef' specifier is an _alias_ for a type.
+constant, and model parameter. The **typedef** specifier is an _alias_ for a type.
 
 ####Enumerations
 Are not currently supported except as named constants.
