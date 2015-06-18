@@ -50,7 +50,7 @@ A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013
 `Uq_10133Bar10`
 
 
-An array of 2 of these quarks (one digit changed):
+An array of 2 of these quarks (hint, one digit changed!):
 
 `Ut_Uq_12133Bar10`
 
@@ -65,9 +65,12 @@ An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
 `Ue_102323Foo10`
 
 
+Next, a mangled function declaration and a model parameter that use these pieces.
+
+
 ##### Custom Array Method Example
 
-The declaration, for a 'custom array' get method for quark 'Bar' that returns an Atom:
+The declaration, for a 'custom array' _get_ method for quark 'Bar' that returns an Atom:
 
 _ulam_ code: `Atom aRef(Int index) native;`
 
@@ -101,7 +104,8 @@ The mangled return type, an immediate Atom, templated in CC:
 `Ui_Ut_102961a<CC>`
 
 
-The corresponding 'set' method is similar, taking the get method's return type as a second real argument and returning `void`.
+The corresponding _set_ method is similar, taking the get method's return type as a second real argument and returning `void`.
+
 
 
 ##### Mangled Model Parameter Name
@@ -122,9 +126,11 @@ It produces the following C++ code (type, name, and default value), for two uniq
   `Ui_Ut_10131b  Uc_Uq_10101S11102321u13_Up_3imp(7u); //model parameter for S(3)`
 
 
-In this example, the model parameter type, 'Bool(a)', depends on S's class parameter 'a'. Their mangled names are: `Ui_Ut_10111b` and `Ui_Ut_10131b`.
+In this example, the model parameter type, Bool(a), depends on S's class parameter 'a'. Their mangled names are: `Ui_Ut_10111b` and `Ui_Ut_10131b`.
 
-The mangled name for 'imp' starts with `Uc_` followed by the mangled name of S(1) or S(3), and `_Up_` preceding the mangled name of 'imp' ( `3imp` ). The default value, 'true', is the Unsigned representation for its corresponding Bool bitsize.
+The mangled name for 'imp' starts with `Uc_` followed by the mangled name of S(1) or S(3), and the parameter prefix `_Up_` followed by the mangled name of 'imp' ( `3imp` ). The default value, _true_, is the Unsigned representation for its corresponding Bool bitsize.
+
+
 
 
 
