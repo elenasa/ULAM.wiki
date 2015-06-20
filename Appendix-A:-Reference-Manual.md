@@ -126,7 +126,7 @@ All logical operations are performed as Bool. The bitsize is the size of the lef
 Same as arithmetic rules.
 
 ####Shift
-All shift operations are performed as the type of the lefthand side. Unary types shift as Unsigned. Bool types require an explicit cast (e.g. Bits). Quarks cast to Int provided the toInt method exists. Atom and
+All shift operations are performed as the type of the lefthand side. Unary types shift as Unsigned. Bool types require an explicit cast (e.g. Bits). Quarks cast to Int provided the toInt method exists; Atom and
 element shifts are not supported.
 
 Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2` for the same type is 4 as bits drop off.   
@@ -247,7 +247,7 @@ The additive operators group from left-to-right and must have integral type.
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right and must be integral. The result of the shift is the type of the left operand.
+The shift operators group from left-to-right and must be castable as an integral. The result of the shift is the integral type of the left operand.
 
 `<SHIFTOP> := '<<' | '>>'`
 
@@ -263,7 +263,7 @@ The relational operators group left-to-right. The operands are primitive types.
 The result is 0 if the specified relation is _false_ and 1 if it is _true_. The type of the result is Bool (1-bit).
 
 #####Equality Operators
-The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus a<b == c<d is 1 whenever a<b and c<d have the same truth-value.)
+The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
