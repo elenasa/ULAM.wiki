@@ -77,7 +77,7 @@ There are several fundamental, primitive types that can be declared in widths (_
 | `Unary(_k_)` | Base 1 (population count) | Y | 32 |y|
 | `Unsigned(_k_)` | Base 2 positional | Y | 32 |u|
 | `Int(_k_)` | Two's complement base 2 | Y | 32 |i|
-| `Bool(_k_)` | Boolean (majority of pop. count) | Y | 1 |b|
+| `Bool(_k_)` | Boolean (majority of pop. count) | Y/N | 1 |b|
 | `Bits(_k_)` | Uninterpreted bit values | N | 32 |t|
 | `Void` | Empty set of values | N | 0 |v|
 
