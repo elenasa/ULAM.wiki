@@ -126,7 +126,8 @@ All logical operations are performed as Bool. The bitsize is the size of the lef
 Same as arithmetic rules.
 
 ####Shift
-All shift operations are performed as the type of the lefthand side. Bool types shift as Bits; Unary types shift as Unsigned.
+All shift operations are performed as the type of the lefthand side. Unary types shift as Unsigned. Bool types require an explicit cast (e.g. Bits). Quarks cast to Int provided the toInt method exists. Atom and
+element shifts are not supported.
 
 Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
@@ -252,7 +253,7 @@ The shift operators group from left-to-right and must be integral. The result of
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Bool type is not supported; suggest casting to Bits.
+Bool type is not supported; suggest casting to Bits. Unary types shift as Unsigned. Quarks cast to Int provided the toInt method exists. Atom and element shifts are not supported.
 
 #####Relational Operators
 The relational operators group left-to-right. The operands are primitive types.
