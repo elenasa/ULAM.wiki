@@ -42,12 +42,12 @@ Note: Table entries italicized are for internal use only.
 #### Constants
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary and boolean. 
 
-An integer constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal integers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
-(e.g., bell, backslash, newline, ..) as defined in 'C'.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
+(e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
 Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively.
 
-A Unary variable or named constant initialized to a value, _n_, represented internally as n-ones.
+A Unary variable or named constant initialized to a value _n_, is represented internally as n-ones.
 
 Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
@@ -72,12 +72,12 @@ Packed storage designations for _ulam_ objects:
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
 
-| Ulam type | Interpretation | Ordered/Integral | Default (_k_) | Abrv. |
+| Ulam type | Interpretation | Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:--:|
 | `Unary(_k_)` | Base 1 (population count) | Y | 32 |y|
 | `Unsigned(_k_)` | Base 2 positional | Y | 32 |u|
 | `Int(_k_)` | Two's complement base 2 | Y | 32 |i|
-| `Bool(_k_)` | Boolean (majority of pop. count) | Y/N | 1 |b|
+| `Bool(_k_)` | Boolean (majority of pop. count) | Y | 1 |b|
 | `Bits(_k_)` | Uninterpreted bit values | N | 32 |t|
 | `Void` | Empty set of values | N | 0 |v|
 
@@ -112,10 +112,10 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
+Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts require no-loss of data; otherwise explicit casts are necessary. The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned integers. Bool and Unary types convert to Unsigned. If one operand is unsigned, and the other isn't, a warning is given, but signed integer wins unless it's a constant; those constants are cast to the unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned 'ordered' numbers. Bool and Unary types convert to unsigned. Bits are not ordered. If one operand is unsigned, and the other isn't, an error is given for a signed variable with an unsigned destination regardless of the size, or an unsigned variable whose the destination bitsize is not bigger; constants are cast to the unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
@@ -123,7 +123,7 @@ In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 
 All logical operations are performed as Bool. The bitsize is the size of the left operand if it is a Bool type; otherwise the size of the right operand if it is a Bool type; and, if neither are Bool, the default Bool bitsize is used.
 
 ####Comparison
-Same as arithmetic rules.
+Same as arithmetic rules with one exception: Bits can be compared for equality.
 
 ####Shift
 All shift operations are performed as the type of the lefthand side. Unary types shift as Unsigned. Bool types require an explicit cast (e.g. Bits). Quarks cast to Int provided the toInt method exists; Atom and
@@ -237,33 +237,33 @@ The **maxof** operator yields the greatest possible value of the type of its ope
 ####Binary Operators
 
 #####Multiplicative Operators
-The multiplicative operators group from left-to-right and must have integral type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
+The multiplicative operators group from left-to-right and must have an ordered type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
 `<MULOP> := '*' | '/' | '%'`
 
 #####Additive Operators
-The additive operators group from left-to-right and must have integral type. 
+The additive operators group from left-to-right and must have an ordered type. 
 
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right and must be castable as an integral. The result of the shift is the integral type of the left operand.
+The shift operators group from left-to-right and must be castable to Bits. The result of the shift is Bits. An explicit cast is required to cast back to the type of the left side.
 
 `<SHIFTOP> := '<<' | '>>'`
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Bool type is not supported; suggest casting to Bits. Unary types shift as Unsigned. Quarks cast to Int provided the toInt method exists. Atom and element shifts are not supported.
+Quarks cast to Int provided the toInt method exists, and then to Bits. Atom and element shifts are not supported.
 
 #####Relational Operators
-The relational operators group left-to-right. The operands are primitive types.
+The relational operators group left-to-right. The operands are ordered primitive types.
 
 `<COMPOP> := '<' | '>' | '<=' | '>='`
 
 The result is 0 if the specified relation is _false_ and 1 if it is _true_. The type of the result is Bool (1-bit).
 
 #####Equality Operators
-The equality operators follow the same rules as the relational operators except for their lower precedence. (Thus `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
+The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
