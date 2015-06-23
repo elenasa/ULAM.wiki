@@ -112,7 +112,22 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts require no-loss of data; otherwise explicit casts are necessary. The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
+Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data; otherwise explicit casts are necessary. 
+
+**Safe** Casts (implicit):
+* Smaller bitsize to larger bitsize of the same base type;
+* Downhill to Bits of a bitsize at least as big as source;
+* Bool to Bool, any size;
+* Unsigned to Int if the Int bitsize is bigger.
+
+**Unsafe** Casts (explicit):
+* Larger bitsize to smaller bitsize of the same base type;
+* From Bits to any other non-Bits type;
+* Non-Bool to Bool, except Unary(1) and Unsigned(1);
+* Int to Unsigned, any size;
+* Unsigned to Int, to the same or larger bitsize.
+
+The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
 Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types convert to unsigned. Arithmetic on Bools or Bits is not supported. 
@@ -270,12 +285,12 @@ The equality operators follow the same rules as the relational operators except 
 `<EQOP> := '==' | '!='`
 
 #####Bitwise Operators
-Bitwise operators apply only to integral? operands.
+Bitwise operators apply only to Bits type operands. The result is Bits of the same bitsize.
 
 `<BITOP> := '&' | '|' | '^'`
 
 #####Logical Operators
-Logical operators group left-to-right. The result is Bool.
+Logical operators group left-to-right. They apply only to Bool type operands. The result is Bool.
 
 `<LOGICALOP> := '&&' | '||'`
 
@@ -303,7 +318,7 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
 
-The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type.
+The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require both sides to be a Bits type. 
 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
