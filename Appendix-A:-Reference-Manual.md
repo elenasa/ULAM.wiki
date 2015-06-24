@@ -143,14 +143,14 @@ All logical operations are performed as Bool. The bitsize is the size of the lef
 Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. Unlike numeric types, however, Bits do not saturate their bitsize.
 
 ####Shift
-All shift operations are performed as Bits in the size of the lefthand operand. Quarks cast to Int(32) first, provided the toInt method exists; Atom and element shifts are not supported. The result is in Bits.
+All shift operations are performed as Bits in the size of the lefthand operand. Implicit casting to Bits is provided for constants only. The righthand operand, the shift value, implicitly casts to Unsigned. The result is in Bits.
 
 Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
-In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change. Negative shifts return 0 due to an implicit cast of the shift value to Unsigned.
+In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change. Negative shifts return 0.
 
 ####Bitwise
-When both operands of a bitwise operation are the same type, the type is maintained; otherwise they are converted to Bits.
+Bitwise operations are performed as Bits in the size of the larger non-constant operand. Implicit casting to Bits is provided for constants only. The result is in Bits.
 
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
