@@ -116,23 +116,23 @@ Many operators cause conversions. The effect is to bring operands into a common 
 
 **Safe** Casts (implicit):
 * Smaller bitsize to larger bitsize of the same base type;
-* Downhill to Bits of a bitsize at least as big as source;
-* Bool to Bool, any size;
+* Downhill TO Bits of a bitsize at least as big;
+* Bool to Bool, any sizes;
 * Unsigned to Int if the Int bitsize is bigger.
 
 **Unsafe** Casts (explicit):
 * Larger bitsize to smaller bitsize of the same base type;
-* From Bits to any other non-Bits type;
+* Uphill FROM Bits to any other type;
 * Non-Bool to Bool, except Unary(1) and Unsigned(1);
-* Int to Unsigned, any size;
+* Int to Unsigned, any sizes;
 * Unsigned to Int, to the same or larger bitsize.
 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types convert to unsigned. Arithmetic on Bools or Bits is not supported. 
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types convert to unsigned. Arithmetic on Bools or Bits is not supported without explicit casting. 
 
-If one operand is unsigned, and the other isn't, an error is given for a signed variable with an unsigned destination regardless of the size, or an unsigned variable whose the destination bitsize is not bigger; constants are cast to the Unsigned bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+If one operand is unsigned, and the other isn't, an error is given for a signed variable with an unsigned destination regardless of the size, or an unsigned variable whose the destination bitsize is not bigger; constants are cast to the _Unsigned_ bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
@@ -143,8 +143,7 @@ All logical operations are performed as Bool. The bitsize is the size of the lef
 Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. Unlike numeric types, however, Bits do not saturate their bitsize.
 
 ####Shift
-All shift operations are performed as the type of the lefthand side. Unary types shift as Unsigned. Bool types require an explicit cast (e.g. Bits). Quarks cast to Int provided the toInt method exists; Atom and
-element shifts are not supported.
+All shift operations are performed as Bits in the size of the lefthand operand. Quarks cast to Int(32) first, provided the toInt method exists; Atom and element shifts are not supported. The result is in Bits.
 
 Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, shift operations allow bits to drop off. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2` for the same type is 4 as bits drop off.   
 
