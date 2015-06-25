@@ -152,8 +152,6 @@ In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respect
 ####Bitwise
 Bitwise operations are performed as Bits in the size of the larger non-constant operand. Implicit casting to Bits is provided for constants only. The result is in Bits.
 
-Note, function call arguments are not implicitly cast to match parameter types except for constants of the same type that "fit".
-
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
