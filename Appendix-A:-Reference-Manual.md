@@ -120,7 +120,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Bool to Bool, any sizes.
 * Unsigned to Int if the Int bitsize is bigger;
 
-**Unsafe** Casts (explicit):
+**Unsafe** Casts (explicitly only):
 * Larger bitsize to smaller bitsize;
 * FROM Bits to any other type;
 * Non-Bool to Bool, except Unary(1) and Unsigned(1);
