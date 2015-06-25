@@ -152,6 +152,8 @@ In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respect
 ####Bitwise
 Bitwise operations are performed as Bits in the size of the larger non-constant operand. Implicit casting to Bits is provided for constants only. The result is in Bits.
 
+Note, function call arguments are not implicitly cast to match parameter types except for constants of the same type that "fit".
+
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
@@ -185,7 +187,7 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-Argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only.
+In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments are not implicitly cast to match parameter types except for constants of the same type that "fit".
 
 #####Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
