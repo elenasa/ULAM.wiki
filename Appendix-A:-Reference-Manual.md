@@ -112,7 +112,7 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. 
 
 ###Conversions
-Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data; otherwise explicit casts are necessary. 
+Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
 
 **Safe** Casts (implicit):
 * Smaller bitsize to larger bitsize, except Ints to a type not Bits or Int;
@@ -130,9 +130,9 @@ Many operators cause conversions. The effect is to bring operands into a common 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types convert to unsigned. Arithmetic on Bools or Bits is not supported without explicit casting. 
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned, with the bitsize of the larger non-constant operand.
 
-If one operand is unsigned, and the other isn't, an error is given for a signed variable with an unsigned destination regardless of the size, or an unsigned variable whose the destination bitsize is not bigger; constants are cast to the _Unsigned_ bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+If one operand is unsigned, and the other isn't, an error is given if a cast from Unsigned to Int is _unsafe_; constants are cast to the _Unsigned_ bitsize of the variable.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
