@@ -40,9 +40,10 @@ _Ulam_ *mangled* names are created using the above codes along with the Type nam
 
 Briefly,  
 * Leximited numbers include the number of digits in the number followed by the number; for double digit number of digits, the '9' prefix appears; for zero digits, '10' is used.
+* Expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, -3 would appear as `n13`); Shorthand for the biggest negative number is `n10`; and, zero is '10'. 
 * Leximited names include the number of characters in the name followed by the name; for double digit number of characters, the '9' prefix is used.
 
-See [[Appendix D|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]] for a more complete description of the _Leximited format_.
+See [[Appendix D|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]] for a description of the _Leximited format_ as originally envisioned.
 
 
 ### Mangled Name Examples
