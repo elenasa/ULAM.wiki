@@ -132,20 +132,20 @@ If one operand is unsigned, and the other isn't, an error is given if a cast fro
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 ####Logical
-All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool. 
+All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
 Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. 
 
 ####Shift
-All shift operations are performed as Bits in the size of the left-hand operand. Implicit casting to Bits is provided for constants only. The right-hand operand, the shift value, must be Unsigned; negative shifts are not supported. The result is in Bits.
+All shift operations are performed as Bits in the size of the left-hand operand. The right-hand operand, the shift value, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
-Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 as bits drop.   
+Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 as the high-order bit drops.
 
 In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change.
 
 ####Bitwise
-Bitwise operations are performed as Bits in the size of the larger non-constant operand. Implicit casting to Bits is provided for constants only. The result is in Bits.
+Bitwise operations are performed as Bits in the size of the larger non-constant operand. The result is Bits in the size performed.
 
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
