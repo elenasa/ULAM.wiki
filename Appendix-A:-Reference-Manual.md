@@ -125,9 +125,9 @@ Many operators cause conversions. The effect is to bring operands into a common 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned, with the bitsize of the larger non-constant operand.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned in the bitsize of the larger non-constant operand.
 
-If one operand is unsigned, and the other isn't: a signed constant, defers to the variable type; o.w. an error is given if a cast from Unsigned to Int is _unsafe_.  Constants that do not fit in the bitsize of the other operand produce an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+If one operand is unsigned, and the other isn't: a signed constant, defers to the variable type; o.w. an error is given if a cast to Int in the size of the larger is _unsafe_.  A constant that doesn't fit in the bits of the other operand produces an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
 
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
