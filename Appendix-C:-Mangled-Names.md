@@ -36,18 +36,15 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 
 ### Use of Leximited
 
-_Ulam_ *mangled* names are created using the above codes along with the Type name, bitsize and arraysize in **Leximited format**. Furthermore, a class instance is uniquely named by appending the types and values of its class arguments in Lex to its mangled type name. We will look at some examples in the next section.
+_Ulam_ *mangled* names are created using the above codes along with the Type name, bitsize and arraysize in [[**Leximited format**|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]. Furthermore, a class instance is uniquely named by appending the types and values of its class arguments in Lex to its mangled type name. We will look at some examples in the next section.
 
 Briefly,  
 * Leximited numbers include the number of digits in the number followed by the number; for double digit number of digits, the '9' prefix appears; for zero digits, '10' is used.
-* Expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, -3 would appear as `n13`); Shorthand for the biggest negative number is `n10`; and, zero is '10'. 
+* Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, -3 would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`. 
 * Leximited names include the number of characters in the name followed by the name; for double digit number of characters, the '9' prefix is used.
-
-See [[Appendix D|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]] for a description of the _Leximited format_ as originally envisioned.
 
 
 ### Mangled Name Examples
-
 
 ##### Mangled Quark and Element Names
 
