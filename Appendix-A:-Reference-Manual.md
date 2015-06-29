@@ -74,12 +74,12 @@ There are several fundamental, primitive types that can be declared in widths (_
 
 | Ulam type | Interpretation | Numeric | Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:-:|:--:|
-| `Unary(_k_)` | Base 1 (population count) | Y|Y | 32 |y|
-| `Unsigned(_k_)` | Base 2 positional | Y|Y | 32 |u|
-| `Int(_k_)` | Two's complement base 2 | Y|Y | 32 |i|
-| `Bool(_k_)` | Boolean (majority of pop. count) | N|Y | 1 |b|
-| `Bits(_k_)` | Uninterpreted bit values | N|N | 32 |t|
-| `Void` | Empty set of values | N|N | 0 |v|
+| `Unary(_k_)` | Base 1 (population count) | Y|Y | 32 |'y'|
+| `Unsigned(_k_)` | Base 2 positional | Y|Y | 32 |'u'|
+| `Int(_k_)` | Two's complement base 2 | Y|Y | 32 |'i'|
+| `Bool(_k_)` | Boolean (majority of pop. count) | N|Y | 1 |'b'|
+| `Bits(_k_)` | Uninterpreted bit values | N|N | 32 |'t'|
+| `Void` | Empty set of values | N|N | 0 |'v'|
 
 #### Derived Types
 Derived types are constructed from the basic types as follows:
@@ -114,25 +114,13 @@ An **object** is a named region of storage; an **lvalue** is an expression refer
 ###Conversions
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
 
-**Safe** Casts (implicit):
+**Safe Casts**:
 * Smaller bitsize to larger bitsize, except Ints to a type not Bits or Int;
 * TO Bits of a bitsize at least as big;
 * Bool to Bool, any sizes;
 * Unsigned to Int if the Int bitsize is bigger;
 * Element to Atom;
-* Quark to Int, if toInt method present;
-
-**Unsafe** Casts (explicitly only):
-* Larger bitsize to smaller bitsize;
-* FROM Bits to any other type;
-* Non-Bool to Bool, except Unary(1) and Unsigned(1);
-* Int to any type and size, except same or larger Bits or Int;
-* Unsigned to Int, to the same or smaller bitsize;
-* Atom to Element;
-* To a Quark, unless own type;
-* Unknown (incomplete) types;
-* Arrays.
-
+* Quark to Int, if toInt method present.
 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
