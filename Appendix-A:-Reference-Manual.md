@@ -117,15 +117,22 @@ Many operators cause conversions. The effect is to bring operands into a common 
 **Safe** Casts (implicit):
 * Smaller bitsize to larger bitsize, except Ints to a type not Bits or Int;
 * TO Bits of a bitsize at least as big;
-* Bool to Bool, any sizes.
+* Bool to Bool, any sizes;
 * Unsigned to Int if the Int bitsize is bigger;
+* Element to Atom;
+* Quark to Int, if toInt method present;
 
 **Unsafe** Casts (explicitly only):
 * Larger bitsize to smaller bitsize;
 * FROM Bits to any other type;
 * Non-Bool to Bool, except Unary(1) and Unsigned(1);
 * Int to any type and size, except same or larger Bits or Int;
-* Unsigned to Int, to the same or smaller bitsize.
+* Unsigned to Int, to the same or smaller bitsize;
+* Atom to Element;
+* To a Quark, unless own type;
+* Unknown (incomplete) types;
+* Arrays.
+
 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
