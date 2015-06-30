@@ -180,7 +180,7 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments are not implicitly cast to match parameter types except for constants of the same type that "fit".
+In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 #####Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
@@ -258,7 +258,7 @@ The additive operators group from left-to-right and must have an ordered numeric
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right and must be castable to Bits. The result of the shift is Bits. An explicit cast is required to cast back to the type of the left side.
+The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. The result of the shift is Bits. An explicit cast is required to cast back to the type of the left side.
 
 `<SHIFTOP> := '<<' | '>>'`
 
@@ -271,7 +271,7 @@ The relational operators group left-to-right. The operands are ordered primitive
 
 `<COMPOP> := '<' | '>' | '<=' | '>='`
 
-The result is 0 if the specified relation is _false_ and 1 if it is _true_. The type of the result is Bool (1-bit).
+The result is _false_ if the specified relation is false and _true_ if it is true. The type of the result is Bool.
 
 #####Equality Operators
 The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
@@ -312,7 +312,7 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
 
-The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require both sides to be a Bits type. 
+The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits. 
 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
@@ -366,7 +366,7 @@ When an object is declared, its init-declarator may specify an initial value for
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
 Members of elements, quarks or unions may not be initialized as part of their declaration.
-Arrays cannot be initialized in their declaration at this time. Named constants must be initialized.
+Arrays cannot be initialized in their declaration at this time. Named constants and Model Parameters must be initialized.
 
 #####Type Names
 
@@ -376,7 +376,7 @@ Declarations whose storage class specifier is _typedef_ do not declare objects; 
 #####Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
-In _ulam_, a type is uniquely defined by its _key_.  An ulam key type consists of: base type, bit size, and array size.
+In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, and array size.
 
 An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to link to its _template_ class type.
 
@@ -474,7 +474,7 @@ A **decl** statement allows the programmer to declare a list of variables with t
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
 #####Typedef Statement
-A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark; and, Typedef names may be redeclared in an inner scope.
+A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark using the dot operator; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
 
@@ -490,12 +490,12 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Model Parameter Statements
-**Model parameters** are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model Parameters** are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Return Statement
-A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Flowing off the end of a function is equivalent to a return with no expression.
+A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely casted to match the return type. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
@@ -554,10 +554,10 @@ specifies the _return_ type, and function parameters are optional:
 
 `<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
 
-A function may return an arithmetic type, an atom, element, quark or union, or **Void**,
-but not a function, or an array that exceeds 64-bits. 
+A function may return an atom, element, quark or union, or a primitive type (including Void);
+not a function, nor an array that exceeds 64-bits (that is, UNPACKED). 
 
-Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, however, unlike C, except for numeric constants they are _not_ "converted as necessary". Hence, _ulam_ continues the notion that types of similar base type yet varying bitsizes are distinct types. 
+Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
 
