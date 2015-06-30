@@ -115,10 +115,11 @@ An **object** is a named region of storage; an **lvalue** is an expression refer
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
 
 **Safe Casts**:
-* Smaller bitsize to larger bitsize, except Ints to a type not Bits or Int;
-* TO Bits of a bitsize at least as big;
+* To a larger bitsize; 
+* To Bits of a bitsize at least as big;
 * Bool to Bool, any sizes;
-* Unsigned to Int if the Int bitsize is bigger;
+* Unsigned to Int when the Int bitsize is bigger;
+* Int to Bits or Int, at least as big;
 * Element to Atom;
 * Quark to Int, if toInt method present.
 
