@@ -133,10 +133,10 @@ If one operand is unsigned, and the other isn't: a signed constant, defers to th
 In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 ####Logical
-All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. Implicit casting is not provided. The result is Bool in the size performed. 
+All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
-Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. 
+Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. The result is Bool.
 
 ####Shift
 All shift operations are performed as Bits in the size of the left-hand operand. The right-hand operand, the shift value, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
@@ -204,16 +204,16 @@ A unary expression preceded by a '**++**' or '**--**' operator is a unary expres
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
 #####Unary Plus Operator
-The operand of the unary '**+**' operator must have an arithmetic type, and the result is the value of the operand.
+The operand of the unary '**+**' operator must have a numeric type, and the result is the type of the operand.
 
 #####Unary Minus Operator
-The operand of the unary '**-**' operator must have an arithmetic type, and the result is the negative of its operand.
+The operand of the unary '**-**' operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand.
 
 #####One's Complement Operator
 Is not currently supported at this time.
 
 #####Logical Negation Operator
-The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool.
+The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand.
 
 ####Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void.
