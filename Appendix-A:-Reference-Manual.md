@@ -100,7 +100,7 @@ The following _quark_ methods indicate special functionality in _ulam_.
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
 
-A **named constant**, a declared object with a value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
+A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
 A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type.
 
@@ -115,13 +115,13 @@ An **object** is a named region of storage; an **lvalue** is an expression refer
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
 
 **Safe Casts**:
-* To a larger bitsize; 
+* To a larger bitsize, between numeric types; 
 * To Bits of a bitsize at least as big;
 * Bool to Bool, any sizes;
 * Unsigned to Int when the Int bitsize is bigger;
-* Int to Bits or Int at least as big;
+* Int to Bits or Int that are at least as big;
 * Element to Atom;
-* Quark to Int, if toInt method present.
+* Quark to Int, if toInt method is provided.
 
 The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
 
@@ -147,6 +147,9 @@ In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respect
 
 ####Bitwise
 Bitwise operations are performed as Bits in the size of the larger non-constant operand. A constant that doesn't fit in the bits of the other operand produces an error. The result is Bits in the size performed.
+
+####Unary
+Operand types to unary operators are: numeric for '+'; signed numeric for '-'; and, boolean for '!'. The results are in the type and size performed.
 
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
