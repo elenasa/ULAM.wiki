@@ -119,7 +119,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * To Bits of a bitsize at least as big;
 * Bool to Bool, any sizes;
 * Unsigned to Int when the Int bitsize is bigger;
-* Int to Bits or Int, at least as big;
+* Int to Bits or Int at least as big;
 * Element to Atom;
 * Quark to Int, if toInt method present.
 
@@ -146,13 +146,13 @@ Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, 
 In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change.
 
 ####Bitwise
-Bitwise operations are performed as Bits in the size of the larger non-constant operand. The result is Bits in the size performed.
+Bitwise operations are performed as Bits in the size of the larger non-constant operand. A constant that doesn't fit in the bits of the other operand produces an error. The result is Bits in the size performed.
 
 ###Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
 ####Primary Expressions
-Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not currently supported in _ulam_. Its type is specified by its declaration. 
+Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not supported in _ulam_ version 1. Its type is specified by its declaration. 
 
 ####Postfix Expressions
 The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element or quark.
@@ -318,7 +318,7 @@ The type of an assignment expression is that of its left operand, and the value 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 ####Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, and element/quark arguments.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the value of a model parameter, and element/quark arguments. The 3 numeric primitive types (Int, Unsigned, Unary) are supported.
 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
