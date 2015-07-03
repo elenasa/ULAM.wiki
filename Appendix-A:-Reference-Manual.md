@@ -318,7 +318,7 @@ The type of an assignment expression is that of its left operand, and the value 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 ####Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the value of a model parameter, and element/quark arguments. The 3 numeric primitive types (Int, Unsigned, Unary) are supported.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the value of a model parameter, and element/quark arguments. The primitive scalar types are supported.
 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
