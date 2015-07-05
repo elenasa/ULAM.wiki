@@ -139,11 +139,11 @@ All logical operations are performed on two Bool operands as Bool in the size of
 Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. The result is Bool.
 
 ####Shift
-All shift operations are performed as Bits in the size of the left-hand operand. The right-hand operand, the shift value, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+All shift operations are performed as Bits in the size of the left operand. The right operand, the shift distance, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
-Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 as the high-order bit drops.
+Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
 
-In _ulam_, left shift operations by 32 or 64 on 32-bit and 64-bit types, respectively, return 0; in 'C', the value doesn't change.
+Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0.
 
 ####Bitwise
 Bitwise operations are performed as Bits in the size of the larger non-constant operand. A constant that doesn't fit in the bits of the other operand produces an error. The result is Bits in the size performed.
@@ -262,7 +262,7 @@ The additive operators group from left-to-right and must have an ordered numeric
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. The result of the shift is Bits. An explicit cast is required to cast back to the type of the left side.
+The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. The result of the shift is Bits. An explicit cast is required to cast the result back to the type of the left side or any non-Bits type.
 
 `<SHIFTOP> := '<<' | '>>'`
 
