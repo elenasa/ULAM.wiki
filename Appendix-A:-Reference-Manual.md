@@ -102,7 +102,7 @@ In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the 
 
 A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type.
+A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
