@@ -13,10 +13,16 @@ A program consists of one or more files with the `.ulam` suffix.
 It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: **ulam**, **use**, and **load**, and reduces the program to a sequence of tokens.
 
 #### Tokens
-There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds, and comments) is ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
+There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
 
 #### Comments
-Two types of comments are supported: traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; C++ style comments begin with `//` and end a line. Comments do not nest.
+Three types of comments are supported: 
+
+- Traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; 
+- C++ style comments begin with `//` and end a line; and, 
+- Structured comments, traditional comments that begin with `/**`. 
+
+Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or model parameter definition is passed to the MFM Simulator for subsequent processing.
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
@@ -102,7 +108,7 @@ In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the 
 
 A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
+A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
