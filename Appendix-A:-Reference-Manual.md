@@ -127,7 +127,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Unsigned to Int when the Int bitsize is bigger;
 * Int to Bits or Int that are at least as big;
 * Element to Atom;
-* Quark to Int, if toInt method is provided.
+* Quark to Int, if `toInt` method is provided.
 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
 
