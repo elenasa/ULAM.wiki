@@ -20,7 +20,7 @@ Two types of comments are supported: traditional C style comments that begin wit
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, constants, model parameters, methods, and class instances. Strings are not supported at this time.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are not supported at this time.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
@@ -102,7 +102,7 @@ In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the 
 
 A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element or quark it belongs. Its default value is required at declaration, and is modifiable by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
+A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
@@ -123,7 +123,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Element to Atom;
 * Quark to Int, if toInt method is provided.
 
-The rules for arithmetic, logical, comparison, shift and bitwise operations in _ulam_ follow: 
+The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
 
 ####Arithmetic
 Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned ordered numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned in the bitsize of the larger non-constant operand.
@@ -326,13 +326,13 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with model parameters, and, named constants where ever they occur. Required initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with model parameters and named constants. Required initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediate after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
 
-Types may also be qualified, to indicate special properties of the objects being declared:
-constant, and model parameter. The **typedef** specifier is an _alias_ for a type.
+Types may also be qualified, to indicate special properties of the objects being declared, such as
+named constant and model parameter. The **typedef** specifier is an _alias_ for a type.
 
 ####Enumerations
 Are not currently supported except as named constants.
@@ -370,7 +370,7 @@ When an object is declared, its init-declarator may specify an initial value for
 `<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
 
 Members of elements, quarks or unions may not be initialized as part of their declaration.
-Arrays cannot be initialized in their declaration at this time. Named constants and Model Parameters must be initialized.
+Arrays cannot be initialized in their declaration at this time. Named constants and model parameters must be initialized.
 
 #####Type Names
 
@@ -494,12 +494,12 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Model Parameter Statements
-**Model Parameters** are preceded by the keyword `parameter`. Unlike a named constant, its default value can be changed, though only by the MFM Simulator. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model Parameters** are preceded by the keyword `parameter` and include a default value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
 
 #####Return Statement
-A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely casted to match the return type. Flowing off the end of a function is equivalent to a return with no expression.
+A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
