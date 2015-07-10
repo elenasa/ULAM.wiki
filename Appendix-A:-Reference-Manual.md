@@ -53,7 +53,7 @@ A numeric constant may be suffixed by the letter `u` or `U` to indicate that it 
 
 Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively.
 
-A Unary variable or named constant initialized to a value _n_, is represented internally as n-ones.
+Unary variables or named constants initialized to a value _n_, represented internally as n-ones, appear as _n_ when used.
 
 Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
@@ -99,7 +99,7 @@ Derived types are constructed from the basic types as follows:
 
 #### Reserved Method Names
 The following _quark_ methods indicate special functionality in _ulam_.
-  - **toInt**, a _cast_ method: takes no arguments and returns an Int type;
+  - **toInt**, a _cast_ method: takes no arguments and returns an Int(32) type;
   - **aref**, a _custom array_ 'get' method: takes an Int argument as index, returns array item type value; 
   - **aset**, a _custom array_ 'set' method: takes an Int argument as index, and array item type value.
 
@@ -268,13 +268,13 @@ The additive operators group from left-to-right and must have an ordered numeric
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. The result of the shift is Bits. An explicit cast is required to cast the result back to the type of the left side or any non-Bits type.
+The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. Shifts are non-arithmetic; the result is Bits. An explicit cast is required to cast the result back to the type of the left side or any non-Bits type.
 
 `<SHIFTOP> := '<<' | '>>'`
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Quarks cast to Int provided the toInt method exists, and then to Bits. Atom and element shifts are not supported.
+Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom and element shifts are not supported.
 
 #####Relational Operators
 The relational operators group left-to-right. The operands are ordered primitive types.
