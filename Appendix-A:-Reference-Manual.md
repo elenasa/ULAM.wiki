@@ -78,14 +78,14 @@ Packed storage designations for _ulam_ objects:
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
 
-| Ulam type | Interpretation | Numeric | Ordered | Default (_k_) | Abrv. |
+| Ulam type | Interpretation | Numeric/Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:-:|:--:|
-| `Unary(_k_)` | Base 1 (population count) | Y|Y | 32 |'y'|
-| `Unsigned(_k_)` | Base 2 positional | Y|Y | 32 |'u'|
-| `Int(_k_)` | Two's complement base 2 | Y|Y | 32 |'i'|
-| `Bool(_k_)` | Boolean (majority of pop. count) | N|Y | 1 |'b'|
-| `Bits(_k_)` | Uninterpreted bit values | N|N | 32 |'t'|
-| `Void` | Empty set of values | N|N | 0 |'v'|
+| `Unary(_k_)` | Base 1 (population count) | Y| 32 |'y'|
+| `Unsigned(_k_)` | Base 2 positional | Y| 32 |'u'|
+| `Int(_k_)` | Two's complement base 2 | Y| 32 |'i'|
+| `Bool(_k_)` | Boolean (majority of pop. count) | N| 1 |'b'|
+| `Bits(_k_)` | Uninterpreted bit values | N| 32 |'t'|
+| `Void` | Empty set of values | N| 0 |'v'|
 
 #### Derived Types
 Derived types are constructed from the basic types as follows:
@@ -142,7 +142,7 @@ In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 
 All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
-Same as arithmetic rules with the following exceptions: Bools are 'ordered' for purposes of relative comparison; and, Bits can be compared for equality. The result is Bool.
+Same as arithmetic rules with the following exception: Bits and Bools can be compared for equality. The result is Bool.
 
 ####Shift
 All shift operations are performed as Bits in the size of the left operand. The right operand, the shift distance, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
@@ -258,12 +258,12 @@ The **maxof** operator yields the greatest possible value of the type of its ope
 ####Binary Operators
 
 #####Multiplicative Operators
-The multiplicative operators group from left-to-right and must have an ordered numeric type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
+The multiplicative operators group from left-to-right and must have a numeric type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
 `<MULOP> := '*' | '/' | '%'`
 
 #####Additive Operators
-The additive operators group from left-to-right and must have an ordered numeric type. 
+The additive operators group from left-to-right and must have a numeric type. 
 
 `<ADDOP> := '+' | '-'`
 
@@ -284,7 +284,7 @@ The relational operators group left-to-right. The operands are ordered primitive
 The result is _false_ if the specified relation is false and _true_ if it is true. The type of the result is Bool.
 
 #####Equality Operators
-The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
+The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits and Bools, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
