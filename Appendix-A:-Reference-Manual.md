@@ -46,7 +46,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 Note: Table entries italicized are for internal use only.
 
 #### Constants
-A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. The size is the number of bits needed to represent it.
+A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. Their size is the smallest number of bits needed to represent it.
 
 A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
 (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
