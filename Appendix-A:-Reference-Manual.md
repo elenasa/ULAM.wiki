@@ -136,17 +136,18 @@ Many operators cause conversions. The effect is to bring operands into a common 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned in the bitsize of the larger operand.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
 
-If one operand is unsigned, and the other isn't: signed wins. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). The resulting bitsize is operation specific as deliniated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned). 
+The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. 
 
-|Op| Result bitsize|
+|Op| Result Bitsize| 
 |:--:| :---:|
 | + | max(l,r) + 1|
 | - | max(l,r) + 1|
 | * | l + r |
 | / | l |
 | % | r |
+
 As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 ####Logical
@@ -156,9 +157,14 @@ All logical operations are performed on two Bool operands as Bool in the size of
 Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality. The result is Bool.
 
 ####Shift
-All shift operations are performed as Bits; size is the minimum of wordsize, and the size of the left operand for right shifts; and, the size of the left operand plus 2 raised to the size of the right operand for left shifts. The right operand, the shift distance, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+All shift operations are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
-Since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
+|Op| Result Bitsize|
+|:--:| :---:|
+| << | l + 2^r|
+| >> | l |
+
+Since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , cast as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
 
 Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0.
 
