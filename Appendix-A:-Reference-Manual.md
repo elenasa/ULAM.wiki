@@ -46,7 +46,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 Note: Table entries italicized are for internal use only.
 
 #### Constants
-A subset of the C constants that _ulam_ supports include: integer, unsigned, unary and boolean. 
+A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. The size is the number of bits needed to represent it.
 
 A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
 (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
@@ -121,38 +121,49 @@ An **object** is a named region of storage; an **lvalue** is an expression refer
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
 
 **Safe Casts**:
-* To a larger bitsize, between numeric types (To Unary: 2^n-1); 
-* To Bits of a bitsize at least as big;
+* To at least the bitsize, of same type; 
+* To Bits of a bitsize at least as big, any type;
 * Bool to Bool, any sizes;
-* Unsigned to Int when the Int bitsize is bigger;
+* Unary or Unsigned size 1 to Bool;
 * Int to Bits or Int that are at least as big;
-* Element to Atom;
-* Quark to Int, if `toInt` method is provided.
+* Unsigned to Int when the Int bitsize is bigger;
+* Unsigned to Unary with bitsize at least as great as max unsigned value;
+* Unary to Unsigned with bitsize at least 1 + log(2) of unary bitsize;
+* Unary to Int with bitsize bigger than 1 + log(2) of unary bitsize;
+* Quark to Int, if `toInt` method is provided;
+* Element to Atom.
 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned in the bitsize of the larger non-constant operand.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned in the bitsize of the larger operand.
 
-If one operand is unsigned, and the other isn't: a signed constant, defers to the variable type; o.w. an error is given if a cast to Int in the size of the larger is _unsafe_.  A constant that doesn't fit in the bits of the other operand produces an error. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion).
+If one operand is unsigned, and the other isn't: signed wins. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). The resulting bitsize is operation specific as deliniated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned). 
 
-In _ulam_, arithmetic operations saturate the bitsize of their type. As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
+|Op| Result bitsize|
+|:--:| :---:|
+| + | max(l,r) + 1|
+| - | max(l,r) + 1|
+| * | l + r |
+| / | l |
+| % | r |
+As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 ####Logical
 All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
-Same as arithmetic rules with the following exception: Bits and Bools can be compared for equality. The result is Bool.
+Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality. The result is Bool.
 
 ####Shift
-All shift operations are performed as Bits in the size of the left operand. The right operand, the shift distance, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+All shift operations are performed as Bits; size is the minimum of wordsize, and the size of the left operand for right shifts; and, the size of the left operand plus 2 raised to the size of the right operand for left shifts. The right operand, the shift distance, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
-Unlike arithmetic operations in _ulam_ that saturate the bitsize of their type, since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
+Since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
 
 Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0.
 
 ####Bitwise
-Bitwise operations are performed as Bits in the size of the larger non-constant operand. A constant that doesn't fit in the bits of the other operand produces an error. The result is Bits in the size performed.
+Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed.
 
 ####Unary
 Operand types to unary operators are: numeric for '+'; signed numeric for '-'; and, boolean for '!'. The results are in the type and size performed.
