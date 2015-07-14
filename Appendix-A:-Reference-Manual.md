@@ -122,16 +122,15 @@ Many operators cause conversions. The effect is to bring operands into a common 
 
 **Safe Casts**:
 * To the same type that's at least as big; 
-* To Bits of a bitsize at least as big;
+* Any type to Bits that's at least as big;
 * Bool to Bool, any sizes;
 * 1-bit Unary or Unsigned to Bool;
-* Int to Bits or Int that's at least as big;
 * Unsigned to Int when the Int is bigger;
 * Unsigned to Unary with bitsize at least its max unsigned value;
 * Unary to Unsigned with bitsize at least 1 + log(base 2) of Unary bitsize;
 * Unary to Int with bitsize bigger than 1 + log(base 2) of Unary bitsize;
 * Quark to Int, if `toInt` method is provided;
-* Any type to Void;
+* Any type to Void (size 0);
 * Element to Atom.
 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
@@ -155,7 +154,7 @@ As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect result
 All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
-Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality. The result is Bool.
+Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their type. The result is Bool.
 
 ####Shift
 All shift operations are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
