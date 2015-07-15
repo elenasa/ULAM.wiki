@@ -10,7 +10,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives: **ulam**, **use**, and **load**. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. During the check-and-labeling phase, interdependent types are identified, type constraints are checked, constant expressions are folded, and classes are sized. The final phase for the _ulam_ compiler is to generate the C++ code that represents the ulam input.
+It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase, identifies interdependent types, checks type constraints, folds constant expressions, and sizes the classes. The final phase for the _ulam_ compiler generates the C++ code that represents the ulam input.
 
 #### Tokens
 There are several classes of token: keyword, error, comment, identifier, type identifier, number and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
