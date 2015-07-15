@@ -10,23 +10,10 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation carries out specific _ulam_ directives: **ulam**, **use**, and **load**, and reduces the program to a sequence of tokens.
+It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives: **ulam**, **use**, and **load**. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. During the check-and-labeling phase, interdependent types are identified, type constraints are checked, constant expressions are folded, and classes are sized. The final phase for the _ulam_ compiler is to generate the C++ code that represents the ulam input.
 
 #### Tokens
-There are 6 classes of token: single, has data, keyword, error, comment, and unclear. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
-
-#### Comments
-Three types of comments are supported: 
-
-- Traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; 
-- C++ style comments begin with `//` and end a line; and, 
-- Structured comments, traditional comments that begin with `/**`. 
-
-Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or model parameter definition is passed to the MFM Simulator for subsequent processing.
-
-#### Identifiers
-An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are not supported at this time.
+There are several classes of token: keyword, error, comment, identifier, type identifier, number and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
@@ -42,11 +29,23 @@ The following identifiers are reserved for use as keywords and may not be used o
 ||||return||||
 ||||while|||
 
-
 Note: Table entries italicized are for internal use only.
 
-#### Constants
-A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. Their size is the smallest number of bits needed to represent it.
+#### Comments
+Three types of comments are supported: 
+
+- Traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; 
+- C++ style comments begin with `//` and end a line; and, 
+- Structured comments, traditional comments that begin with `/**`. 
+
+Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or model parameter definition is passed to the MFM Simulator for subsequent processing.
+
+#### Identifiers
+An _identifier_ is a sequence of letters and digits where the first character must be a letter.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are not supported at this time.
+
+#### Constant Numbers
+A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. Their size is the smallest number of bits needed to represent them.
 
 A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
 (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
@@ -55,12 +54,13 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 
 Unary variables or named constants initialized to a value _n_, represented internally as n-ones, appear as _n_ when used.
 
-Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; its element type for elements.
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
+
+Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, element type for elements.
 
 #### Storage
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
@@ -73,7 +73,7 @@ Packed storage designations for _ulam_ objects:
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
 | UNPACKED | (loop-able) 'C' variables |
 
-**Immediate** types are basic types, scalars and arrays, that are right-justified in a packed bit field sized between 32 and 96 bits to accommodate the storage requirements of the type. 
+**Immediate** types are basic types, scalars and arrays, that are right-justified into a packed bit structure or _field_, sized between 32 and 96 bits to accommodate the storage requirements of the type. 
 
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
@@ -126,17 +126,17 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Bool to Bool, any sizes;
 * 1-bit Unary or Unsigned to Bool;
 * Unsigned to Int when the Int is bigger;
-* Unsigned to Unary with bitsize at least its max unsigned value;
+* Unsigned to Unary with bitsize at least its maximum unsigned value;
 * Unary to Unsigned with bitsize at least 1 + log(base 2) of Unary bitsize;
 * Unary to Int with bitsize bigger than 1 + log(base 2) of Unary bitsize;
 * Quark to Int, if `toInt` method is provided;
 * Any type to Void (size 0);
 * Element to Atom.
 
-The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ follow: 
+The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ are as follows: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and increases its size by one. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. 
 
@@ -154,10 +154,10 @@ As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect result
 All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
 
 ####Comparison
-Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their type. The result is Bool.
+Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool.
 
 ####Shift
-All shift operations are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+Shift operations are non-arithmetic and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
 |Op| Result Bitsize|
 |:--:| :---:|
