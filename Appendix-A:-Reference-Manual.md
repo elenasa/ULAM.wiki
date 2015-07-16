@@ -13,21 +13,23 @@ A program consists of one or more files with the `.ulam` suffix.
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the ulam input.
 
 #### Tokens
-There are several token categories: delimiter, keyword, error, comment, identifier, type identifier, number, and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
+There are several token categories: delimiter, keyword, (internal) error, comment, identifier, type identifier, number, and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|Basic Type|Derived Type|Type Qualifier|Control|Pre- Process|Conditional|Value| 
+|Basic Type|Derived Type|Type Qualifier|Control|Pre-parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
-|Bits|element|constant|break|load|as|false|
-|Bool|quark|parameter|continue|ulam|has|maxof| 
-|Int|union|typedef|else|use|is|minof|
-|Unary|Atom||for|||sizeof|
+|Bits|Atom|constant|break|load|as|false|
+|Bool|element|parameter|continue|ulam|has|maxof| 
+|Int|quark|typedef|else|use|is|minof|
+|Unary|union||for|||sizeof|
 |Unsigned|| |_goto_|||true| 
 |Void|native||if||||
-||||return||||
+||self||return||||
 ||||while|||
+
+Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, element type for elements.
 
 Note: Table entries italicized are for internal use only.
 
@@ -59,8 +61,6 @@ A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
-
-Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, element type for elements.
 
 #### Storage
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event. The underlying MFM tile structure is not directly accessible from _ulam_.
