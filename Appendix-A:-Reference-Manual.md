@@ -18,7 +18,7 @@ There are several token categories: delimiter, keyword, (internal) error, commen
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|Basic Type|Derived Type|Type Qualifier|Control|Pre-parse|Conditional|Value| 
+|Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|Atom|constant|break|load|as|false|
 |Bool|element|parameter|continue|ulam|has|maxof| 
