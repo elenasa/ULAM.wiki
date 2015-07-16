@@ -13,7 +13,7 @@ A program consists of one or more files with the `.ulam` suffix.
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the ulam input.
 
 #### Tokens
-There are several token categories: keyword, error, comment, identifier, type identifier, number, operator, and single character separator and terminator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
+There are several token categories: delimiter, keyword, error, comment, identifier, type identifier, number, and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
 
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
