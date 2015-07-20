@@ -1,5 +1,5 @@
  0. [Ulam Programming Tutorial](Ulam-Programming-Language)
- 0. Ulam Standard Library
+ 0. [Ulam Standard Library](Ulam-Standard-Library)
  0. Secrets of Ulam: Tips and tricks
  0. Appendices:
 
