@@ -1,7 +1,7 @@
 ###A Tutorial Introduction
 
 `
-###Writing Ulam Code, Step By Step
+####Writing Ulam Code, Step By Step
 
 0. Be on Ubuntu 12.04 or 14.04
 0. Add MFM PPA
@@ -12,15 +12,14 @@
 0. Try it in the simulator
 0. Next Steps
 
-#### Be on Ubuntu 12.04 or 14.04
+##### Be on Ubuntu 12.04 or 14.04
 
 Ulam is supported on both major platforms, Ubuntu 12.04 and Ubuntu
 14.04.  Other platforms, like Mint or Redhat, will require compiling
-from the github repo [link to how to install from the
-robust.cs.unm.edu].
+from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
 
 
-#### Add MFM PPA
+##### Add MFM PPA
 
 Ubuntu supports the idea of personal package archives, PPA.  Note that
 adding PPAs allows the PPA owner to install arbitrary software on your
@@ -33,8 +32,8 @@ page on adding PPAs].
 
 Here's how to do it from the commandline:
 
-`$ sudo add-apt-repository ppa:ackley/mfm`
-`$ sudo apt-get update`
+    $ sudo add-apt-repository ppa:ackley/mfm
+    $ sudo apt-get update
 
 If you prefer, you can do it through Synaptic Package Manager.
 
@@ -46,7 +45,7 @@ Even though the add repository window says include the entire deb line, all
 you need to put is `ppa:ackley/mfm`.
 
 
-#### Install the software
+##### Install the software
 
 The ulam package is all you need to install. It includes the MFM
 Simulator within it. (If you had the MFM Simulator installed
@@ -55,7 +54,7 @@ installation.)
 
 From the command line:
 
-`$ sudo apt-get install ulam`
+    $ sudo apt-get install ulam
 
 Or with Synaptic.
 
@@ -93,12 +92,12 @@ containing the following text:
 
 Once you get that looking good, let's try to compile it:
 
-`$ ulam Mason.ulam`
-`ERROR: No default handle, so cannot use '-' as handle (try 'mfzmake help'?)`
+    $ ulam Mason.ulam
+    ERROR: No default handle, so cannot use '-' as handle (try 'mfzmake help'?)
 
 It didn't work! We'll find out why in the next section.
 
-#### Generate a default signing key
+##### Generate a default signing key
 
 The ulam compiler can operate in several different modes, producing
 different kinds of output. By default, it wants to produce a `.mfz`
@@ -117,10 +116,10 @@ for ulam to use for all our work.
 
 To generate a key, use the following command:
 
-`$ mfzmake keygen "elena s ackley"
-Generated private key for 'elena s ackley' into /home/elenas/.mfm/private_keys/elena%20s%20ackley.priv
-Generated public key for 'elena s ackley' into /home/elenas/.mfm/public_keys/elena%20s%20ackley.pub
-Handle: elena s ackley (79ed-e5c-65f4)`
+    $ mfzmake keygen "elena s ackley"
+    Generated private key for 'elena s ackley' into /home/elenas/.mfm/private_keys/elena%20s%20ackley.priv
+    Generated public key for 'elena s ackley' into /home/elenas/.mfm/public_keys/elena%20s%20ackley.pub
+    Handle: elena s ackley (79ed-e5c-65f4)
 
 In this example, the __handle__ is _elena s ackley_, and the
 _79ed-e5c-65f4_ is a __fingerprint__ of the signing key.  If you wish
@@ -132,61 +131,61 @@ github profile...
 For now, all we'll do is tell the ulam compiler to use this handle by
 default for signing mfz files.
 
-`$ mfzmake default "elena s ackley"
-NOTE: 'elena s ackley' set as default handle`
+    $ mfzmake default "elena s ackley"
+    NOTE: 'elena s ackley' set as default handle
 
 
 #### Compile your element
 
 Let's try to compile again.
 
-```$ ulam Mason.ulam
- Default package signing handle: OK
- MFZ package signing handle 'elena s ackley': OK
- MFZ package to create: a.mfz
- Compile Mason.ulam: OK
- Element metadating Wall from /usr/bin/../lib/ulam/ulam1/bin/../share/ulam/core/Wall.ulam: OK
- Element metadating Empty from /usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/Empty.ulam: OK
- Element metadating Mason from ./Mason.ulam: OK
- Compile UlamCustomElements.cpp: OK
- Compile Ue_10104Wall10.cpp: OK
- Compile Ue_10105Empty10.cpp: OK
- Compile Ue_10105Mason10.cpp: OK
- Compile Uq_10104Fail10.cpp: OK
- Compile Uq_1010919AtomUtils10.cpp: OK
- Compile Uq_10109211EventWindow10.cpp: OK
- Compile Uq_102323C2D10.cpp: OK
- Create /home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/libcue.so shared library: OK
- Create a.mfz package: OK
-$```
+   $ ulam Mason.ulam
+    Default package signing handle: OK
+    MFZ package signing handle 'elena s ackley': OK
+    MFZ package to create: a.mfz
+    Compile Mason.ulam: OK
+    Element metadating Wall from /usr/bin/../lib/ulam/ulam1/bin/../share/ulam/core/Wall.ulam: OK
+    Element metadating Empty from /usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/Empty.ulam: OK
+    Element metadating Mason from ./Mason.ulam: OK
+    Compile UlamCustomElements.cpp: OK
+    Compile Ue_10104Wall10.cpp: OK
+    Compile Ue_10105Empty10.cpp: OK
+    Compile Ue_10105Mason10.cpp: OK
+    Compile Uq_10104Fail10.cpp: OK
+    Compile Uq_1010919AtomUtils10.cpp: OK
+    Compile Uq_10109211EventWindow10.cpp: OK
+    Compile Uq_102323C2D10.cpp: OK
+    Create /home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/libcue.so shared library: OK
+    Create a.mfz package: OK
+    $
 
 It worked! By default, the ulam has written the file 'a.mfz'.
 
 To see what's inside this a.mfz, enter:
 
-`$ mfzrun  a.mfz list`
+    $ mfzrun  a.mfz list
 
-```SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
-FILES:
-Path                                                                  Name                Size  Time
-                                                                      MFZPUBKEY.DAT        279  Sat Jul 18 08:19:42 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   EventWindow.ulam    2149  Fri Jul 17 13:12:14 2015
-                                                                      Mason.ulam           218  Sat Jul 18 07:56:24 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/core/                     Wall.ulam            177  Fri Jul 17 13:12:14 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Empty.ulam           146  Fri Jul 17 13:12:14 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   C2D.ulam            1796  Fri Jul 17 13:12:14 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Fail.ulam             76  Fri Jul 17 13:12:14 2015
-usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   AtomUtils.ulam      1523  Fri Jul 17 13:12:14 2015
-home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/
-libcue.so         118571  Sat Jul 18 08:19:42 2015
-$```
+    SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
+    FILES:
+    Path                                                                  Name                Size  Time
+                                                                          MFZPUBKEY.DAT        279  Sat Jul 18 08:19:42 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   EventWindow.ulam    2149  Fri Jul 17 13:12:14 2015
+                                                                          Mason.ulam           218  Sat Jul 18 07:56:24 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/core/                     Wall.ulam            177  Fri Jul 17 13:12:14 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Empty.ulam           146  Fri Jul 17 13:12:14 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   C2D.ulam            1796  Fri Jul 17 13:12:14 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Fail.ulam             76  Fri Jul 17 13:12:14 2015
+    usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   AtomUtils.ulam      1523  Fri Jul 17 13:12:14 2015
+    home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/
+   libcue.so         118571  Sat Jul 18 08:19:42 2015
+    $
 
 
 #### Try it in the simulator
 
 Let's try it.
 
-`$ mfzrun  a.mfz`
+    $ mfzrun  a.mfz
 
 ![](mfms-crowded.png)
 
