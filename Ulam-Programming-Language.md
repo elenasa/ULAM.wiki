@@ -1,6 +1,5 @@
 ###A Tutorial Introduction
 
-`
 ####Writing Ulam Code, Step By Step
 
 0. Be on Ubuntu 12.04 or 14.04
@@ -17,7 +16,6 @@
 Ulam is supported on both major platforms, Ubuntu 12.04 and Ubuntu
 14.04.  Other platforms, like Mint or Redhat, will require compiling
 from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
-
 
 ##### Add MFM PPA
 
@@ -43,7 +41,6 @@ Settings->Repositories->Other Software->Add..
 
 Even though the add repository window says include the entire deb line, all
 you need to put is `ppa:ackley/mfm`.
-
 
 ##### Install the software
 
@@ -134,12 +131,11 @@ default for signing mfz files.
     $ mfzmake default "elena s ackley"
     NOTE: 'elena s ackley' set as default handle
 
-
 #### Compile your element
 
 Let's try to compile again.
 
-   $ ulam Mason.ulam
+    $ ulam Mason.ulam
     Default package signing handle: OK
     MFZ package signing handle 'elena s ackley': OK
     MFZ package to create: a.mfz
@@ -194,8 +190,8 @@ good. The window restore button may help to resize the display.
 
 
 To setup the run, use the _pencil_ tool, select the 'Ma' symbol so it
-moves into the lefthand position, and draw a single _mason_ element
-(#00f green) on the tile. Click space or de-select 'pause' and watch
+moves into the left position, and draw a single __mason__ element
+(#00f blue) on the tile. Click space or de-select 'pause' and watch
 it run.
 
 Describe the behavior of 'mason'.
@@ -207,18 +203,20 @@ Magnify the tile display until you can see the names of the elements.
 
 #### Next Steps
 
-Let's free the mason!
+Let's free the mason using the element 'DReg' from the [Ulam Standard Library]
+(Ulam-Standard-Library). 'DReg' turns into 'Res', and occasionally may eat a 'Wall'.
 
 Flood the site with the DReg element using the _bucket_ tool.
-DReg turns to Res, and occasionally may eat a Wall.
 
 Use the sliders to improve the chances that Walls are destroyed.
 Sliders adjust DReg _model parameters_.
 
-Click Control-b to watch the element counts.
+Click Control-b to hide the buttons (alternatively they can be moved),
+and watch the element counts as they update.
 
 What happens to the DRegs?
 
 Does the Wall count change?
 
 Is the mason freed?
+
