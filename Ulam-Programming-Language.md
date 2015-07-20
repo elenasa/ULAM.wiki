@@ -39,7 +39,7 @@ If you prefer, you can do it through Synaptic Package Manager.
 
 Settings->Repositories->Other Software->Add..
 
-![](images/synaptic-ppa.png)
+![](images/synaptic_ppa.png)
 
 Even though the add repository window says include the entire deb line, all
 you need to put is `ppa:ackley/mfm`.
@@ -58,7 +58,7 @@ From the command line:
 
 Or with Synaptic.
 
-![](synaptic_ulam.png)
+![](images/synaptic_ulam.png)
 
 Note that ulam requires many other packages, such as the gcc compiler,
 so if your system is not already set up for programming the install
@@ -187,7 +187,7 @@ Let's try it.
 
     $ mfzrun  a.mfz
 
-![](mfms-crowded.png)
+![](images/mfms-crowded.png)
 
 Unless you have a big monitor, the simulator display may not look
 good. The window restore button may help to resize the display.
