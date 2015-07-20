@@ -1,6 +1,8 @@
  0. [Ulam Programming Tutorial](Ulam-Programming-Language)
- 0. [[Reference Manual|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual]]
-    - [[Grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]
-    - [[Mangled-Names|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]
-    - [[Leximited-Format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]
+ 0. Ulam Standard Library
  0. Secrets of Ulam: Tips and tricks
+ 0. Appendices
+    A. [[Reference Manual|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual]]
+    B. [[Grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]
+    C. [[Mangled-Names|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]
+    D. [[Leximited-Format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]
