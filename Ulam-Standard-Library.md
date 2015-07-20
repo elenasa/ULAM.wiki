@@ -1,15 +1,13 @@
-###The Elements and Quarks in the Ulam Standard Library
+###Elements and Quarks
 
-The source code is available on the github repo. Here we
-provide a brief description of their functionality to get you started.
+The _ulam_ standard library is downloadable from the ULAM github repo. While the _ulam_ code 
+provides the specifics, here, we highlight some of their feature services that may be 
+useful as you create your own MFM palette. These elements and quarks fall into
+the following general categories:
 
 0. core
 0. stdlib
 0. demos
-
-Ulam classes (_elements_, _quarks_, and _unions_) have one or all of
-the following components: class parameters, data members, typedefs,
-named constants, model parameters (elements only) and functions.
 
 
 ####core
