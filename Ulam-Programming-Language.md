@@ -40,7 +40,7 @@ If you prefer, you can do it through Synaptic Package Manager.
 
 Settings->Repositories->Other Software->Add..
 
-[synaptic-ppa.png]
+![](images/synaptic-ppa.png)
 
 Even though the add repository window says include the entire deb line, all
 you need to put is `ppa:ackley/mfm`.
@@ -59,7 +59,7 @@ From the command line:
 
 Or with Synaptic.
 
-[synaptic_ulam.png]
+![](synaptic_ulam.png)
 
 Note that ulam requires many other packages, such as the gcc compiler,
 so if your system is not already set up for programming the install
@@ -140,7 +140,7 @@ NOTE: 'elena s ackley' set as default handle`
 
 Let's try to compile again.
 
-`$ ulam Mason.ulam
+```$ ulam Mason.ulam
  Default package signing handle: OK
  MFZ package signing handle 'elena s ackley': OK
  MFZ package to create: a.mfz
@@ -158,7 +158,7 @@ Let's try to compile again.
  Compile Uq_102323C2D10.cpp: OK
  Create /home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/libcue.so shared library: OK
  Create a.mfz package: OK
-$`
+$```
 
 It worked! By default, the ulam has written the file 'a.mfz'.
 
@@ -166,7 +166,7 @@ To see what's inside this a.mfz, enter:
 
 `$ mfzrun  a.mfz list`
 
-`SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
+```SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
 FILES:
 Path                                                                  Name                Size  Time
                                                                       MFZPUBKEY.DAT        279  Sat Jul 18 08:19:42 2015
@@ -179,7 +179,7 @@ usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Fail.ulam 
 usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   AtomUtils.ulam      1523  Fri Jul 17 13:12:14 2015
 home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/
 libcue.so         118571  Sat Jul 18 08:19:42 2015
-$`
+$```
 
 
 #### Try it in the simulator
@@ -188,7 +188,7 @@ Let's try it.
 
 `$ mfzrun  a.mfz`
 
-[mfms-crowded.png]
+![](mfms-crowded.png)
 
 Unless you have a big monitor, the simulator display may not look
 good. The window restore button may help to resize the display.
