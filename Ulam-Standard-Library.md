@@ -1,7 +1,7 @@
 ###Elements and Quarks
 
-The _ulam_ standard library is downloadable from the ULAM github repo. While the _ulam_ code 
-provides the specifics, here, we highlight some of their feature services that may be 
+The _ulam_ standard library is downloadable from the ULAM github repo. While the _ulam_ code
+provides the specifics, here, we highlight some of their feature services that may be
 useful as you create your own MFM palette. These elements and quarks fall into
 the following general categories:
 
@@ -10,15 +10,22 @@ the following general categories:
 0. demos
 
 
-####core
+###core
 
 #####DReg
 
+Dynamic Regulator.  A parameterized version of the empty space
+regulation and Res production.
+
 #####Res
+
+Generic resouce.
 
 #####Wall
 
-####stdlib
+A thing that doesn't want to move or be moved.
+
+###stdlib
 
 #####AtomUtils
 
@@ -47,7 +54,7 @@ the following general categories:
 #####XTimer
 
 
-####demos
+###demos
 
 #####Animal
 
