@@ -204,16 +204,17 @@ Magnify the tile display until you can see the names of the elements.
 
 ![](images/mason-run-1-zoom.png)
 
-Notice also the extra _Event Layer_ properties window of our mason; the
+Notice mason's _Event Layer_ properties window. Using the 'Properties' tool, the one with the red dot and pointer, we click on an element to display its inside information, like we did here with mason.
+
 #### Next Steps
 
-Let's try to free the mason using the element 'DReg' from the [Ulam Standard Library]
-(Ulam-Standard-Library). 'DReg' turns into 'Res', and occasionally may eat a 'Wall'.
+Let's try to free the mason using the core element 'DReg' from the [Ulam Standard Library]
+(Ulam-Standard-Library). 'DReg' turns into 'Res', another core element, and occasionally may eat a 'Wall', also a core element.
 
 Flood the site with the DReg element using the _bucket_ tool.
 
-Use the sliders to improve the chances that Walls are destroyed.
-Sliders adjust DReg _model parameters_.
+Use the 'General Destruction' slider to improve the chances that Walls are destroyed.
+Sliders adjust the four DReg _model parameters_. 
 
 ![](images/DReg_sliders.png)
 
