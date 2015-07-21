@@ -89,26 +89,55 @@ Stochastic timer quark, with extended features.
 
 #####Animal
 
+Animal element has hunger.
+
 #####Box
+
+A demo element that changes symmetry.
 
 #####Burn
 
+'Burnable' active media demo, consisting of Burn and Spark
+ elements. Trying various Burn shapes and arrangements, can you make a
+ fire that never goes out?
+
 #####DLA
+
+Diffusion Limited Aggregation demo element.
 
 #####Evaporator
 
+The anti-forkbomb element.
+
 #####FX
+
+FX, an element that swaps positions left and right.
 
 #####FY
 
+FY, an element that swaps positions up and down.
+
 #####Grass
+
+Grass element to grow something like Frobworld grass.
 
 #####Plant
 
+Plant element converts Res into Plants, DLA style. Consumed by Animals.
+
 #####SiteRiter
+
+SiteRiter element, a painting demo with SiteUtils. Elements can use
+the site paint to communicate.
 
 #####Termite
 
+Termite element to sort base atom (types) into piles.
+
 #####TouchReporter
 
+TouchReporter element demonstrates touch awareness features of SiteUtils.
+
 #####Trigger
+
+Trigger quark with safe, armed and pulled states.
