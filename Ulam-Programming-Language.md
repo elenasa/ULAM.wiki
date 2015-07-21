@@ -11,13 +11,13 @@
 0. Try it in the simulator
 0. Next Steps
 
-##### Be on Ubuntu 12.04 or 14.04
+#### Be on Ubuntu 12.04 or 14.04
 
 Ulam is supported on both major platforms, Ubuntu 12.04 and Ubuntu
 14.04.  Other platforms, like Mint or Redhat, will require compiling
 from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
 
-##### Add MFM PPA
+#### Add MFM PPA
 
 Ubuntu supports the idea of personal package archives, PPA.  Note that
 adding PPAs allows the PPA owner to install arbitrary software on your
@@ -42,7 +42,7 @@ Settings->Repositories->Other Software->Add..
 Even though the add repository window says include the entire deb line, all
 you need to put is `ppa:ackley/mfm`.
 
-##### Install the software
+#### Install the software
 
 The ulam package is all you need to install. It includes the MFM
 Simulator within it. (If you had the MFM Simulator installed
@@ -94,7 +94,7 @@ Once you get that looking good, let's try to compile it:
 
 It didn't work! We'll find out why in the next section.
 
-##### Generate a default signing key
+#### Generate a default signing key
 
 The ulam compiler can operate in several different modes, producing
 different kinds of output. By default, it wants to produce a `.mfz`
@@ -194,12 +194,15 @@ moves into the left position, and draw a single __mason__ element
 (#00f blue) on the tile. Click space or de-select 'pause' and watch
 it run.
 
+![](images/mason-run-1.png)
+
 Describe the behavior of 'mason'.
 
 When does the simulation reach a steady state?
 
 Magnify the tile display until you can see the names of the elements.
 
+![](images/mason-run-1-zoom.png)
 
 #### Next Steps
 
@@ -219,4 +222,3 @@ What happens to the DRegs?
 Does the Wall count change?
 
 Is the mason freed?
-
