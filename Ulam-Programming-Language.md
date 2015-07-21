@@ -159,7 +159,7 @@ It worked! By default, the ulam has written the file 'a.mfz'.
 
 To see what's inside this a.mfz, enter:
 
-    $ mfzrun  a.mfz list
+    $ mfzrun a.mfz list
 
     SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
     FILES:
@@ -173,7 +173,7 @@ To see what's inside this a.mfz, enter:
     usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   Fail.ulam             76  Fri Jul 17 13:12:14 2015
     usr/bin/../lib/ulam/ulam1/bin/../share/ulam/stdlib/                   AtomUtils.ulam      1523  Fri Jul 17 13:12:14 2015
     home/elenas/WORK/ulam/repo/ULAM/ulam1/doc/wiki/demos/mason/.gen/bin/
-   libcue.so         118571  Sat Jul 18 08:19:42 2015
+    libcue.so         118571  Sat Jul 18 08:19:42 2015
     $
 
 
@@ -204,16 +204,17 @@ Magnify the tile display until you can see the names of the elements.
 
 ![](images/mason-run-1-zoom.png)
 
-Notice also the extra _Event Layer_ properties window of our mason; the
+Notice mason's _Event Layer_ properties window. Using the 'Properties' tool, the one with the red dot and pointer, we click on an element to display its inside information, like we did here with mason.
+
 #### Next Steps
 
-Let's try to free the mason using the element 'DReg' from the [Ulam Standard Library]
-(Ulam-Standard-Library). 'DReg' turns into 'Res', and occasionally may eat a 'Wall'.
+Let's try to free the mason using the core element 'DReg' from the [Ulam Standard Library]
+(Ulam-Standard-Library). 'DReg' turns into 'Res', another core element, and occasionally may eat a 'Wall', also a core element.
 
 Flood the site with the DReg element using the _bucket_ tool.
 
-Use the sliders to improve the chances that Walls are destroyed.
-Sliders adjust DReg _model parameters_.
+Use the 'General Destruction' slider to improve the chances that Walls are destroyed.
+Sliders adjust the four DReg _model parameters_. 
 
 ![](images/DReg_sliders.png)
 
