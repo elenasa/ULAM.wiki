@@ -187,7 +187,7 @@ Let's try it.
 
 Unless you have a big monitor, the simulator display may not look
 good. The window restore button may help to resize the display.
-
+Type `h` on your keyboard to toggle showing the help panel.
 
 To setup the run, use the _pencil_ tool, select the 'Ma' symbol so it
 moves into the left position, and draw a single __mason__ element
@@ -204,15 +204,18 @@ Magnify the tile display until you can see the names of the elements.
 
 ![](images/mason-run-1-zoom.png)
 
+Notice also the extra _Event Layer_ properties window of our mason; the
 #### Next Steps
 
-Let's free the mason using the element 'DReg' from the [Ulam Standard Library]
+Let's try to free the mason using the element 'DReg' from the [Ulam Standard Library]
 (Ulam-Standard-Library). 'DReg' turns into 'Res', and occasionally may eat a 'Wall'.
 
 Flood the site with the DReg element using the _bucket_ tool.
 
 Use the sliders to improve the chances that Walls are destroyed.
 Sliders adjust DReg _model parameters_.
+
+![](images/DReg_sliders.png)
 
 Click Control-b to hide the buttons (alternatively they can be moved),
 and watch the element counts as they update.
