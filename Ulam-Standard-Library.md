@@ -1,6 +1,6 @@
 ###Elements and Quarks
 
-The _ulam_ standard library is downloadable from the ULAM github repo. While the _ulam_ code
+The _ulam_ standard library is downloadable from the ULAM github repo, and can be found in `ulam1/share/ulam`. While the _ulam_ code
 provides the specifics, here, we highlight some of their feature services that may be
 useful as you create your own MFM palette. These elements and quarks fall into
 the following general categories:
