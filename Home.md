@@ -5,3 +5,5 @@ introduction](Ulam-Programming-Language)
 
 Or if you're a language pro, you might want to jump right into the
 [Reference Manual](Appendix-A%3A-Reference-Manual)
+
+The ulam-users [[mailing list|http://mail.cs.unm.edu/cgi-bin/mailman/listinfo/ulam-users]] is for ULAM-related announcements, general discussion, and community support. 

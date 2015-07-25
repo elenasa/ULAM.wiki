@@ -1,9 +1,10 @@
 ###Elements and Quarks
 
-The _ulam_ standard library is included in the ULAM distribution. While the _ulam_ code
-provides the specifics, here, we highlight some of their feature services that may be
-useful as you create your own MFM palette. These elements and quarks fall into
-the following general categories:
+The _ulam_ standard library is included in the ULAM distribution, and
+can be found in `ulam1/share/ulam`. While the _ulam_ code provides the
+specifics, here, we highlight some of their feature services that may
+be useful as you create your own MFM palette. These elements and
+quarks fall into the following general categories:
 
 0. core
 0. stdlib
