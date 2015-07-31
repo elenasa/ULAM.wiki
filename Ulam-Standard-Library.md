@@ -52,7 +52,13 @@ The Empty element.
 
 #####EventWindow
 
-Event Window quark provides access to the neighborhood.
+Event Window quark provides access to the neighborhood of sites.
+The 1D and 2D site indices are mapped in the following diagram, 
+where `0` or `(0,0)` is _self_. The C2D quark above provides 
+the stdlib interface for 2D coordinates. Conversions between
+1D and 2D indices are provided.
+
+![](images/eventwindow_indexes.png)
 
 #####Fail
 
@@ -132,11 +138,11 @@ Plant element converts Res into Plants, DLA style. Consumed by Animals.
 #####SiteRiter
 
 SiteRiter element, a painting demo with SiteUtils. Two SiteRiter atoms
-generated the "Random Walk in Ten Dimensions" video (link to youtube.com).
+generated a random walk in 10 dimensions [[video|https://www.youtube.com/watch?v=mhNuB_U-VTs]].
 
 #####Termite
 
-Termite element to sort base atom (types) into piles.
+Termite element to sort base atom types into piles.
 
 #####TouchReporter
 
