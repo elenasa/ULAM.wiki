@@ -36,11 +36,11 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 
 ### Use of Leximited
 
-_Ulam_ *mangled* names are created using the above codes along with the Type name, bitsize and arraysize in [[**Leximited format**|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]. Furthermore, a class instance is uniquely named by appending the types and values of its class arguments in Lex to its mangled type name. We will look at some examples in the next section.
+_Ulam_ __mangled__ names are created using the above codes along with the Type name, bitsize and arraysize in [[Leximited format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]. Furthermore, a class instance is uniquely named by appending the types and values of its class arguments in Lex to its mangled type name. We will look at some examples in the next section.
 
 Briefly,  
 * Leximited numbers include the number of digits in the number followed by the number; for double digit number of digits, the '9' prefix appears; for zero digits, '10' is used.
-* Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, -3 would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`. 
+* Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, `-3` would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`. 
 * Leximited names include the number of characters in the name followed by the name; for double digit number of characters, the '9' prefix is used.
 
 
@@ -48,7 +48,7 @@ Briefly,
 
 ##### Mangled Quark and Element Names
 
-A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013`) with no class parameters represented by the `10` after the mangled name `3Bar`:
+A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013`), with no class parameters represented by the `10` after the mangled name `3Bar`:
 
 `Uq_10133Bar10`
 
@@ -58,9 +58,9 @@ An array of 2 of these quarks (hint, one digit changed!):
 `Ut_Uq_12133Bar10`
 
 
-A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters (note `12` after the mangled name), followed by the types and values of its arguments: Unsigned(3) = 5, and Bool(1) = true, `1013u15` and `1011b11` respectively:
+A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters (note `12` after the mangled name), followed by the types and values of its arguments: scalar, Unsigned(3) with value 5 encoded as `10131u15`; and scalar, Bool(1) with value `true` encoded as `10111b11`:
 
-`Uq_10133Bar121013u151011b11`
+`Uq_10133Bar1210131u1510111b11`
  
 
 An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
@@ -80,7 +80,7 @@ _ulam_ code: `Atom aRef(Int index) native;`
 `template<class CC, u32 POS>
 Ui_Ut_102961a<CC> Uq_10133Bar10<CC,POS>::Uf_4aref(UlamContext<CC>& uc, T& Uv_4self, Ui_Ut_102321i Uv_5index);   //native  `                                                                |
 
-Let's break it down now:
+Let's break it down:
 
 Bar is a quark template with two C++ template arguments (CC and POS), whose mangled name is:
 
@@ -97,7 +97,7 @@ The mangled name of the "hidden" argument, 'self', a reference to 'T' (typedef f
 `Uv_4self`
 
 
-The mangled type and mangled name of the first real argument, an immediate Int called 'index':
+The mangled type and mangled name of the first real argument, an immediate 32-bit Int called 'index':
 
 `Ui_Ut_102321i  Uv_5index`
 
@@ -108,32 +108,3 @@ The mangled return type, an immediate Atom, templated in CC:
 
 
 The corresponding _set_ method is similar, taking the get method's return type as a second real argument and returning `void`.
-
-
-
-##### Mangled Model Parameter Name
-
-The mangled name of a _model parameter_ is a special case that includes the mangled name of the class in which it is defined.
-
-A _model parameter_ is like a "static" in 'C'; however, in _ulam_, it is an 'immediate' right-justified basic type that is unique to the element or quark class where it is defined; it is modifiable by the MFM Simulator, and is initialized at construction.
-
-For example, here's a model parameter, 'imp', defined inside a quark with a single _ulam_ class parameter:
-
-_ulam_ code: `quark S(Unsigned a) { parameter Bool(a) imp = true; }`
-
-
-It produces the following C++ code (type, name, and default value), for two unique S quarks with distinct arguments, S(1) and S(3):
- 
-  `Ui_Ut_10111b  Uc_Uq_10101S11102321u11_Up_3imp(1u); //model parameter for S(1)`
-
-  `Ui_Ut_10131b  Uc_Uq_10101S11102321u13_Up_3imp(7u); //model parameter for S(3)`
-
-
-In this example, the model parameter type, Bool(a), depends on S's class parameter 'a'. Their mangled names are: `Ui_Ut_10111b` and `Ui_Ut_10131b`.
-
-The mangled name for 'imp' starts with `Uc_` followed by the mangled name of S(1) or S(3), and the parameter prefix `_Up_` followed by the mangled name of 'imp' ( `3imp` ). The default value, _true_, is the Unsigned representation for its corresponding Bool bitsize.
-
-
-
-
-
