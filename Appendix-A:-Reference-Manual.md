@@ -10,7 +10,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the ulam input.
+It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
 
 #### Tokens
 There are several token categories: delimiter, keyword, (internal) error, comment, identifier, type identifier, number, and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
@@ -29,7 +29,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 ||self||return||||
 ||||while|||
 
-Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, element type for elements.
+Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, its element type for elements.
 
 Note: Table entries italicized are for internal use only.
 
@@ -136,9 +136,9 @@ Many operators cause conversions. The effect is to bring operands into a common 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ are as follows: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and increases its size by one. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as Unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
 
-The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. 
+The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their type; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
 |Op| Result Bitsize| 
 |:--:| :---:|
@@ -164,9 +164,9 @@ Shift operations are non-arithmetic and are performed as Bits in the size deline
 | << | l + 2^r|
 | >> | l |
 
-Since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , cast as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` for the same type is 4 (in Bits) as the high-order bit drops.
+Since Bits do not saturate their bitsize, shift operations allow bits to drop. For example, the result of `3 * 4` , explicitly cast as an Unsigned 3-bit type, is 7 (its maximum value); however, the left shift operation `3 << 2u` cast as the same type is 4, as the high-order bit drops.
 
-Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0.
+Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0. Ints do not sign extend when cast to Bits.
 
 ####Bitwise
 Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed.
@@ -178,7 +178,7 @@ Operand types to unary operators are: numeric for '+'; signed numeric for '-'; a
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
 ####Primary Expressions
-Primary expressions are identifiers, constants, or expressions in parentheses. Strings are not supported in _ulam_ version 1. Its type is specified by its declaration. 
+Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not supported in _ulam_ version 1.
 
 ####Postfix Expressions
 The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element or quark.
@@ -188,7 +188,7 @@ An _lvalue_ expression in **square brackets** is a postfix expression denoting a
 
 `<IDENT> + '[' + <EXPRESSION> + ']'`
 
-The subscript expression must be castable to Int. Out-of-bound array references undetectable by the compiler will cause a runtime failure.  
+The subscript expression must be a numeric type. Out-of-bound array references undetectable by the compiler will cause a runtime failure.  
 
 #####Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
@@ -201,7 +201,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. The first two arguments are automatically passed as reference: the _ulam_ _context_, and the _self_ object.
+All argument passing in _ulam_ is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. Only the first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type Atom for quarks; and, its element type for elements.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
 
@@ -330,7 +330,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **has** a quark, or **is** an element of this type. If more than one of this type exists, the first one is used.
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **has** a quark, or **is** an element of this type. If more than one object of this type exists, the first one is used.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
