@@ -36,7 +36,7 @@ new, read a field of, and copy with modification.
 
 #####C2D
 
-Coordinate in 2 Dimensions quark.
+Coordinate in 2 Dimensions quark (see EventWindow).
 
 #####ColorUtils
 
@@ -52,13 +52,15 @@ The Empty element.
 
 #####EventWindow
 
-Event Window quark provides access to the neighborhood of sites.
-The 1D and 2D site indices are mapped in the following diagram, 
-where `0` or `(0,0)` is _self_. The C2D quark above provides 
-the stdlib interface for 2D coordinates. Conversions between
-1D and 2D indices are provided.
+Event Window quark provides access to the neighborhood.
+The 1D and 2D site indices are mapped in the following diagram, where `0` or `(0,0)` is _self_. 
+The C2D quark above provides the stdlib interface for 2D coordinates. 
+Conversions between 1D and 2D indices are provided. 
 
 ![](images/eventwindow_indexes.png)
+
+The layout of the EventWindow coordinate axes during events is North-Up East-Right, by default. A structured comment parameter,`symmetries`, can be used to modify the default, and provides a shorthand way to 
+__randomly__ access all 8 flips/rotations of the axes. More about this to come in Tips & Tricks.
 
 #####Fail
 
@@ -72,7 +74,7 @@ might be preferable to this.
 
 #####Once
 
-A quark that returns true once; and may be reset.
+A quark that returns true once; and may be reset. Cost is one bit.
 
 #####Random
 
