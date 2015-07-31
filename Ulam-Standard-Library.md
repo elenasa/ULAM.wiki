@@ -59,8 +59,7 @@ Conversions between 1D and 2D indices are provided.
 
 ![](images/eventwindow_indexes.png)
 
-The layout of the EventWindow coordinate axes during events is North-Up East-Right, by default. A structured comment parameter,`symmetries`, can be used to modify the default, and provides a shorthand way to 
-__randomly__ access all 8 flips/rotations of the axes. More about this to come in Tips & Tricks.
+The layout of the EventWindow coordinate axes during events is North-Up East-Right, by default, per element. A structured comment parameter,`symmetries`, associated with an element can be used to select a different axis layout, or choose __randomly__ for each event among any or all of the 8 flips/rotations of the axes. More about this to come in Tips & Tricks.
 
 #####Fail
 
