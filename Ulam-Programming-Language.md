@@ -78,7 +78,7 @@ containing the following text:
       Void behave()
       {
         if(ew[1] is Empty)
-	{
+        {
           Wall w;
           ew[1] = w;
           ew.swap(1,0);
