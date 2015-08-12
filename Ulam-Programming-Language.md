@@ -136,6 +136,11 @@ default for signing mfz files.
 Let's try to compile again.
 
     $ ulam Mason.ulam
+    $
+
+It worked!  If we want to get a bit more information about what the compiler is doing, we can use the '-v' switch:
+
+    $ ulam -v Mason.ulam
     Default package signing handle: OK
     MFZ package signing handle 'elena s ackley': OK
     MFZ package to create: a.mfz
@@ -155,8 +160,7 @@ Let's try to compile again.
     Create a.mfz package: OK
     $
 
-It worked! By default, the ulam has written the file 'a.mfz'.
-
+By default (as we can see at the end of the '-v' output) the ulam has written the file 'a.mfz'.
 To see what's inside this a.mfz, enter:
 
     $ mfzrun a.mfz list
