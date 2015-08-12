@@ -74,16 +74,16 @@ containing the following text:
 
     element Mason
     {
-	EventWindow ew;
-	Void behave()
-       	{
-	  if(ew[1] is Empty)
-	  {
-	    Wall w;
-	    ew[1] = w;
-	    ew.swap(1,0);
-	  }
-	}
+      EventWindow ew;
+      Void behave()
+      {
+        if(ew[1] is Empty)
+	{
+          Wall w;
+          ew[1] = w;
+          ew.swap(1,0);
+        }
+      }
     }
 
 
