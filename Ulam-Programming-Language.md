@@ -52,6 +52,7 @@ installation.)
 From the command line:
 
     $ sudo apt-get install ulam
+    $
 
 Or with Synaptic.
 
@@ -91,6 +92,7 @@ Once you get that looking good, let's try to compile it:
 
     $ ulam Mason.ulam
     ERROR: No default handle, so cannot use '-' as handle (try 'mfzmake help'?)
+    $
 
 It didn't work! We'll find out why in the next section.
 
@@ -117,6 +119,7 @@ To generate a key, use the following command:
     Generated private key for 'elena s ackley' into /home/elenas/.mfm/private_keys/elena%20s%20ackley.priv
     Generated public key for 'elena s ackley' into /home/elenas/.mfm/public_keys/elena%20s%20ackley.pub
     Handle: elena s ackley (79ed-e5c-65f4)
+    $
 
 In this example, the __handle__ is _elena s ackley_, and the
 _79ed-e5c-65f4_ is a __fingerprint__ of the signing key.  If you wish
@@ -130,6 +133,7 @@ default for signing mfz files.
 
     $ mfzmake default "elena s ackley"
     NOTE: 'elena s ackley' set as default handle
+    $
 
 #### Compile your element
 
@@ -164,7 +168,6 @@ By default (as we can see at the end of the '-v' output) the ulam has written th
 To see what's inside this a.mfz, enter:
 
     $ mfzrun a.mfz list
-
     SIGNED BY RECOGNIZED HANDLE: elena s ackley (79ed-e5c-65f4)
     FILES:
     Path                                                                  Name                Size  Time
