@@ -57,7 +57,7 @@ The 1D and 2D site indices are mapped in the following diagram, where `0` or `(0
 The C2D quark above provides the stdlib interface for 2D coordinates. 
 Conversions between 1D and 2D indices are provided. 
 
-![Event window indices](images/event-window-10.png)
+![Event window indices](images/event-window-10.png|width=300px)
 
 The layout of the EventWindow coordinate axes during events is North-Up East-Right, by default, per element. A structured comment parameter,`symmetries`, associated with an element can be used to select a different axis layout, or choose __randomly__ for each event among any or all of the 8 flips/rotations of the axes. More about this to come in Tips & Tricks.
 
