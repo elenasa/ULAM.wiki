@@ -45,14 +45,14 @@ a Res in this situation, 10 means a 1-in-10 or 10% chance, etc.
 The default value is 200, corresponding to a 0.5% chance of Res creation.
 
  0. **Destroy DReg:** (`pDREG_DESTROY`) The odds of erasing an
-adjacent site, given that it contains a DReg.  A value of 1 means 
+adjacent site, given that it contains a DReg (case 1 above).  A value of 1 means 
 we always erase the DReg in this situation, 10 means a 1-in-10 or 
 10% chance, etc.  The default value is 10, corresponding to a 
 10% chance of DReg destruction. (Note how large that is!)
 
  0. **General Destruction:** (`pANY_DESTROY`) The odds of erasing an
 adjacent non-empty site, assuming the site either does not contain a DReg 
-_or_ it does but we decided not to erase it.  A value of 1 means we always 
+_or_ it does but we decided not to erase it (case 2 above).  A value of 1 means we always 
 erase the site in this situation, 10 means a 1-in-10 or 10% chance, etc.
 The default value is 100, corresponding to a 1% chance.
 
