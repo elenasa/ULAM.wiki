@@ -30,7 +30,7 @@ empty, or fill it with another DReg, or fill it with an atom of
 and do nothing, or we may erase it and then occupy that site, 
 leaving our previous site empty.
 
-This DReg element is provides four model parameters to modify 
+This DReg element implementation provides four model parameters to modify 
 our behavior:
 
  0. **DReg creation:** (`pDREG_CREATE`) The odds of making a DReg,
