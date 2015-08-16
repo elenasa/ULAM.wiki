@@ -36,25 +36,27 @@ our behavior:
  0. **DReg creation:** (`pDREG_CREATE`) The odds of making a DReg,
 given the adjacent space is empty.  A value of 1 means we always make
 a DReg in this situation, 10 means a 1-in-10 or 10% chance, etc.  The
-default value is 1000, corresponding to a 0.1% chance of DReg creation.
+default value is 1000, corresponding to a 0.1% chance of DReg creation
+in that situation.
 
  0. **Res creation:** (`pRES_CREATE`) The odds of making a Res,
 given the adjacent space is empty _and_ we decided not to make
 another DReg.  A value of 1 means we always make
 a Res in this situation, 10 means a 1-in-10 or 10% chance, etc.
-The default value is 200, corresponding to a 0.5% chance of Res creation.
+The default value is 200, corresponding to a 0.5% chance of Res creation
+in that situation.
 
  0. **Destroy DReg:** (`pDREG_DESTROY`) The odds of erasing an
 adjacent site, given that it contains a DReg (case 1 above).  A value of 1 means 
 we always erase the DReg in this situation, 10 means a 1-in-10 or 
 10% chance, etc.  The default value is 10, corresponding to a 
-10% chance of DReg destruction. (Note how large that is!)
+10% chance of DReg destruction in that situation. (Note how large that is!)
 
  0. **General Destruction:** (`pANY_DESTROY`) The odds of erasing an
 adjacent non-empty site, assuming the site either does not contain a DReg 
 _or_ it does but we decided not to erase it (case 2 above).  A value of 1 means we always 
 erase the site in this situation, 10 means a 1-in-10 or 10% chance, etc.
-The default value is 100, corresponding to a 1% chance.
+The default value is 100, corresponding to a 1% chance of destruction in that situation.
 
 
 #####Res
