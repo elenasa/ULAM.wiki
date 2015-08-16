@@ -69,9 +69,9 @@ of their own kind.
 
 #####Wall
 
-Generic immobile element.  When we are a Wall, we don't 'want' to move or 
-be moved, but we have no special powers to prevent ill-behaved elements 
-from violating our wishes.
+Generic immobile element.  When we are a Wall, we want to be left alone
+where we are.  To that end, we declare our `\diffusability` to be 0, to
+inform well-behaved elements of our wish.  (See EventWindow.diffuse().)
 
 ###stdlib
 
