@@ -60,11 +60,17 @@ The default value is 100, corresponding to a 1% chance.
 #####Res
 
 Generic resource element that diffuses into empty space but has no
-other behavior. Produced by DReg.
+other behavior. Produced by DReg, primarily.  One way that well-behaved 
+elements can regulate their own growth is by creating more of 
+themselves only when they can consume an equal number of Res in the 
+process.  Similarly, well-behaved elements, other than DReg, should not 
+create Res unless they erase an equal or greater number of their own
+kind. 
 
 #####Wall
 
-Wall is an element that doesn't want to move or be moved.
+Wall is an element that doesn't want to move or be moved, but it has no
+special powers to prevent ill-behaved elements from violating Wall's wishes.
 
 ###stdlib
 
