@@ -63,9 +63,9 @@ Generic resource element.  When we are a Res, we diffuse into empty
 space, but have no other behavior. We are produced by DReg, primarily.  
 One way that well-behaved elements can regulate their own growth is 
 by creating more of themselves only when they can consume an equal number 
-of Res in the process.  Similarly, well-behaved elements, other than 
-DReg, should not create Res unless they erase an equal or greater number 
-of their own kind. 
+of Res during the same event.  Similarly, well-behaved elements, other than 
+DReg, should generally not create Res unless they erase an equal or greater 
+number of their own kind. 
 
 #####Wall
 
@@ -77,8 +77,14 @@ inform well-behaved elements of our wish.  (See EventWindow.diffuse().)
 
 #####AtomUtils
 
-Atom utilities is a quark that deals with atom type, emptiness, make a
-new, read a field of, and copy with modification.
+AtomUtils is a quark that provides utilities for dealing with atoms and 
+their types.  An AtomUtils instance can access the numeric element type 
+of any given atom as well as create a new instance of any element from 
+its given numeric element type.  As a special case, it can test if an
+atom is an Empty atom.  In addition, it can read an arbitrary field of
+length 0 to 32 bits from anywhere in an atom, and produce a copy of an
+atom containing a modified value for an arbitrary field of length 0 to
+32 bits anywhere in the atom.
 
 #####C2D
 
