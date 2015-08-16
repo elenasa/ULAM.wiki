@@ -16,8 +16,8 @@ quarks fall into the following general categories:
 #####DReg
 
 DReg, short for 'Dynamic Regulator', performs stochastic 
-empty space and resource management.  As a DReg, during an event
-we examine one randomly chosen adjacent site, and distinguish
+empty space and resource management.  When we are a DReg, during 
+an event we examine one randomly chosen adjacent site, and distinguish
 two primary courses of action: 
 
  0. **Creation:** If the adjacent site is empty, we move into 
@@ -59,18 +59,19 @@ The default value is 100, corresponding to a 1% chance.
 
 #####Res
 
-Generic resource element that diffuses into empty space but has no
-other behavior. Produced by DReg, primarily.  One way that well-behaved 
-elements can regulate their own growth is by creating more of 
-themselves only when they can consume an equal number of Res in the 
-process.  Similarly, well-behaved elements, other than DReg, should not 
-create Res unless they erase an equal or greater number of their own
-kind. 
+Generic resource element.  When we are a Res, we diffuse into empty 
+space, but have no other behavior. We are produced by DReg, primarily.  
+One way that well-behaved elements can regulate their own growth is 
+by creating more of themselves only when they can consume an equal number 
+of Res in the process.  Similarly, well-behaved elements, other than 
+DReg, should not create Res unless they erase an equal or greater number 
+of their own kind. 
 
 #####Wall
 
-Wall is an element that doesn't want to move or be moved, but it has no
-special powers to prevent ill-behaved elements from violating Wall's wishes.
+Generic immobile element.  When we are a Wall, we don't 'want' to move or 
+be moved, but we have no special powers to prevent ill-behaved elements 
+from violating our wishes.
 
 ###stdlib
 
