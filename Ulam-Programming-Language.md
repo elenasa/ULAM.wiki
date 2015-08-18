@@ -218,7 +218,7 @@ Notice mason's _Event Layer_ properties window. Using the 'Properties' tool, the
 Let's try to free the mason using the core element 'DReg' from the [Ulam Standard Library]
 (Ulam-Standard-Library). 'DReg' turns into 'Res', another core element, and occasionally may eat a 'Wall', also a core element.
 
-Flood the site with the DReg element using the _bucket_ tool.
+Flood the grid with the DReg element using the _bucket_ tool.
 
 Use the 'General Destruction' slider to improve the chances that Walls are destroyed.
 Sliders adjust the four DReg _model parameters_. 
