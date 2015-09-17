@@ -20,7 +20,7 @@ from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.p
 #### Add MFM PPA
 
 Ubuntu supports the idea of personal package archives, PPA.  Note that
-adding PPAs allows the PPA owner to install arbitrary software on your
+installing a package from a PPA allows the PPA owner to install arbitrary software on your
 machine. So you should trust the PPA owner.
 
 The ulam and MFM software are available at ppa:ackley/mfm .
