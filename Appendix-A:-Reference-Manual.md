@@ -349,7 +349,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with local variables, and must occur with model parameters and named constants. Required initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with data members [ulam-1.2.0] and local variables, and must occur with model parameters and named constants. Required and data member initializations must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
@@ -492,34 +492,46 @@ Simple statements end in a **;**. Most statements are simple statements.
                           | <RETURN_STATEMENT> ) + ';'`
 
 #####Decl Statement
-A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, and not to element and quark data members or their parameters, or function parameters.
+A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, 
 
 `<STATEMENT_DECL> := <TYPE> + <VAR_STATEMENT_DECLS>`
 
 `<VAR_STATEMENT_DECLS> := <VAR_STATEMENT_DECL> | <VAR_STATEMENT_DECL> + ',' + <VAR_STATEMENT_DECLS>`
 
-`<VAR_STATEMENT_DECL> := <LVAL_EXPRESSION> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
+`<VAR_STATEMENT_DECL> := <VAR_DECL> + ( 0 | '=' + <ASSIGN_EXPRESSION> )`
+
+`<VAR_DECL> := <LVAL_EXPRESSION>`
+
+
+and to element and quark data members but not their parameters, or function parameters.
+
+`<DATA_MEMBER_DEF> := <TYPE> + <DM_VAR_STATEMENT_DECLS>`
+
+`<DM_VAR_STATEMENT_DECLS> := <DM_VAR_STATEMENT_DECL> | <DM_VAR_STATEMENT_DECL> + ',' + <DM_VAR_STATEMENT_DECLS>`
+
+`<DM_VAR_STATEMENT_DECL> := <VAR_DECL> + ( 0 | '=' + <CONSTANT_EXPRESSION> )`
+
 
 #####Typedef Statement
 A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark using the dot operator; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
 
-`<TYPE> := <TYPE_NAME> | <TYPE_NAME> + '(' + <EXPRESSION> + ')'`
+`<TYPE> := <TYPE_NAME> | <TYPE_NAME> + '(' + <CONSTANT_EXPRESSION> + ')'`
 
 `<TYPE_NAME> := <TYPE_TOKEN> | <TYPE_IDENT> | <TYPE_IDENT> + ( '.' + <TYPE_IDENT>)*`
 
-`<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <EXPRESSION> + ']'`
+`<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 #####Constant Statements
 **Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
 
-`<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
+`<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 #####Model Parameter Statements
 **Model Parameters** are preceded by the keyword `parameter` and include a default value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
-`<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <EXPRESSION>`
+`<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 #####Return Statement
 A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. Flowing off the end of a function is equivalent to a return with no expression.
