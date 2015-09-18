@@ -553,7 +553,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 The syntax of variable declarations is the same as that of all declarations except without initialization; furthermore, only at this level may the code for functions be given.
 
-Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Each instance of a _template_ class with unique values for its class arguments defines a unique type.
+Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Each instance of a _template_ class with unique constant values for its class arguments defines a unique type.
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAMS>`
 
