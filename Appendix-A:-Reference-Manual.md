@@ -380,8 +380,8 @@ Declarations with the same base type may be declared as a list:
 Pointers are  invisible to the _ulam_ programmer.
 
 #####Array Declarators
-When the constant expression is present within square brackets, it must have integral type, and value 0 or
-greater.  Multi-dimensional arrays are based on a single-dimensional array. Two quark method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items.
+When the constant expression is present within square brackets, it must have numeric type, and value 0 or
+greater.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
 
@@ -395,7 +395,7 @@ indicates to the _ulam_ compiler that no _ulam_ definition exists for this funct
 #####Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. 
 
-Data members and class parameters of elements, quarks or unions may be initialized as part of their declaration.  Named constants and model parameters must be initialized. Arrays cannot be initialized in their declaration at this time. 
+Data members and class parameters of elements, quarks and unions may be initialized as part of their declaration.  Named constants and model parameters must be initialized. Arrays cannot be initialized in their declaration at this time. 
 
 Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions.
 
