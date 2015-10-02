@@ -98,10 +98,15 @@ Derived types are constructed from the basic types as follows:
   - **self**, hidden function argument: type Atom in quark, o.w. type of element for elements.
 
 #### Reserved Method Names
-The following _quark_ methods indicate special functionality in _ulam_.
-  - **toInt**, a _cast_ method: takes no arguments and returns an Int(32) type;
-  - **aref**, a _custom array_ 'get' method: takes an Int argument as index, returns array item type value; 
-  - **aset**, a _custom array_ 'set' method: takes an Int argument as index, and array item type value.
+The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
+
+| Special method | On | Purpose |
+|:--:| :---:|:--|
+| `Void behave()` | E | Perform event |
+| `Int test()` | EQ | Run unit tests |
+| `Int toInt()` | Q | Custom cast to Int |
+| `T aref(Int)` | EQ | Custom array read |
+| `Void aset(Int, T)` | EQ | Custom array write |
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
