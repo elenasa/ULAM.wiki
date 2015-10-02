@@ -546,17 +546,22 @@ Element and quarks optionally may be defined as _template_ with one or more clas
 `<CLASS_PARAM>  := <TYPE> + <VAR_DECL> + ( 0 | '=' + <CONSTANT_EXPRESSION> )`
 
 
+Alternatively (ulam-1.2.2), element and quarks optionally may be defined as a  __subclass__ of another like-kind _regular_ class. 
+
+`':' + <TYPE_IDENT> `
+
+The space of the ancestor is included at the beginning of the subclass' allotted space. __Inherited__ data members and functions may be overridden by the subclass; Model parameters are an exception since they are unique to an element.
+
 ####Element and Quark Definitions
 In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
 
 `<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
-                 ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
+                 ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' | ':' + <TYPE_IDENT> ) + <CLASS_BLOCK>`
 
 A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + 
-                        ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) + <CLASS_BLOCK>`
-
+                        ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' | ':' + <TYPE_IDENT> ) + <CLASS_BLOCK>`
 
 ####Function Definitions
 Function definitions have the form:
