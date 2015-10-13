@@ -539,29 +539,38 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Each instance of a _template_ class with unique (constant expression) values for its class arguments defines a unique type; arguments with default values may be omitted.
+Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. 
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
 `<CLASS_PARAM>  := <TYPE> + <VAR_DECL> + ( 0 | '=' + <CONSTANT_EXPRESSION> )`
 
+Each instance of a _template_ class with unique (constant expression) values for its class arguments defines a unique type; arguments with default values may be omitted.
 
-Alternatively (ulam-1.2.2), element and quarks optionally may be defined as a  __subclass__ of another like-kind _regular_ class. 
+`<CLASS_ARGS> := 0 | <CLASS_ARG> | <CLASS_ARG> + ',' <CLASS_ARGS> `
 
-`':' + <TYPE_IDENT> `
+`<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-The space of the ancestor is included at the beginning of the subclass' allotted space. __Inherited__ data members and functions may be overridden by the subclass; Model parameters are an exception since they are unique to an element.
+Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of another like-kind class instance. The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. __Inherited__ data members and functions may be overridden by the subclass; Model parameters are an exception since they are unique to an element.
 
 ####Element and Quark Definitions
 In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
 
-`<ELEMENT_DEF> := 'element' + <TYPE_IDENT> +
-                 ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' | ':' + <TYPE_IDENT> ) + <CLASS_BLOCK>`
+`<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <ELEMENT_INSTANCE> ) + <CLASS_BLOCK>`
+
+`<ELEMENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
+
+`<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
 A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0.
 
-`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <TYPE_IDENT> + 
-                        ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' | ':' + <TYPE_IDENT> ) + <CLASS_BLOCK>`
+`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
+                        ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
+
+`<QUARK_OR_UNION_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' )`
+
+`<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
+
 
 ####Function Definitions
 Function definitions have the form:
