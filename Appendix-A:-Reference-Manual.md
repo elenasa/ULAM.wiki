@@ -40,7 +40,7 @@ Three types of comments are supported:
 - C++ style comments begin with `//` and end a line; and, 
 - Structured comments, traditional comments that begin with `/**`. 
 
-Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or model parameter definition is passed to the MFM Simulator for subsequent processing.
+Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or any of its _class members_ is passed to the MFM Simulator for subsequent processing.
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
