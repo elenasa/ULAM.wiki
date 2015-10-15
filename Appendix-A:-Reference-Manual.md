@@ -52,7 +52,7 @@ A subset of the C constants that _ulam_ supports include: integer, unsigned, and
 A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
 (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
-Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively.
+Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population count is the value of (odd width) Bool types.
 
 A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 
@@ -143,7 +143,7 @@ The rules for arithmetic, logical, comparison, shift, bitwise and unary operatio
 ####Arithmetic
 Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as Unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
 
-The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the left operand after any conversion, and 'r' represents the right operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their type; for example, `3` is type Int(3), `3u` is type Unsigned(2).
+The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
 |Op| Result Bitsize| 
 |:--:| :---:|
