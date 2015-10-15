@@ -40,7 +40,7 @@ Three types of comments are supported:
 - C++ style comments begin with `//` and end a line; and, 
 - Structured comments, traditional comments that begin with `/**`. 
 
-Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union) or any of its _class members_ is passed to the MFM Simulator for subsequent processing.
+Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
@@ -52,7 +52,7 @@ A subset of the C constants that _ulam_ supports include: integer, unsigned, and
 A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
 (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
-Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population count is the value of (odd width) Bool types.
+Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population bit count is the value of (odd width) Bool types.
 
 A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 
@@ -141,7 +141,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ are as follows: 
 
 ####Arithmetic
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as Unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. A quark along with anything else always goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). 
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
