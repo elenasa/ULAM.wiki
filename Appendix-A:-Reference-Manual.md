@@ -256,11 +256,9 @@ _ulam_ has two class relational operators: **is** and **has**. Their type is Boo
  
 `<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
 
-The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type (rhs). The value is `true` when it is.
+The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described below.
 
-The **has** operator tests whether an atom, element or quark object referred to by the lefthand side identifier _has_ a specific quark type (rhs). The value is `true` when it does.
-
-These two operators work in conjunction with the conditional expression **as**, as described below.
+The **has** operator tests whether an atom, element or quark object referred to by the lefthand side identifier _has_ a data member with a specific quark type (rhs). The value is `true` when it does.
 
 ####Bounds-Of Operators
 Three bounds **of** operators, applied to objects or types, yield constant values of varying types:
@@ -335,7 +333,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **has** a quark, or **is** an element of this type. If more than one object of this type exists, the first one is used.
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **is** an element or inherits from a quark of this type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
@@ -551,12 +549,12 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of another like-kind class instance. The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. __Inherited__ data members and functions may be overridden by the subclass; Model parameters are an exception since they are unique to an element.
+Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance. The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited data members and functions may be overridden by the subclass.
 
 ####Element and Quark Definitions
 In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
 
-`<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <ELEMENT_INSTANCE> ) + <CLASS_BLOCK>`
+`<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
 `<ELEMENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
 
