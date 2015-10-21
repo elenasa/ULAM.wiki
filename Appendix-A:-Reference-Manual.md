@@ -251,14 +251,12 @@ A unary expression preceded by the parenthesized name of a type causes an explic
 
 In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ casts to an Int when the `toInt` method is present.
 
-####Class Relational Operators
-_ulam_ has two class relational operators: **is** and **has**. Their type is Bool.
+####Class Relational Operator
+_ulam_ has a class relational operator: **is**. Type is Bool.
  
-`<IDENT_EXPRESSION> + ('is' | 'has') + <TYPE_IDENT>`
+`<IDENT_EXPRESSION> + 'is' + <TYPE_IDENT>`
 
 The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described below.
-
-The **has** operator tests whether an atom, element or quark object referred to by the lefthand side identifier _has_ a data member with a specific quark type (rhs). The value is `true` when it does.
 
 ####Bounds-Of Operators
 Three bounds **of** operators, applied to objects or types, yield constant values of varying types:
@@ -333,9 +331,11 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either **is** an element or inherits from a quark of this type.
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element or inherits from a quark of this type.
 
-`<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
+`<SIMPLE_COND_DECL> := <IDENT> + ( 'as' | 'has') + <TYPE_IDENT>`
+
+Similarly (ulam-1.2.5), the **has** operator allows an arbitrary atom, element or quark object referred to by the lefthand side identifier to access a specific quark type designated on the righthand side, when the object _has_ (or inherits) a data member with this type.
 
 ####Assignment Expressions
 All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
