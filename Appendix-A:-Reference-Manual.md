@@ -26,10 +26,10 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unary|union||for|||sizeof|
 |Unsigned|| |_goto_|||true| 
 |Void|native||if||||
-||self||return||||
+|Self|self||return||||
 ||||while|||
 
-Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, its element type for elements.
+Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, its element type for elements. The special keyword _Self_ is the typedef of each quark or element's type (ulam-1.2.5).
 
 Note: Table entries italicized are for internal use only.
 
@@ -95,7 +95,8 @@ Derived types are constructed from the basic types as follows:
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
-  - **self**, hidden function argument: type Atom in quark, o.w. type of element for elements.
+  - **self**, hidden function argument: type Atom in quark, o.w. type of element for elements;
+  - **Self**, a quark or element's type (ulam-1.2.5).
 
 #### Reserved Method Names
 The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
