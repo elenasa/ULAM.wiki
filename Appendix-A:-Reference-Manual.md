@@ -27,9 +27,9 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unsigned|| |_goto_|||true| 
 |Void|native||if||||
 |Self|self||return||||
-||||while|||
+||atom||while|||
 
-Special keyword _self_, a "hidden" function argument, is of type Atom for quarks; and, its element type for elements. The special keyword _Self_ is the typedef of each quark or element's type (ulam-1.2.5).
+Special keyword _atom_, a "hidden" function argument, is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage. The special keyword _Self_ is the typedef of each quark or element's _self_, another reserved keyword (ulam-2.0).
 
 Note: Table entries italicized are for internal use only.
 
@@ -47,10 +47,9 @@ An _identifier_ is a sequence of letters and digits where the first character mu
 Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are not supported at this time.
 
 #### Constant Numbers
-A subset of the C constants that _ulam_ supports include: integer, unsigned, and boolean. Their size is the smallest number of bits needed to represent them.
+A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
 
-A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence
-(e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
 Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population bit count is the value of (odd width) Bool types.
 
@@ -63,7 +62,7 @@ Identifiers, or names, refer to a variety of things: functions or methods, class
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
 #### Storage
-For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an __EventWindow__ [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 of the center. The underlying MFM tile structure is not directly accessible from _ulam_.
+For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an __EventWindow__ [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 from the center. The underlying MFM tile structure is not directly accessible from _ulam_.
 
 Packed storage designations for _ulam_ objects:
 
@@ -94,8 +93,8 @@ Derived types are constructed from the basic types as follows:
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
-  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
-  - **self**, hidden function argument: type Atom in quark, o.w. type of element for elements;
+  - **atom**, a _class instance_; hidden function argument: size is 96 bits with 25 bits reserved for the type and error correction;
+  - **self**, type Self;
   - **Self**, a quark or element's type (ulam-1.2.5).
 
 #### Reserved Method Names
@@ -207,7 +206,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing in _ulam_ is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. Only the first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type Atom for quarks; and, its element type for elements.
+All argument passing in _ulam_ is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. Only the first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _atom_ object. The special keyword _self_ is of type 'Self'.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters. 
 
@@ -332,11 +331,11 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element or inherits from a quark of this type.
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. Neither the _atom_ nor _self_ keywords are valid lefthand side identifiers; 'Self' is a valid righthand type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + ( 'as' | 'has') + <TYPE_IDENT>`
 
-Similarly (ulam-1.2.5), the **has** operator allows an arbitrary atom, element or quark object referred to by the lefthand side identifier to access a specific quark type designated on the righthand side, when the object _has_ (or inherits) a data member with this type.
+Similarly (ulam-1.2.5), the **has** operator allows an arbitrary atom, element or quark object referred to by the lefthand side identifier to access a specific quark type designated on the righthand side, when the object _has_ (or inherits) a data member with this type. Neither the _atom_ nor _self_ keywords are valid lefthand side identifiers; 'Self' is a valid righthand type.
 
 ####Assignment Expressions
 All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
@@ -514,7 +513,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 #####Model Parameter Statements
-**Model Parameters** are preceded by the keyword `parameter` and include a default value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element or quark class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model Parameters** are preceded by the keyword `parameter` and include a default value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
@@ -528,7 +527,7 @@ A **program definition** is a _translational_ unit of input provided to the _ula
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
 
-Each element, quark or union, consists of a sequence of data member declarations, typedefs, named constant definitions, model parameters, or function definitions, collectively called **class members**:
+Each element, quark or union, consists of a sequence of data member declarations, typedefs, named constant definitions, model parameters (elements only), or function definitions, collectively called **class members**:
 
 `<CLASS_MEMBERS> := ( 0 | <FUNC_DEF> | <DATA_MEMBER_DEF> + ';' | <PARAMETER_DEF> + ';' | <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*`
 
