@@ -27,11 +27,11 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unsigned|| |_goto_|||true| 
 |Void|native||if||||
 |Self|self||return||||
-||atom||while|||
+|Super|atom||while|||
 
-Special keyword _atom_, a "hidden" function argument, is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage. The special keyword _Self_ is the typedef of each quark or element's _self_, another reserved keyword (ulam-2.0).
+Special keyword _atom_, a "hidden" function argument (formerly called _self_), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.  _Self_, another reserved keyword, typedefs each quark or element's _self_ (ulam-2.0). The reserved keyword _Super_ is the typedef of a quark or element's ancestor type (ulam-2.0).
 
-Note: Table entries italicized are for internal use only.
+Note: Italicized table entry, _goto_, is for internal use only.
 
 #### Comments
 Three types of comments are supported: 
@@ -62,7 +62,7 @@ Identifiers, or names, refer to a variety of things: functions or methods, class
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
 #### Storage
-For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an __EventWindow__ [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 from the center. The underlying MFM tile structure is not directly accessible from _ulam_.
+For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an __EventWindow__ [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 of the center. The underlying MFM tile structure is not directly accessible from _ulam_.
 
 Packed storage designations for _ulam_ objects:
 
