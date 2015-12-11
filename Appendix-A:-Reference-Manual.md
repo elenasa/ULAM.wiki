@@ -25,7 +25,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Int|quark|typedef|else|use|is|minof|
 |Unary|union||for|||sizeof|
 |Unsigned|| |_goto_|||true| 
-|Void|native||if||||
+|Void|native|virtual|if||||
 |Self|self||return||||
 |Super|atom||while|||
 
@@ -118,6 +118,8 @@ A **model parameter**, indicated by the keyword _parameter_ preceding a declared
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional (ulam-1.2.1).
+
+**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. 
