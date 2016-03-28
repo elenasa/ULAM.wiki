@@ -262,7 +262,7 @@ _ulam_ has a class relational operator: **is**. Type is Bool.
  
 `<IDENT_EXPRESSION> + 'is' + <TYPE_IDENT>`
 
-The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/_edit#conditional-expression]].
+The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
 
 ####*-Of Operators
 Four of the five **of** operators, applied to objects or types, yield constant values of varying types:
