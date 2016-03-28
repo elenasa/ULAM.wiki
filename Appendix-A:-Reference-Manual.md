@@ -269,9 +269,9 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and may be used as an _l-value_.
+The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and may be used as an _l-value_. The operand is an identifier. The result is a reference to an Atom.
 
-The **instanceof** operator yields the default value of an element or quark, based on its data members' initial values. The result is the type of the operand.
+The **instanceof** operator yields the default value of an element or quark, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
