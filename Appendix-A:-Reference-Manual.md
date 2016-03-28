@@ -21,15 +21,15 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|Atom|constant|break|load|as|false|
-|Bool|element|parameter|continue|ulam|has|maxof| 
-|Int|quark|typedef|else|use|is|minof|
-|Unary|union||for|||sizeof|
-|Unsigned|| |_goto_|||true| 
-|Void|native|virtual|if||||
-|Self|self|&|return||||
+|Bool|element|parameter|continue|ulam|has|instanceof| 
+|Int|quark|typedef|else|use|is|maxof|
+|Unary|union||for|||minof|
+|Unsigned|| |_goto_|||sizeof| 
+|Void|native|virtual|if|||storageof|
+|Self|self|&|return|||true|
 |Super|atom|:|while|||
 
-Note: Italicized table entry, _goto_, is for internal use only. Type here refers to _ulam_ type; the MFM atom type (bits 0-25) identifies an Element uniquely.
+Note: Italicized table entry, _goto_, is for internal use only. __Type__ here refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its Element uniquely.
 
 #### Comments
 Three types of comments are supported: 
