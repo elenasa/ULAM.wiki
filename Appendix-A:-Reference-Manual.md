@@ -26,10 +26,10 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unary|union||for|||sizeof|
 |Unsigned|| |_goto_|||true| 
 |Void|native|virtual|if||||
-|Self|self||return||||
+|Self|self|&|return||||
 |Super|atom||while|||
 
-Special keyword _atom_, a "hidden" function argument (formerly called _self_), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.  _Self_, another reserved keyword, typedefs each quark or element's _self_ (ulam-2.0). The reserved keyword _Super_ is the typedef of a quark or element's ancestor type (ulam-2.0).
+Special keyword _self_, a "hidden" function argument ("ur"), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.  _Self_, another reserved keyword, typedefs each quark or element's _self_ type (ulam-2.0). The reserved keyword _Super_ is the typedef of a quark or element's ancestor type (ulam-2.0).
 
 Note: Italicized table entry, _goto_, is for internal use only.
 
@@ -72,7 +72,7 @@ Packed storage designations for _ulam_ objects:
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
 | UNPACKED | (loop-able) 'C' variables |
 
-**Immediate** types are basic types, scalars and arrays, that are right-justified into a packed bit structure or _field_, sized between 32 and 96 bits to accommodate the storage requirements of the type. 
+**Immediate** types are basic types, scalars and arrays, that are right-justified into a packed bit structure or _field_, sized between 32 and 96 bits to accommodate the storage requirements of the type. Classes are left-justified.
 
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
@@ -93,8 +93,8 @@ Derived types are constructed from the basic types as follows:
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
-  - **atom**, a _class instance_; hidden function argument: size is 96 bits with 25 bits reserved for the type and error correction;
-  - **self**, type Self;
+  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
+  - **self**, type Self&;
   - **Self**, a quark or element's type (ulam-1.2.5).
 
 #### Reserved Method Names
