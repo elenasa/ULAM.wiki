@@ -29,7 +29,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Self|self|&|return|||true|
 |Super|atom|:|while|||
 
-Note: Italicized table entry, _goto_, is for internal use only. __Type__ here refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its Element uniquely.
+Note: Italicized table entry, _goto_, is for internal use only. __Type__ here refers to _ulam_ type; the MFM Atom Type (bits 0-25) identifies its currently stored Element type.
 
 #### Comments
 Three types of comments are supported: 
