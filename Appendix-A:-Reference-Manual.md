@@ -123,7 +123,9 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. 
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **storageof** operator references the storage of an object, an _lvalue_.
+
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'storageof' `
 
 ###Conversions
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
@@ -224,8 +226,7 @@ A postfix expression followed by a '**.**' (dot) followed by an identifier is a 
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
-The **Bounds-Of** constant operators (minof, maxof, sizeof) are described separately below.
-The **Atom-Of** Class operators (instanceof, storageof) are described separately below.
+The **Of** constant operators (minof, maxof, sizeof, instanceof) are described separately below.
 
 #####Postfix Incrementation
 Postfix incrementation/decrementation is unsupported at this time.
@@ -264,10 +265,12 @@ _ulam_ has a class relational operator: **is**. Type is Bool.
 
 The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described below.
 
-####Bounds-Of Operators
-Three bounds **of** operators, applied to objects or types, yield constant values of varying types:
+####*-Of Operators
+Four of the five **of** operators, applied to objects or types, yield constant values of varying types:
 
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof'`
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
+
+The fifth, 'storageof', yields a reference to the storage of a class object. Unlike the other Of-operators, it may be used as a left-hand value.
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
@@ -384,8 +387,6 @@ Pointers are  invisible to the _ulam_ programmer.
 #####Array Declarators
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
 greater.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types.
-
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']'`
 
 #####Function Declaration
 A special keyword, **native**, at the end of a function declaration:
