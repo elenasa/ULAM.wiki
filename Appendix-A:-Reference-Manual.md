@@ -29,9 +29,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Self|self|&|return||||
 |Super|atom|:|while|||
 
-Special keyword _self_, a "hidden" function argument ("ur"), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.
-
-Note: Italicized table entry, _goto_, is for internal use only.
+Note: Italicized table entry, _goto_, is for internal use only. Type here refers to _ulam_ type; the MFM atom type (bits 0-25) identifies an Element uniquely.
 
 #### Comments
 Three types of comments are supported: 
@@ -93,7 +91,8 @@ Derived types are constructed from the basic types as follows:
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
-  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
+  - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
+              quarks are the ATOM_UNDEFINED_TYPE MFM type.
   - **self**, type Self&;
   - **Self**, a quark or element's type (ulam-1.2.5);
   - **Super**, a quark or element's ancestor type (ulam-2.0.0).
@@ -213,7 +212,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of the non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _atom_ object. The special keyword _self_ is of type 'Self&'.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of the non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type 'Self&'.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is 'native'. 
 
@@ -343,7 +342,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. Neither the _atom_ nor _self_ keywords are valid lefthand side identifiers; 'Self' is a valid righthand type.
+In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The _self_ keyword is not a valid lefthand side identifier; 'Self' is a valid righthand type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
