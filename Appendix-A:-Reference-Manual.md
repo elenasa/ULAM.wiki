@@ -21,13 +21,13 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|Atom|constant|break|load|as|false|
-|Bool|element|parameter|continue|ulam|has|instanceof| 
-|Int|quark|typedef|else|use|is|maxof|
+|Bool|element|parameter|continue|ulam|is|instanceof| 
+|Int|quark|typedef|else|use||maxof|
 |Unary|union||for|||minof|
 |Unsigned|| |_goto_|||sizeof| 
 |Void|native|virtual|if|||storageof|
 |Self|self|&|return|||true|
-|Super|atom|:|while|||
+|Super||:|while|||
 
 Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -92,7 +92,7 @@ Derived types are constructed from the basic types as follows:
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
-              quarks are the ATOM_UNDEFINED_TYPE MFM type.
+              quarks are the UNDEFINED MFM type.
   - **self**, type Self&;
   - **Self**, a quark or element's type (ulam-1.2.5);
   - **Super**, a quark or element's ancestor type (ulam-2.0.0).
@@ -269,16 +269,15 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, 'storageof', yields a reference to the storage of a class object. Unlike the other Of-operators, it may be used as an _l-value_.
-
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
-
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array, or unordered type. The result is the type of the operand.
-
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
+The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and may be used as an _l-value_.
 
 The **instanceof** operator yields the default value of an element or quark, based on its data members' initial values. The result is the type of the operand.
 
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
+
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array, or unordered type. The result is the type of the operand.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
@@ -418,9 +417,9 @@ Declarations whose storage class specifier is _typedef_ do not declare objects; 
 #####Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
-In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, and array size.
+In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, array size, class instance index, and reference type.
 
-An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to link to its _instance_ class type.
+An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part to identify the type it is referencing.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
