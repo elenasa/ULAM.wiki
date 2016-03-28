@@ -27,7 +27,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unsigned|| |_goto_|||true| 
 |Void|native|virtual|if||||
 |Self|self|&|return||||
-|Super|atom||while|||
+|Super|atom|:|while|||
 
 Special keyword _self_, a "hidden" function argument ("ur"), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.
 
@@ -123,7 +123,7 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **storageof** operator references the storage of an object, an _lvalue_.
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **storageof** operator references the storage of an object explicitly.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'storageof' `
 
@@ -270,13 +270,16 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, 'storageof', yields a reference to the storage of a class object. Unlike the other Of-operators, it may be used as a left-hand value.
+The fifth, 'storageof', yields a reference to the storage of a class object. Unlike the other Of-operators, it may be used as an _l-value_.
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
 The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array, or unordered type. The result is the type of the operand.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
+
+The **instanceof** operator yields the default value of an element or quark. The result is the type of the operand.
+
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
@@ -359,7 +362,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters (ulam-1.2.1), data members (ulam-1.2.0) and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters (ulam-1.2.1), data members (ulam-1.2.0) and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
@@ -418,7 +421,7 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 
 In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, and array size.
 
-An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to link to its _template_ class type.
+An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to link to its _instance_ class type.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
@@ -612,7 +615,7 @@ Functions with the same name may be overloaded to take different type parameters
 ###Scope and Linkage
 Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of the element or quark defined within.
 
-Communication among the functions of a program may be carried out both through calls and through manipulation of external data (?).
+Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data (?).
 
 Therefore, there are two kinds of scope to consider: first, the _lexical scope_ of an identifier, which is the region of the program text within which the identifier's characteristics are understood; and second, the scope associated with objects and functions with external linkage, which determines the connections between identifiers in separately compiled translation units.
 
@@ -626,7 +629,7 @@ Data members of elements and quarks may be declared after they are used.
 #####Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
 
-_Ulam_ generates the **static** specifier for element function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
+_Ulam_ generates the **static** specifier for element and quark non-virtual function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
 
 #####Preprocessing
 _ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
