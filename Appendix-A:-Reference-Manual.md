@@ -29,7 +29,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Self|self|&|return||||
 |Super|atom||while|||
 
-Special keyword _self_, a "hidden" function argument ("ur"), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.  _Self_, another reserved keyword, typedefs each quark or element's _self_ type (ulam-2.0). The reserved keyword _Super_ is the typedef of a quark or element's ancestor type (ulam-2.0).
+Special keyword _self_, a "hidden" function argument ("ur"), is of type UNDEFINED Atom for quarks; and, its element type for elements; it represents storage.
 
 Note: Italicized table entry, _goto_, is for internal use only.
 
@@ -72,7 +72,7 @@ Packed storage designations for _ulam_ objects:
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
 | UNPACKED | (loop-able) 'C' variables |
 
-**Immediate** types are basic types, scalars and arrays, that are right-justified into a packed bit structure or _field_, sized between 32 and 96 bits to accommodate the storage requirements of the type. Classes are left-justified.
+**Immediate** types are basic and derived types, scalars and arrays, that are packed into bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified.
 
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
@@ -95,7 +95,8 @@ Derived types are constructed from the basic types as follows:
   - **union**, a quark capable of containing any one of several objects of various types; 
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the type and error correction;
   - **self**, type Self&;
-  - **Self**, a quark or element's type (ulam-1.2.5).
+  - **Self**, a quark or element's type (ulam-1.2.5);
+  - **Super**, a quark or element's ancestor type (ulam-2.0.0).
 
 #### Reserved Method Names
 The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
@@ -138,7 +139,9 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Unary to Int with bitsize bigger than 1 + log(base 2) of Unary bitsize;
 * Quark to Int, if `toInt` method is provided;
 * Any type to Void (size 0);
-* Element to Atom.
+* Element to Atom;
+* Subclass to its superclass;
+* A reference (&) and its referenced type.
 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ are as follows: 
 
@@ -208,7 +211,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-All argument passing in _ulam_ is strictly by value. A function may change the values of its parameter objects, but these changes do not affect the values of the arguments. Only the first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _atom_ object. The special keyword _self_ is of type 'Self'.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of the non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _atom_ object. The special keyword _self_ is of type 'Self&'.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is 'native'. 
 
@@ -217,11 +220,12 @@ The order of evaluation of arguments is unspecified, however, the arguments and 
 In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 #####Member Select Expression
-A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark. The value is the named member of the element or quark, and its type is the type of the member.
+A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark, or its ancestor. The value is the named member of the element or quark, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
 The **Bounds-Of** constant operators (minof, maxof, sizeof) are described separately below.
+The **Atom-Of** Class operators (instanceof, storageof) are described separately below.
 
 #####Postfix Incrementation
 Postfix incrementation/decrementation is unsupported at this time.
@@ -249,7 +253,7 @@ Is not currently supported at this time.
 The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand.
 
 ####Casts
-A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void.
+A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
 In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ casts to an Int when the `toInt` method is present.
 
