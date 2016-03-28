@@ -29,7 +29,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Self|self|&|return|||true|
 |Super|atom|:|while|||
 
-Note: Italicized table entry, _goto_, is for internal use only. __Type__ here refers to _ulam_ type; the MFM Atom Type (bits 0-25) identifies its stored Element type for the current event.
+Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
 #### Comments
 Three types of comments are supported: 
@@ -277,7 +277,7 @@ The **minof** operator yields the least possible value of the type of its operan
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
 
-The **instanceof** operator yields the default value of an element or quark. The result is the type of the operand.
+The **instanceof** operator yields the default value of an element or quark, based on its data members' initial values. The result is the type of the operand.
 
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
