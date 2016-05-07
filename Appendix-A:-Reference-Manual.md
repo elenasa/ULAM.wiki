@@ -8,7 +8,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<LIBRARY> := <PROGRAM_DEF>* + <EOF>`
 
-`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
+`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
 
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
 
@@ -24,7 +24,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bool|element|parameter|continue|ulam|is|instanceof| 
 |Int|quark|typedef|else|use||maxof|
 |Unary|union||for|||minof|
-|Unsigned|| |_goto_|||sizeof| 
+|Unsigned|transient| |_goto_|||sizeof| 
 |Void|native|virtual|if|||storageof|
 |Self|self|&|return|||true|
 |Super||:|while|||
@@ -38,7 +38,7 @@ Three types of comments are supported:
 - C++ style comments begin with `//` and end a line; and, 
 - Structured comments, traditional comments that begin with `/**`. 
 
-Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
+Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union, transient), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
@@ -55,7 +55,7 @@ A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 
 
 ### Meaning of Identifiers
-Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks); members of elements and quarks; parameters of functions, elements and quarks; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
+Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks), temporary structures (transients); members of elements, quarks, transients; parameters of functions, and template elements, quarks and transients; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
 
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
@@ -91,11 +91,12 @@ Derived types are constructed from the basic types as follows:
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
   - **union**, a quark capable of containing any one of several objects of various types; 
+  - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type.
   - **self**, type Self&;
-  - **Self**, a quark or element's type (ulam-1.2.5);
-  - **Super**, a quark or element's ancestor type (ulam-2.0.0).
+  - **Self**, a quark, element or transient's type (ulam-1.2.5; ulam-2);
+  - **Super**, a quark, element or transient's ancestor type (ulam-2.0.0).
 
 #### Reserved Method Names
 The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
@@ -103,7 +104,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 | Special method | On | Purpose |
 |:--:| :---:|:--|
 | `Void behave()` | E | Perform event |
-| `Int test()` | EQ | Run unit tests |
+| `Int test()` | E | Run unit tests |
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQ | Custom array read |
 | `Void aset(Int, T)` | EQ | Custom array write |
@@ -111,7 +112,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
 
-A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element or quark it belongs.
+A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element, quark or transient, it belongs.
 
 A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
@@ -192,7 +193,7 @@ The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Gra
 Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not supported in _ulam_ version 1.
 
 ####Postfix Expressions
-The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element or quark.
+The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element, quark, or transient.
 
 #####Array References
 An _lvalue_ expression in **square brackets** is a postfix expression denoting a subscripted array reference.
@@ -221,7 +222,7 @@ The order of evaluation of arguments is unspecified, however, the arguments and 
 In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 #####Member Select Expression
-A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element or quark, and the identifier must name a member of the element or quark, or its ancestor. The value is the named member of the element or quark, and its type is the type of the member.
+A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
@@ -262,22 +263,22 @@ _ulam_ has a class relational operator: **is**. Type is Bool.
  
 `<IDENT_EXPRESSION> + 'is' + <TYPE_IDENT>`
 
-The **is** operator tests whether an atom or element object referred to by the lefthand side identifier _is_ a specific element type or inherited quark type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
+The **is** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
 
 ####*-Of Operators
 Four of the five **of** operators, applied to objects or types, yield constant values of varying types:
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and may be used as an _l-value_. The operand is an identifier. The result is a reference to an Atom.
+The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant. The operand is an identifier. The result is a reference to an Atom.
 
-The **instanceof** operator yields the default value of an element or quark, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
+The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, or transient, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array or unordered type. The result is the type of the operand.
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, transient, array or unordered type. The result is the type of the operand.
 
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, array, or unordered type. The result is the type of the operand.
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, transient, array, or unordered type. The result is the type of the operand.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
@@ -302,7 +303,7 @@ The shift operators group from left-to-right, lefthand side must be castable to 
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom and element shifts are not supported.
+Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom, element, and transient shifts are not supported.
 
 #####Relational Operators
 The relational operators group left-to-right. The operands are ordered primitive types.
@@ -355,12 +356,12 @@ The type of an assignment expression is that of its left operand, and the value 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 ####Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark class arguments, and class parameter (ulam-1.2.1) and data member (ulam-1.2.0) default values. The primitive scalar types are supported.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter (ulam-1.2.1) and data member (ulam-1.2.0) default values. The primitive scalar types are supported.
 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, or unions as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters (ulam-1.2.1), data members (ulam-1.2.0) and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, unions, or transients as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters (ulam-1.2.1), data members (ulam-1.2.0) and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
@@ -405,7 +406,7 @@ indicates, as in C++, that function may be overridden by a subclass (ulam-2.0.0)
 #####Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. 
 
-Data members and class parameters of elements, quarks and unions may be initialized as part of their declaration.  Named constants and model parameters must be initialized. Arrays cannot be initialized in their declaration at this time. 
+Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration.  Named constants and model parameters must be initialized. Arrays cannot be initialized in their declaration at this time. 
 
 Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions.
 
@@ -419,7 +420,7 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 
 In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, array size, class instance index, and reference type.
 
-An element, quark, or union with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part to identify the type it is referencing.
+An element, quark, union, or transient with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part to identify the type it is referencing.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
@@ -506,10 +507,10 @@ Simple statements end in a **;**. Most statements are simple statements.
                           | <RETURN_STATEMENT> ) + ';'`
 
 #####Decl Statement
-A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, but not their function parameters where each type must be explicit and default values are not supported; and likewise, to element and quark data members but not their class parameters. 
+A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, but not their function parameters where each type must be explicit and default values are not supported; and likewise, to element, quark, and transient data members but not their class parameters. 
 
 #####Typedef Statement
-A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark using the dot operator; and, Typedef names may be redeclared in an inner scope.
+A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark or transient using the dot operator; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
 
@@ -520,7 +521,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 #####Constant Statements
-**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark it belongs.
+**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark or transient it belongs.
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
@@ -537,9 +538,9 @@ A function returns to its caller by the **return** statement. When 'return' is f
 ###Definitions
 A **program definition** is a _translational_ unit of input provided to the _ulam_ compiler.
 
-`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF>`
+`<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
 
-Each element, quark or union, consists of a sequence of data member declarations, typedefs, named constant definitions, model parameters (elements only), or function definitions, collectively called **class members**:
+Each element, quark or union, and transient, consists of a sequence of data member declarations, typedefs, named constant definitions, model parameters (elements only), or function definitions, collectively called **class members**:
 
 `<CLASS_MEMBERS> := ( 0 | <FUNC_DEF> | <DATA_MEMBER_DEF> + ';' | <PARAMETER_DEF> + ';' | <TYPE_DEF> + ';' | <CONST_DEF> + ';' )*`
 
@@ -549,7 +550,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Element and quarks optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. 
+Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. 
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
@@ -561,10 +562,12 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance. The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
+Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
-####Element and Quark Definitions
-In _ulam_, an **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
+####Class Definitions
+In _ulam_, there are four class types: elements, quarks, unions, and transients.
+
+An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -580,6 +583,15 @@ A **quark**  is an object consisting of a sequence of named members of various t
 `<QUARK_OR_UNION_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' )`
 
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
+
+
+A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits and as little as zero (ulam-2).
+
+`<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + <TRANSIENT_INSTANCE> ) + <CLASS_BLOCK>`
+
+`<TRANSIENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
+
+`<TRANSIENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
 
 ####Function Definitions
@@ -603,15 +615,15 @@ specifies the _return_ type, and function parameters are optional:
 
 `<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
 
-A function may return an atom, element, quark or union, or a primitive type (including Void);
-not a function, nor an array that exceeds 64-bits (that is, UNPACKED). 
+A function may return an atom, element, quark or union, transient, or a primitive type (including Void);
+not a function, nor a reference. 
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
 
 ###Scope and Linkage
-Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of the element or quark defined within.
+Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of the element or quark or transient defined within.
 
 Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data (?).
 
@@ -622,12 +634,12 @@ Unlike C, the same identifier may not be used for different purposes, within the
 
 If an identifier is explicitly declared at the head of a block, including the block constituting a function, any declaration of the identifier outside the block is suspended until the end of the block. This is known as _shadowing_. 
 
-Data members of elements and quarks may be declared after they are used.
+Data members of elements and quarks and transients may be declared after they are used.
 
 #####Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
 
-_Ulam_ generates the **static** specifier for element and quark non-virtual function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
+_Ulam_ generates the **static** specifier for element and quark and transient non-virtual function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
 
 #####Preprocessing
 _ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
