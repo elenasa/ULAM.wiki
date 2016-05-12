@@ -25,7 +25,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Int|quark|typedef|else|use||maxof|
 |Unary|union||for|||minof|
 |Unsigned|transient| |_goto_|||sizeof| 
-|Void|native|virtual|if|||storageof|
+|Void|native|virtual|if|||atomof|
 |Self|self|&|return|||true|
 |Super||:|while|||
 
@@ -123,9 +123,9 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **storageof** operator references the storage of an object explicitly.
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage of an object explicitly.
 
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'storageof' `
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'atomof' `
 
 ###Conversions
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
@@ -270,7 +270,7 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, **storageof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant. The operand is an identifier. The result is a reference to an Atom.
+The fifth, **atomof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and storeintoable. The operand is an identifier. The result is a reference to an Atom.
 
 The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
 
