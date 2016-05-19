@@ -12,6 +12,7 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |function|Uf_|
 |element|Ue_|
 |quark|Uq_|
+|transient|Un_|
 |atom|Ua_|
 |constant|Uc_|
 |model parameter|Up_|
