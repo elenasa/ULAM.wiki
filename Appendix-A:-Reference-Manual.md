@@ -20,14 +20,14 @@ The following identifiers are reserved for use as keywords and may not be used o
 
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
-|Bits|Atom|constant|break|load|as|false|
-|Bool|element|parameter|continue|ulam|is|instanceof| 
-|Int|quark|typedef|else|use||maxof|
-|Unary|union||for|||minof|
-|Unsigned|transient| |_goto_|||sizeof| 
-|Void|native|virtual|if|||atomof|
-|Self|self|&|return|||true|
-|Super||:|while|||
+|Bits|Atom|constant|break|load|as|atomof|
+|Bool|element|parameter|continue|ulam|is|false| 
+|Int|quark|typedef|else|use||instanceof|
+|Unary|transient|[] (arraysize)|for|||maxof|
+|Unsigned|union|() (bitsize) |_goto_|||minof| 
+|Void||& (reference)|if|||sizeof|
+|Self|self|: (inheritance)|return|||true|
+|Super|native|virtual|while|||
 
 Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -219,7 +219,7 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays can be used as local variables only. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
+In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 #####Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
@@ -270,7 +270,7 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, **atomof**, yields a reference to the storage of a class object. Unlike the other Of-operators, it is not a constant, and storeintoable. The operand is an identifier. The result is a reference to an Atom.
+The fifth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark). Unlike the other Of-operators, it is not a constant, and store-into-able. The operand is an identifier. The result is a reference to an Atom.
 
 The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
 
@@ -420,7 +420,7 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 
 In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, array size, class instance index, and reference type.
 
-An element, quark, union, or transient with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part to identify the type it is referencing.
+An element, quark, union, or transient with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part of the key to identify the type it is referencing.
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
@@ -526,7 +526,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 #####Model Parameter Statements
-**Model Parameters** are preceded by the keyword `parameter` and include a default value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model Parameters** are preceded by the keyword `parameter` and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
@@ -567,7 +567,7 @@ Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __s
 ####Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients.
 
-An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. 
+An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -575,7 +575,7 @@ An **element** is an object consisting of a sequence of named members of various
 
 `<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0.
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
                         ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
@@ -585,7 +585,7 @@ A **quark**  is an object consisting of a sequence of named members of various t
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits and as little as zero (ulam-2).
+A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays of transients) and as little as zero (ulam-2). A transient may __inherit__ from a single transient instance; ancestor sizes contribute to the overall size of the transient.
 
 `<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + <TRANSIENT_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -625,7 +625,7 @@ Functions with the same name may be overloaded to take different type parameters
 ###Scope and Linkage
 Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of the element or quark or transient defined within.
 
-Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data (?).
+Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data.
 
 Therefore, there are two kinds of scope to consider: first, the _lexical scope_ of an identifier, which is the region of the program text within which the identifier's characteristics are understood; and second, the scope associated with objects and functions with external linkage, which determines the connections between identifiers in separately compiled translation units.
 
