@@ -94,9 +94,9 @@ Derived types are constructed from the basic types as follows:
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type.
-  - **self**, type Self&;
+  - **self**, type Self&; refers to the _effective-self_ within virtual functions;
   - **Self**, a quark, element or transient's type (ulam-1.2.5; ulam-2);
-  - **super**, type Super&;
+  - **super**, type Super&; refers to the _effective-self_ within virtual functions;
   - **Super**, a quark, element or transient's ancestor type (ulam-2.0.0).
 
 #### Reserved Method Names
