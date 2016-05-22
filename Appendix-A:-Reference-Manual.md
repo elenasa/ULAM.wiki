@@ -25,9 +25,9 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Int|quark|typedef|else|use||instanceof|
 |Unary|transient|[] (arraysize)|for|||maxof|
 |Unsigned|union|() (bitsize) |_goto_|||minof| 
-|Void||& (reference)|if|||sizeof|
+|Void|native|& (reference)|if|||sizeof|
 |Self|self|: (inheritance)|return|||true|
-|Super|native|virtual|while|||
+|Super|super|virtual|while|||
 
 Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -96,6 +96,7 @@ Derived types are constructed from the basic types as follows:
               quarks are the UNDEFINED MFM type.
   - **self**, type Self&;
   - **Self**, a quark, element or transient's type (ulam-1.2.5; ulam-2);
+  - **super**, type Super&;
   - **Super**, a quark, element or transient's ancestor type (ulam-2.0.0).
 
 #### Reserved Method Names
@@ -123,7 +124,7 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage of an object explicitly.
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage of an object or reference explicitly.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'atomof' `
 
@@ -213,7 +214,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of the non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type 'Self&'.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type 'Self&'.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is 'native'. 
 
@@ -270,15 +271,15 @@ Four of the five **of** operators, applied to objects or types, yield constant v
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
 
-The fifth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark). Unlike the other Of-operators, it is not a constant, and store-into-able. The operand is an identifier. The result is a reference to an Atom.
+The fifth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
-The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, or a type name. The result is the type of the operand.
+The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, or transient, the result is the number of bits in the object. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, transient, array or unordered type. The result is the type of the operand.
+The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, element, quark, union, transient, array, or unordered type. The result is the type of the operand.
+The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, a class, an array, or unordered type. The result is the type of the operand.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
