@@ -105,10 +105,13 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 | Special method | On | Purpose |
 |:--:| :---:|:--|
 | `Void behave()` | E | Perform event |
+| `ARGB getColor(Unsigned selector)` | E | Color in simulator |
 | `Int test()` | E | Run unit tests |
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQ | Custom array read |
 | `Void aset(Int, T)` | EQ | Custom array write |
+
+The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2).
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
@@ -566,7 +569,7 @@ Each instance of a _template_ class with unique (constant expression) values for
 Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 ####Class Definitions
-In _ulam_, there are four class types: elements, quarks, unions, and transients.
+In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
 
 An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
 
@@ -586,9 +589,9 @@ A **quark**  is an object consisting of a sequence of named members of various t
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays of transients) and as little as zero (ulam-2). A transient may __inherit__ from a single transient instance; ancestor sizes contribute to the overall size of the transient.
+A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays of transients) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
 
-`<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + <TRANSIENT_INSTANCE> ) + <CLASS_BLOCK>`
+`<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + ( <TRANSIENT_INSTANCE> | <QUARK_UNION_INSTANCE>) ) + <CLASS_BLOCK>`
 
 `<TRANSIENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
 
