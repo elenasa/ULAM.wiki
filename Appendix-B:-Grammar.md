@@ -4,7 +4,7 @@ Below are links to the grammar that is given throughout Appendix A. These text f
 
 **Under development**
 
-[[ulam version 2|https://github.com/elenasa/ULAM/tree/ulamtransients/ulam1/doc/grammar/grammar236.txt]]
+[[ulam version 2|https://github.com/elenasa/ULAM/tree/ulamtransient/ulam1/doc/grammar/grammar236.txt]]
 
 
 
