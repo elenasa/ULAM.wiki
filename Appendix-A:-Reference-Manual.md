@@ -408,11 +408,11 @@ A special keyword, **virtual**, at the beginning of a function declaration:
 indicates, as in C++, that function may be overridden by a subclass (ulam-2.0.0). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
 
 #####Initialization
-When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. 
+When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C.
 
-Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration.  Named constants and model parameters must be initialized. Arrays cannot be initialized in their declaration at this time. 
+Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration. Named constants and model parameters must be initialized.
 
-Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions.
+Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values.
 
 #####Type Names
 
