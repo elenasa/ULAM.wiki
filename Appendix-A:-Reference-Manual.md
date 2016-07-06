@@ -127,7 +127,7 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
 
 ###Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage of an object or reference explicitly.
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly.
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'atomof' `
 
@@ -194,7 +194,7 @@ Operand types to unary operators are: numeric for '+'; signed numeric for '-'; a
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
 ####Primary Expressions
-Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not supported in _ulam_ version 1.
+Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not yet supported in _ulam_ version 2.
 
 ####Postfix Expressions
 The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element, quark, or transient.
@@ -278,7 +278,7 @@ The fifth, **atomof**, yields a reference to the atom storage of a class object 
 
 The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to an element, quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
@@ -535,7 +535,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 #####Return Statement
-A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. Flowing off the end of a function is equivalent to a return with no expression.
+A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. In a function returning Void, the return statement with expression can be used, if the expression type is Void, or explicitly cast to Void. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
@@ -566,12 +566,12 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
+Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 ####Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
 
-An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
+An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` and `transients`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -579,7 +579,7 @@ An **element** is an object consisting of a sequence of named members of various
 
 `<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
                         ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
@@ -589,7 +589,7 @@ A **quark**  is an object consisting of a sequence of named members of various t
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **transient**  is a temporary local object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays of transients) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
+A **transient**  is a temporary local class object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
 
 `<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + ( <TRANSIENT_INSTANCE> | <QUARK_UNION_INSTANCE>) ) + <CLASS_BLOCK>`
 
@@ -648,7 +648,7 @@ _Ulam_ generates the **static** specifier for element and quark and transient no
 #####Preprocessing
 _ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
 
-The **ulam** directive specifies the version of the language.
+The **ulam** directive specifies the version of the language. The source ulam version may not exceed the current compiler version.
 
 #####File Inclusion
 A control line of the form
@@ -672,17 +672,3 @@ causes the replacement of that line by the entire contents of the file, Filename
 ######Null directive
 ######Predefined Names
   Currently not supported in _ulam_, however, they may apply to _native_ _ulam_ functions.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
