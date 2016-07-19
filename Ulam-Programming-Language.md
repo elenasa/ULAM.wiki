@@ -23,7 +23,7 @@ Ubuntu supports the idea of personal package archives, PPA.  Note that
 installing a package from a PPA allows the PPA owner to install arbitrary software on your
 machine. So you should trust the PPA owner.
 
-The ulam and MFM software are available at ppa:ackley/mfm .
+The ulam and MFM software are available at [ppa:ackley/mfm](https://launchpad.net/~ackley/+archive/ubuntu/mfm).
 
 There are several ways to add a ppa to your system [link to Ubuntu
 page on adding PPAs].
