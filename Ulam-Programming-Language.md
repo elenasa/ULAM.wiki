@@ -13,9 +13,9 @@
 
 #### Be on Ubuntu 12.04, 14.04, or 16.04
 
-Ulam is currently supported on Ubuntu LTS versions 12.04, 14.04,
-and 16.04.  Other platforms, like Mint or Redhat, will require compiling
-from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
+Ulam is currently supported on Ubuntu LTS versions 12.04 (Precise Pangolin), 
+14.04 (Trusty Tahr), and 16.04 (Xenial Xerus).  Other platforms, like Mint 
+or Redhat, will require compiling from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
 
 #### Add MFM PPA
 
