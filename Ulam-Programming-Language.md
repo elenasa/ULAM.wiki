@@ -2,7 +2,7 @@
 
 ####Writing Ulam Code, Step By Step
 
-0. Be on Ubuntu 12.04 or 14.04
+0. Be on Ubuntu 12.04, 14.04, or 16.04
 0. Add MFM PPA
 0. Install the software
 0. Write your first element
@@ -11,10 +11,10 @@
 0. Try it in the simulator
 0. Next Steps
 
-#### Be on Ubuntu 12.04 or 14.04
+#### Be on Ubuntu 12.04, 14.04, or 16.04
 
-Ulam is supported on both major platforms, Ubuntu 12.04 and Ubuntu
-14.04.  Other platforms, like Mint or Redhat, will require compiling
+Ulam is currently supported on Ubuntu LTS versions 12.04, 14.04,
+and 16.04.  Other platforms, like Mint or Redhat, will require compiling
 from the github repo (see [['How to install MFM'|http://robust.cs.unm.edu/doku.php?id=introduction:how_can_i_install_the_mfm_software]]).
 
 #### Add MFM PPA
