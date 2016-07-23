@@ -6,9 +6,13 @@ The **ulam** compiler is written in C++, and its output is heavily templated C++
 ### Lexical Conventions
 A program consists of one or more files with the `.ulam` suffix. 
 
-`<LIBRARY> := <PROGRAM_DEF>* + <EOF>`
+`<LIBRARY> := <PROGRAM_OR_LOCAL_DEF>* + <EOF>`
+
+`<PROGRAM_OR_LOCAL_DEF> := <PROGRAM_DEF> | <LOCAL_DEF>`
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
+
+`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'`
 
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
 
@@ -23,11 +27,11 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bits|Atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|is|false| 
 |Int|quark|typedef|else|use||instanceof|
-|Unary|transient|[] (arraysize)|for|||maxof|
-|Unsigned|union|() (bitsize) |_goto_|||minof| 
-|Void|native|& (reference)|if|||sizeof|
-|Self|self|: (inheritance)|return|||true|
-|Super|super|virtual|while|||
+|Unary|transient|local|for|||maxof|
+|Unsigned|union||_goto_|||minof| 
+|Void|native||if|||sizeof|
+|Self|self||return|||true|
+|Super|super|virtual|while||||
 
 Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -121,6 +125,8 @@ A **named constant**, a declared object with a primitive type and value preceded
 A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
+
+A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-2). Locals do not reserve storage.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional (ulam-1.2.1).
 
