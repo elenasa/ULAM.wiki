@@ -12,9 +12,9 @@ Below are links to the grammar that is given throughout Appendix A. These text f
  
 **Released**
 
-[[ulam version 2.x|https://github.com/elenasa/ULAM/tree/master/doc/grammar/grammar237.txt]]
+[[ulam version 2.0.7|https://github.com/elenasa/ULAM/tree/master/doc/grammar/grammar237.txt]]
 
-[[ulam version 1.1.1|https://github.com/elenasa/ULAM/tree/master/doc/grammar/grammar226.txt]]
+[[ulam version 1.1.1|https://github.com/elenasa/ULAM/blob/fa69621f59b9178d29588429a6b2e1668cff9955/ulam1/doc/spike/grammar226.txt]]
 
 
 ***
