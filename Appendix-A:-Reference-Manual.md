@@ -12,7 +12,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
 
-`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'`
+`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'` (_beta_)
 
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
 
@@ -27,13 +27,13 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bits|Atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|is|false| 
 |Int|quark|typedef|else|use||instanceof|
-|Unary|transient|local|for|||maxof|
+|Unary|transient|_local_|for|||maxof|
 |Unsigned|union||_goto_|||minof| 
 |Void|native||if|||sizeof|
 |Self|self||return|||true|
 |Super|super|virtual|while||||
 
-Note: Italicized table entry, _goto_, is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
+Note: Italicized table entry: _goto_ is for internal use only; _local_ is beta (ulam-3). __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. 
 
 #### Comments
 Three types of comments are supported: 
@@ -99,9 +99,9 @@ Derived types are constructed from the basic types as follows:
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type.
   - **self**, type Self&; refers to the _effective-self_ within virtual functions;
-  - **Self**, a quark, element or transient's type (ulam-1.2.5; ulam-2);
+  - **Self**, a quark, element, or transient's type (ulam-2);
   - **super**, type Super&; refers to the _effective-self_ within virtual functions;
-  - **Super**, a quark, element or transient's ancestor type (ulam-2.0.0).
+  - **Super**, a quark, element, or transient's ancestor type (ulam-2).
 
 #### Reserved Method Names
 The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
@@ -128,9 +128,9 @@ A **typedef**, indicated by the keyword _typedef_ preceding a type and a type id
 
 A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage.
 
-**Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional (ulam-1.2.1).
+**Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
-**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2.0.0); the default is non-virtual.
+**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual.
 
 ###Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly.
@@ -359,19 +359,19 @@ In _ulam_, the **as** operator allows an arbitrary atom or element object referr
 ####Assignment Expressions
 All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
 
-`<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '&=' | '|=' | '^='`
+`<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '/=' | '%=' | '&=' | '|=' | '^=' | '<<=' | '>>='`
 
-The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits. 
+The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits; Shift operator equal operators require the lefthand side be a Bits type, and the right safely castable to Unsigned.
 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 ####Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter (ulam-1.2.1) and data member (ulam-1.2.0) default values. The primitive scalar types are supported.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported.
 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, unions, or transients as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters (ulam-1.2.1), data members (ulam-1.2.0) and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** of element, quark, unions, or transients as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
@@ -394,7 +394,7 @@ Declarations with the same base type may be declared as a list:
 `<VAR_DECLS> := <VAR_DECL> | <VAR_DECL> + ',' + <VAR_DECLS>`
 
 #####Pointer Declarators
-Pointers are  invisible to the _ulam_ programmer.
+Pointers are invisible to the _ulam_ programmer.
 
 #####Array Declarators
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
@@ -411,7 +411,7 @@ A special keyword, **virtual**, at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2.0.0). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
 
 #####Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C.
@@ -572,7 +572,7 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore (ulam-1.2.3), element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
+Furthermore, element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 ####Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
@@ -633,7 +633,7 @@ Parameters are understood to be declared just after the beginning of the compoun
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
 
 ###Scope and Linkage
-Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of the element or quark or transient defined within.
+Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within.
 
 Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data.
 
