@@ -24,6 +24,7 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |function reference argument|Ur_|
 |ulam type|Ut_|
 |immediate type|Ui_|
+|immediate reference type|Ui_r|
 
 
 ### Single letter Type Codes
