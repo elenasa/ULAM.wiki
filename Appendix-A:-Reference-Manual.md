@@ -135,7 +135,7 @@ A **local**, indicated by the keyword _local_ preceding a typedef or a named con
 ###Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly.
 
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT> + '.' + 'atomof' `
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' `
 
 ###Conversions
 Many operators cause conversions. The effect is to bring operands into a common type, such as the type of the result. In C, this pattern is called the _usual arithmetic conversions_. In _ulam_, implicit casts must be "safe" with no-loss of data, or possible saturation; otherwise explicit casts are necessary. 
@@ -203,7 +203,7 @@ The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Gra
 Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not yet supported in _ulam_ version 2.
 
 ####Postfix Expressions
-The operators in postfix expressions group left to right. They currently include: array references, function calls, and selected members of an element, quark, or transient.
+The operators in postfix expressions group left to right. They currently include: array references, function calls, selected members of an element, quark, or transient, and increment/decrement one after use.
 
 #####Array References
 An _lvalue_ expression in **square brackets** is a postfix expression denoting a subscripted array reference.
@@ -239,7 +239,9 @@ A postfix expression followed by a '**.**' (dot) followed by an identifier is a 
 The **Of** constant operators (minof, maxof, sizeof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 #####Postfix Incrementation
-Postfix incrementation/decrementation is unsupported at this time.
+Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
+
+The operand must be an _lvalue_; the result is not an _lvalue_.
 
 ####Unary Operators
 Expressions with unary operators group right-to-left.
@@ -247,7 +249,7 @@ Expressions with unary operators group right-to-left.
 `<UNOP> := '-' | '+' | '!' | <CAST>`
 
 #####Prefix Incrementation
-A unary expression preceded by a '**++**' or '**--**' operator is a unary expression. The operand is incremented or decremented by 1. The value of the expression is the value after the incrementation (decrementation). 
+Prefix incrementation/decrementation is a unary expression preceded by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
 
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
