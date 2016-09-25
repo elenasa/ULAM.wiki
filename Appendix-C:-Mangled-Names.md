@@ -19,7 +19,9 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |typedef|Ut_|
 |data member|Um_|
 |local variable|Uv_|
+|local reference variable|Ur_|
 |function argument|Uv_|
+|function reference argument|Ur_|
 |ulam type|Ut_|
 |immediate type|Ui_|
 
