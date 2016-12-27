@@ -179,7 +179,7 @@ All logical operations are performed on two Bool operands as Bool in the size of
 Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool.
 
 ####Shift
-Shift operations are non-arithmetic and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
 |Op| Result Bitsize|
 |:--:| :---:|
@@ -309,7 +309,7 @@ The additive operators group from left-to-right and must have a numeric type.
 `<ADDOP> := '+' | '-'`
 
 #####Shift Operators
-The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. Shifts are non-arithmetic; the result is Bits. An explicit cast is required to cast the result back to the type of the left side or any non-Bits type.
+The shift operators group from left-to-right, lefthand side must be castable to Bits, righthand side to Unsigned. Only logical (non-arithmetic) shifts are supported; the result is Bits. An explicit cast is required to cast the result back to the type of the left side or any non-Bits type.
 
 `<SHIFTOP> := '<<' | '>>'`
 
