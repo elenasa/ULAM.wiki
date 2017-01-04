@@ -20,6 +20,7 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |data member|Um_|
 |local variable|Uv_|
 |local reference variable|Ur_|
+|locals file scope|Ul_|
 |function argument|Uv_|
 |function reference argument|Ur_|
 |ulam type|Ut_|
@@ -37,6 +38,7 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |Unary|y|
 |Unsigned|u|
 |Void|v|
+|String|s|
 
 ### Use of Leximited
 
