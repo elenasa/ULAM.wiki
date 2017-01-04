@@ -12,7 +12,7 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
 
-`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'` (_beta_)
+`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'` (ulam-3)
 
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
 
@@ -27,13 +27,14 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bits|Atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|is|false| 
 |Int|quark|typedef|else|use||instanceof|
-|Unary|transient|_local_|for|||maxof|
-|Unsigned|union||_goto_|||minof| 
+|String|transient|local||||lengthof|
+|Unary|union||for|||maxof|
+|Unsigned|||_goto_|||minof| 
 |Void|native||if|||sizeof|
 |Self|self||return|||true|
 |Super|super|virtual|while||||
 
-Note: Italicized table entry: _goto_ is for internal use only; _local_ is beta (ulam-3). __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. 
+Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta (ulam-3).
 
 #### Comments
 Three types of comments are supported: 
@@ -46,7 +47,7 @@ Comments do not nest. Only structured comments are tokenized, the others are dro
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are not supported at this time.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are supported in ulam-3.
 
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
@@ -57,6 +58,8 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 
 A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 
+#### Strings
+In __ulam__, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type String is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with square brackets. The length of the string (not including the NULL terminator) is available with the '.lengthof' operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks), temporary structures (transients); members of elements, quarks, transients; parameters of functions, and template elements, quarks and transients; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
@@ -87,6 +90,7 @@ There are several fundamental, primitive types that can be declared in widths (_
 | `Bool(_k_)` | Boolean (majority of pop. count) | N| 1 |'b'|
 | `Bits(_k_)` | Uninterpreted bit values | N| 32 |'t'|
 | `Void` | Empty set of values | N| 0 |'v'|
+| `String` | User String index | N| 32 |'s'|
 
 #### Derived Types
 Derived types are constructed from the basic types as follows:
@@ -113,7 +117,9 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 | `Int test()` | E | Run unit tests |
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQ | Custom array read |
-| `Void aset(Int, T)` | EQ | Custom array write |
+| `T& aref(Int)` | EQ | Custom array read/write (ulam-3)|
+| `Int alengthof()` | EQ | Custom array lengthof (ulam-3) |
+| `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
 
 The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2).
 
@@ -126,7 +132,7 @@ A **model parameter**, indicated by the keyword _parameter_ preceding a declared
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage.
+A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage. A virtual class is generated to represent the constants and typedefs that belong to each file scope.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
@@ -236,7 +242,7 @@ A postfix expression followed by a '**.**' (dot) followed by an identifier is a 
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
 
-The **Of** constant operators (minof, maxof, sizeof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** constant operators (minof, maxof, sizeof, instanceof, lengthof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 #####Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -278,15 +284,17 @@ _ulam_ has a class relational operator: **is**. Type is Bool.
 The **is** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
 
 ####*-Of Operators
-Four of the five **of** operators, applied to objects or types, yield constant values of varying types:
+Five of the six **of** operators, applied to objects or types, yield constant values of varying types:
 
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' `
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' | 'lengthof' `
 
-The fifth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
+The sixth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
 The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+
+The **lengthof** operator (ulam-3) yields the number of items in an array, such as the number of ascii characters in a String. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
@@ -627,15 +635,14 @@ specifies the _return_ type, and function parameters are optional:
 
 `<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
 
-A function may return an atom, element, quark or union, transient, or a primitive type (including Void);
-not a function, nor a reference. 
+A function may return an atom, element, quark or union, transient, or a primitive type (including Void); a reference (ulam-3); not a function. 
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
 
 ###Scope and Linkage
-Unlike C, an _ulam_ **library** needs to be compiled all at one time(?). _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within.
+Unlike C, an _ulam_ **library** needs to be compiled all at one time. _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within. Helper classes that reside within the same file as the named class have access to 'local' file scope constants (ulam-3).
 
 Communication among the functions of a program may be carried out both through calls and through manipulation of referenced data.
 
