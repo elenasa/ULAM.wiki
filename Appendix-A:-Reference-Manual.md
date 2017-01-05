@@ -132,7 +132,7 @@ A **model parameter**, indicated by the keyword _parameter_ preceding a declared
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage. A virtual class is generated to represent the constants and typedefs that belong to each file scope.
+A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
