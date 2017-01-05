@@ -73,11 +73,15 @@ An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
 
 `Ue_102323Foo10`
 
+Let's say, the file scope of the _namesake_ class, element 'Foo', has some [[locals|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#type-qualifiers]] defined in it.
 
 ##### Mangled Locals File Scope Names
 
-Say, the file scope of the 'Bar' quark, `Uq_10133Bar10`, mentioned above, has some [[local constants|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#type-qualifiers]] defined. The four files generated for Bar.ulam are named 'Ul_01135_lBar10' (ulam-3), with .h, .tcc, _Types.h and .cpp extensions. To insure its name is out-of-band, the prefix is 'Ul_', and the class name has two extra letters '_l' prepended; notice, the size is unchanged since these constants take no extra space.
+A virtual class for all the locals in the file, Foo.ulam, is generated. To insure this name is out-of-band, the prefix 'Ul_' is used, and the class name has two extra letters '_l' prepended, with no change to the appended class arguments. Since constants and typedefs take no storage space, its size is zero. These four files are named:
 
+`Ul_10105_lFoo10`
+
+with .h, .tcc, \_Types.h and .cpp extensions (ulam-3).
 
 Next, two rich examples, a mangled function declaration and a model parameter, that use and extend what we've covered so far.
 
