@@ -76,7 +76,7 @@ An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
 
 ##### Mangled Locals File Scope Names
 
-Say, the file scope of the 'Bar' quark, `Uq_10133Bar10`, mentioned above, has some [[local constants|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Leximited-Format]] defined. The four files generated for Bar.ulam are named 'Ul_01135_lBar10' (ulam-3), with .h, .tcc, _Types.h and .cpp extensions. To insure its name is out-of-band, the prefix is 'Ul_', and the class name has two extra letters '_l' prepended; notice, the size is unchanged since these constants take no extra space.
+Say, the file scope of the 'Bar' quark, `Uq_10133Bar10`, mentioned above, has some [[local constants|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#Type Qualifiers]] defined. The four files generated for Bar.ulam are named 'Ul_01135_lBar10' (ulam-3), with .h, .tcc, _Types.h and .cpp extensions. To insure its name is out-of-band, the prefix is 'Ul_', and the class name has two extra letters '_l' prepended; notice, the size is unchanged since these constants take no extra space.
 
 
 Next, two rich examples, a mangled function declaration and a model parameter, that use and extend what we've covered so far.
