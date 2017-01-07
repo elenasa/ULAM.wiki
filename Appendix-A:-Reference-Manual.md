@@ -118,7 +118,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQ | Custom array read |
 | `T& aref(Int)` | EQ | Custom array read/write (ulam-3)|
-| `Int alengthof()` | EQ | Custom array lengthof (ulam-3) |
+| `Unsigned alengthof()` | EQ | Custom array lengthof (ulam-3) |
 | `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
 
 The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2).
@@ -132,7 +132,7 @@ A **model parameter**, indicated by the keyword _parameter_ preceding a declared
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **local**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). Locals do not reserve storage. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
+A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). They do not reserve storage, and may be shadowed in an inner scope. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
@@ -384,7 +384,7 @@ The distinction between _declaration_ and _definition_ is different in _ulam_ th
 In _ulam_, identifiers are declared as: **data members** of element, quark, unions, or transients as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Arrays may be declared using square brackets as in 'C'.
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared, such as
 named constant and model parameter. The **typedef** specifier is an _alias_ for a type.
@@ -408,7 +408,9 @@ Pointers are invisible to the _ulam_ programmer.
 
 #####Array Declarators
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
-greater.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types.
+greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, *aset* has been replaced by *aref* returning a reference.
+
+Arrays can be initialized (ulam-3) by setting the variable equal to a list of comma-delimited values of the array item type within a set of curly brackets. When the size of the array is specified and the number of initial values is smaller, the last value is propagated. When the array is initialized and its size unspecified, the size of the array is the number of initial values. An array of Strings may be initialized to double quoted constant values of varying length (ulam-3).
 
 #####Function Declaration
 A special keyword, **native**, at the end of a function declaration:
@@ -428,12 +430,12 @@ When an object is declared, its init-declarator may specify an initial value for
 
 Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration. Named constants and model parameters must be initialized.
 
-Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values.
+Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values (ulam-2).
 
 #####Type Names
 
 #####Typedef
-Declarations whose storage class specifier is _typedef_ do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names. A typedef in another class may be referred to by using the select operator (dot).
+Declarations whose storage class specifier is _typedef_ do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names. A typedef in another class may be referred to by using the select operator (dot). A typedef defined as a local in the file scope, may be redeclared in an inner scope.
 
 #####Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
@@ -605,7 +607,7 @@ A **quark**  is an object consisting of a sequence of named members of various t
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **transient**  is a temporary local class object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K bits (including arrays) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
+A **transient**  is a temporary local class object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
 
 `<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + ( <TRANSIENT_INSTANCE> | <QUARK_UNION_INSTANCE>) ) + <CLASS_BLOCK>`
 
@@ -653,7 +655,9 @@ Unlike C, the same identifier may not be used for different purposes, within the
 
 If an identifier is explicitly declared at the head of a block, including the block constituting a function, any declaration of the identifier outside the block is suspended until the end of the block. This is known as _shadowing_. 
 
-Data members of elements and quarks and transients may be declared after they are used.
+__File scope__ constants and typedefs, declared outside of a class, with the keyword 'local', are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope.
+
+Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
 
 #####Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
