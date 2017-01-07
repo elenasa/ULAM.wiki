@@ -410,7 +410,7 @@ Pointers are invisible to the _ulam_ programmer.
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
 greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, *aset* has been replaced by *aref* returning a reference.
 
-Arrays can be initialized (ulam-3) by setting the variable equal to a list of comma-delimited values of the array item type within a set of curly brackets. When the size of the array is specified and the number of initial values is smaller, the last value is propagated. When the array is initialized and its size unspecified, the size of the array is the number of initial values. An array of Strings may be initialized to double quoted constant values of varying length (ulam-3).
+Arrays can be initialized (ulam-3) by setting the variable equal to a list of comma-delimited values of the array item type within a set of curly braces. When the size of the array is specified and the number of initial values is smaller, the last value is propagated. When the array is initialized and its size unspecified, the size of the array is the number of initial values. An array of Strings may be initialized to double quoted constant values of varying length (ulam-3).
 
 #####Function Declaration
 A special keyword, **native**, at the end of a function declaration:
@@ -655,7 +655,7 @@ Unlike C, the same identifier may not be used for different purposes, within the
 
 If an identifier is explicitly declared at the head of a block, including the block constituting a function, any declaration of the identifier outside the block is suspended until the end of the block. This is known as _shadowing_. 
 
-__File scope__ constants and typedefs, declared outside of a class, with the keyword 'local', are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope.
+__File scope__ constants and typedefs, declared outside of a class, with the keyword 'local', are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope. A local def may be explicitly specified with 'local.' before its name.
 
 Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
 
