@@ -235,12 +235,15 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
+In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local function variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 #####Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
+
+
+To explicitly reference a local file scope constant, the first operand is the keyword 'local' followed by a dot (ulam-3).
 
 The **Of** constant operators (minof, maxof, sizeof, instanceof, lengthof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
@@ -294,7 +297,7 @@ The **instanceof** operator yields the default value of a class, based on its da
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
-The **lengthof** operator (ulam-3) yields the number of items in an array, such as the number of ascii characters in a String. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
+The **lengthof** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
@@ -381,7 +384,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; or as immediate **local variables** and **function parameters** in a function definition; as **local defs** constants in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; or as immediate **local variables** and **parameters** in a function definition; as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
@@ -443,6 +446,8 @@ Two type specifier lists are equivalent if they contain the same set of type spe
 In _ulam_, a type is uniquely defined by its _key_.  An ulam key type signature consists of: base type, bit size, array size, class instance index, and reference type.
 
 An element, quark, union, or transient with different identifiers are distinct types. Anonymous classes are not visible to the _ulam_ programmer.  A class key has a fourth part to identify its _instance_ class type. Reference types also use the fourth part of the key to identify the type it is referencing.
+
+The base type of file scope locals is the name id of the ulam file location (ulam-3). 
 
 ###Statements
 Except as described, statements are executed in sequence. Statements are executed for their effect, and do not have values. They fall into several groups.
@@ -543,7 +548,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 #####Constant Statements
-**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark or transient it belongs.
+**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs.
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
