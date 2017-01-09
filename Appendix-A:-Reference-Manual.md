@@ -113,7 +113,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | Special method | On | Purpose |
 |:--:| :---:|:--|
 | `Void behave()` | E | Perform event |
-| `ARGB getColor(Unsigned selector)` | E | Color in simulator |
+| `ARGB getColor(Unsigned selector)` | EQ | Color in simulator |
 | `Int test()` | E | Run unit tests |
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQT | Custom array read |
@@ -121,7 +121,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3) |
 | `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
 
-The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2).
+The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator.
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
