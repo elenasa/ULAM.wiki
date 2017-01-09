@@ -108,7 +108,7 @@ Derived types are constructed from the basic types as follows:
   - **Super**, a quark, element, or transient's ancestor type (ulam-2).
 
 #### Reserved Method Names
-The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indicate special functionality in _ulam_ :
+The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/or _transients_ (T) indicate special functionality in _ulam_ :
 
 | Special method | On | Purpose |
 |:--:| :---:|:--|
@@ -116,9 +116,9 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) indic
 | `ARGB getColor(Unsigned selector)` | E | Color in simulator |
 | `Int test()` | E | Run unit tests |
 | `Int toInt()` | Q | Custom cast to Int |
-| `T aref(Int)` | EQ | Custom array read |
-| `T& aref(Int)` | EQ | Custom array read/write (ulam-3)|
-| `Unsigned alengthof()` | EQ | Custom array lengthof (ulam-3) |
+| `T aref(Int)` | EQT | Custom array read |
+| `T& aref(Int)` | EQT | Custom array read/write (ulam-3)|
+| `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3) |
 | `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
 
 The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2).
@@ -277,7 +277,7 @@ The operand of the '**!**' operator is a boolean type, and the result is _true_ 
 ####Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ casts to an Int when the `toInt` method is present.
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ automatically casts to an Int when the `toInt` method is present.
 
 ####Class Relational Operator
 _ulam_ has a class relational operator: **is**. Type is Bool.
