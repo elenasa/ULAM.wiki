@@ -132,7 +132,7 @@ A **model parameter**, indicated by the keyword _parameter_ preceding a declared
 
 A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). They do not reserve storage, and may be shadowed in an inner scope. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
+A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
@@ -381,13 +381,13 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ###Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** of element, quark, unions, or transients as part of their definition; or as **local variables** in a function definition. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local variables, and must occur with model parameters and named constants. These required and optional initializations, excluding local variables, must be constant expressions. References (&) may only be used as local variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; or as immediate **local variables** and **function parameters** in a function definition; as **local defs** constants in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 ####Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared, such as
-named constant and model parameter. The **typedef** specifier is an _alias_ for a type.
+named constant, model parameter, and local file scope. The **typedef** specifier is an _alias_ for a type.
 
 ####Enumerations
 Are not currently supported except as named constants.
@@ -410,7 +410,7 @@ Pointers are invisible to the _ulam_ programmer.
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
 greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, *aset* has been replaced by *aref* returning a reference.
 
-Arrays can be initialized (ulam-3) by setting the variable equal to a list of comma-delimited values of the array item type within a set of curly braces. When the size of the array is specified and the number of initial values is smaller, the last value is propagated. When the array is initialized and its size unspecified, the size of the array is the number of initial values. An array of Strings may be initialized to double quoted constant values of varying length (ulam-3).
+Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/_edit#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
 
 #####Function Declaration
 A special keyword, **native**, at the end of a function declaration:
@@ -423,7 +423,7 @@ A special keyword, **virtual**, at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
 
 #####Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C.
