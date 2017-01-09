@@ -47,7 +47,7 @@ Comments do not nest. Only structured comments are tokenized, the others are dro
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Strings are supported in ulam-3.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
 
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
@@ -294,7 +294,7 @@ The **instanceof** operator yields the default value of a class, based on its da
 
 The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
-The **lengthof** operator (ulam-3) yields the number of items in an array, such as the number of ascii characters in a String. The result is an Unsigned constant.
+The **lengthof** operator (ulam-3) yields the number of items in an array, such as the number of ascii characters in a String. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
