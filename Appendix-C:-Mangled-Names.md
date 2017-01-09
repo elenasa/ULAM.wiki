@@ -96,14 +96,14 @@ The declaration, for a 'custom array' _get_ method for quark 'Bar' that returns 
 
 _ulam_ code: `Atom aRef(Int index) native;`
 
-`template<class CC, u32 POS>
-Ui_Ut_102961a<CC> Uq_10133Bar10<CC,POS>::Uf_4aref(UlamContext<CC>& uc, T& Uv_4self, Ui_Ut_102321i Uv_5index);   //native  `                                                                |
+`template<class CC>
+Ui_Ut_102961a<CC> Uq_10133Bar10<CC,POS>::Uf_4aref(const UlamContext<CC>& uc, UlamRef<CC>& ur, Ui_Ut_102321i Uv_5index);   //native  `                                                                |
 
 Let's break it down:
 
-Bar is a quark template with two C++ template arguments (CC and POS), whose mangled name is:
+Bar is a quark template with one C++ template argument (CC), whose mangled name is:
 
-`Uq_10133Bar10<CC,POS>::`
+`Uq_10133Bar10<CC>::`
 
 
 The mangled name of the 'custom array' get method, 'aref':
@@ -111,9 +111,9 @@ The mangled name of the 'custom array' get method, 'aref':
 `Uf_4aref`
 
 
-The mangled name of the "hidden" argument, 'self', a reference to 'T' (typedef for this atom):
+The mangled name of the "hidden" self argument, 'ur', a reference to its 'UlamRef':
 
-`Uv_4self`
+`ur`
 
 
 The mangled type and mangled name of the first real argument, an immediate 32-bit Int called 'index':
@@ -125,5 +125,8 @@ The mangled return type, an immediate Atom, templated in CC:
 
 `Ui_Ut_102961a<CC>`
 
+or a reference if it is writeable (ulam-3)
+
+`Ui_Ut_r102961a<CC>`
 
 The corresponding _set_ method is similar, taking the get method's return type as a second real argument and returning `void`. As of ulam-3, the 'aref' method returns a reference instead.
