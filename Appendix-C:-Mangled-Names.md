@@ -68,7 +68,7 @@ A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class para
 
 `Uq_10133Bar1210131u1510111b11`
  
-Mangled names of a class instance with String template class arguments will have the string length and string value encoded in hexadecimal (two digits per character) after the type '102321s'; care must be taken not to exceed the Linux FILENAME_MAX (255) limit (including file extensions). Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b):
+Mangled names of a class instance with String template class arguments (ulam-3) will contain the string length and string value encoded in hexadecimal (two digits per character) after the type '102321s'; care must be taken not to exceed the Linux FILENAME_MAX (255) including file extensions. Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b):
 
 `Uq_10107FString11102321s0b48656c6c6f20576f726c64`
 
