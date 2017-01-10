@@ -68,12 +68,12 @@ A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class para
 
 `Uq_10133Bar1210131u1510111b11`
  
-Mangled names of a class instance with String template class arguments (ulam-3) will contain the string length and string value encoded in hexadecimal (two digits per character) after the type '102321s'; care must be taken not to exceed the Linux FILENAME_MAX (255) including file extensions. Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b):
+Mangled names of a class instance with String template class arguments (ulam-3) will contain the string length and string value encoded in hexadecimal (two digits per character) after the type '102321s'; care must be taken not to exceed the Linux FILENAME_MAX (255) including file extensions. Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b), and is named:
 
 `Uq_10107FString11102321s0b48656c6c6f20576f726c64`
 
 
-An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters:
+An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters, is named:
 
 `Ue_102323Foo10`
 
@@ -81,11 +81,16 @@ Let's say, the file scope of the _namesake_ class, element 'Foo', has some [[loc
 
 ##### Mangled Locals File Scope Names
 
-A virtual class for all the locals in the file, Foo.ulam, is generated. To insure this name is out-of-band, the prefix 'Ul_' is used, and the class name has two extra letters '_l' prepended, with no change to the appended class arguments. Since constants and typedefs take no storage space, its size is zero. These four files are named:
+A virtual class for all the locals in the file, Foo.ulam, is generated. To insure this name is out-of-band, the prefix 'Ul_' is used, and the leximited class name has two extra letters '_l' prepended to the filename prefix, and no class arguments. Since constants and typedefs take no storage space, its size is zero. These four files are named:
 
 `Ul_10105_lFoo10`
 
 with .h, .tcc, \_Types.h and .cpp extensions (ulam-3).
+
+For a template _namesake_ class, like FString (example above), the virtual class for all locals in the file, FString.ulam, is named similarly, also without class parameters; and, it is shared by all the 'FString' class instances (as well as other classes defined in the same ulam file):
+
+`Ul_1010919_lFString10`
+
 
 Next, two rich examples, a mangled function declaration and a model parameter, that use and extend what we've covered so far.
 
