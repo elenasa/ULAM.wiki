@@ -18,15 +18,15 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |model parameter|Up_|
 |typedef|Ut_|
 |data member|Um_|
-|local variable|Uv_|
-|local reference variable|Ur_|
 |locals file scope|Ul_|
+|local function variable|Uv_|
+|local reference variable|Ur_|
 |function argument|Uv_|
 |function reference argument|Ur_|
 |ulam type|Ut_|
 |immediate type|Ui_|
 |immediate reference type|Ui_r|
-
+|loop end label|Ul_|
 
 ### Single letter Type Codes
 
