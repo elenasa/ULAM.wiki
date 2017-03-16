@@ -519,7 +519,7 @@ If the body does not contain a **continue** statement, it is equivalent to a par
 
 `{ <STATEMENT_DECL>  while ( <CONDITIONAL_EXPRESSION> ) { <STATEMENT> <ASSIGN_EXPRESSION> } }`
 
-Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing a non-zero constant. (?)
+Any of the three expressions may be dropped. A missing second expression makes the implied test equivalent to testing _true_.
 
 ##### Jump Statements
 The following jump statements transfer control unconditionally.
