@@ -1,4 +1,4 @@
-###Introduction
+### Introduction
 
 **Leximited** -- short for _lexically
 delimited_ -- is designed primarily to
@@ -25,7 +25,7 @@ by prefixing the decimal representation
 of the number by the length of that
 representation.
 
-#####Simple examples
+##### Simple examples
 
 So for example, the decimal
 representation of the number zero is
@@ -41,7 +41,7 @@ Counting up from zero in leximited
 format looks like this: 10, 11, 12, 13,
 14, 15, 16, 17, 18, 19, 210, 211, ...
 
-#####OK, pop quiz:
+##### OK, pop quiz:
 
 (1) What is the leximited representation
 of the number two hundred and ten?
@@ -50,7 +50,7 @@ of the number two hundred and ten?
 representation?  If so, what number does
 it represent?  If not, why not?
 
-####No leading zeros
+#### No leading zeros
 
 Note that (for all numbers other than 0)
 we remove any leading zeros before
@@ -61,7 +61,7 @@ zeros and lex-encode 7, giving the
 result 17.
 
 
-####Larger numbers
+#### Larger numbers
 
 Although leximited shines for encoding
 short numbers, for completeness it needs
@@ -100,7 +100,7 @@ for a final result of 92102000000000 as
 the leximited representation of one
 billion.
 
-#####OK, another pop quiz:
+##### OK, another pop quiz:
 
 (1) Is 91812345678 a single legal
 leximited representation?  If so, what
@@ -119,7 +119,7 @@ precise description suffices; writing
 down the actual number not required.)
 
 
-###Leximited strings
+### Leximited strings
 
 When leximited is applied to arbitrary
 strings, as opposed to numbers, only
