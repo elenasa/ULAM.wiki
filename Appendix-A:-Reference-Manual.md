@@ -417,7 +417,7 @@ greater, unless it is initialized.  Multi-dimensional arrays are based on a sing
 
 Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/_edit#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
 
-#####F unction Declaration
+##### Function Declaration
 A special keyword, **native**, at the end of a function declaration:
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
@@ -476,8 +476,8 @@ The body of a function definition is a compound statement. As in C, if an identi
 #### Control Statement
 Control statements choose one of several flows of control.
 
-`<CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> | <BREAK_STATEMENT> 
-                        | <CONTINUE_STATEMENT>`
+`<CONTROL_STATEMENT> := <IF_STATEMENT> | <WHILE_STATEMENT> | <FOR_STATEMENT> 
+                        | <SWITCH_STATEMENT> | <BREAK_STATEMENT> | <CONTINUE_STATEMENT>`
 
 In both forms of the **if** statement, the condition expression, of type Bool, is evaluated. When it compares to `true` the first statement of its body is executed; otherwise, when in its second form, the optional **else** statement is executed.
 
@@ -487,7 +487,14 @@ In both forms of the **if** statement, the condition expression, of type Bool, i
 
 The **else** ambiguity is resolved by connecting an `else` with the last encountered else-less `if` at the same block nesting level.
 
-The **switch** statement is not supported at this time.
+A kind of _switch_ statement is supported in ulam-3. The keyword __which__ is used in contrast to 'C'. The switch value is evaluated once before any cases are considered; an empty value is shorthand to select the first _true_ case, and is required for the 'as' [[conditional expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]]. Unlike C, cases are not constant expressions, and checking is performed **in order** with possible side-effects. Furthermore, the default case, __otherwise__, is considered last. There is no fall-through, however, multiple cases may share the same body, except for 'as' cases.
+
+`<SWITCH_STATEMENT> := 'which + '(' + <SWITCH_VALUE> + ')' + '{' + <CASE_EXPRESSIONS> + '}' `
+
+It is equivalent to a parse tree shaped like: 
+` { ( 0 | <VAR_DECL> + '=' + <SWITCH_VALUE> + ';' ) +
+    ( 0 | <IFSW_STATEMENTS> ) + ( 0 | <DEFAULT_SW_STATEMENT> ) } `
+
 
 ##### Iteration Statements
 The iteration statements, **while** and **for**, specify looping. The **do** statement is not supported at this time.
