@@ -25,16 +25,16 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|Atom|constant|break|load|as|atomof|
-|Bool|element|parameter|continue|ulam|is|false| 
-|Int|quark|typedef|else|use||instanceof|
-|String|transient|local||||lengthof|
-|Unary|union||for|||maxof|
-|Unsigned|||_goto_|||minof| 
-|Void|native||if|||sizeof|
-|Self|self||return|||true|
-|Super|super|virtual|while||||
+|Bool|element|parameter|continue|ulam|case|false| 
+|Int|quark|typedef|else|use|is|instanceof|
+|String|transient|local|for | |otherwise|lengthof|
+|Unary|union| |_goto_| | |maxof|
+|Unsigned| | |if| | |minof| 
+|Void|native| |return| | |sizeof|
+|Self|self| |which| | |true|
+|Super|super|virtual|while| | | |
 
-Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta (ulam-3).
+Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case' and 'otherwise' (ulam-3).
 
 #### Comments
 Three types of comments are supported: 
