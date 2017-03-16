@@ -52,7 +52,7 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
 
-A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexidecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
 Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population bit count is the value of (odd width) Bool types.
 
