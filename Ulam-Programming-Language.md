@@ -1,6 +1,6 @@
-###A Tutorial Introduction
+### A Tutorial Introduction
 
-####Writing Ulam Code, Step By Step
+#### Writing Ulam Code, Step By Step
 
 0. Be on Ubuntu 12.04, 14.04, or 16.04
 0. Add MFM PPA
