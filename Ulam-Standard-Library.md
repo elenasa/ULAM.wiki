@@ -1,4 +1,4 @@
-###Elements and Quarks
+### Elements and Quarks
 
 The _ulam_ standard library is included in the ULAM distribution, and
 can be found in `ulam1/share/ulam`. While the _ulam_ code provides the
@@ -11,9 +11,9 @@ quarks fall into the following general categories:
 0. demos
 
 
-###core
+### core
 
-#####DReg
+##### DReg
 
 DReg, short for 'Dynamic Regulator', performs stochastic 
 empty space and resource management.  When we are a DReg, during 
@@ -59,7 +59,7 @@ erase the site in this situation, 10 means a 1-in-10 or 10% chance, etc.
 The default value is 100, corresponding to a 1% chance of destruction in that situation.
 
 
-#####Res
+##### Res
 
 Generic resource element.  When we are a Res, we diffuse into empty 
 space, but have no other behavior. We are produced by DReg, primarily.  
@@ -69,15 +69,15 @@ of Res during the same event.  Similarly, well-behaved elements, other than
 DReg, should generally not create Res unless they erase an equal or greater 
 number of their own kind. 
 
-#####Wall
+##### Wall
 
 Generic immobile element.  When we are a Wall, we want to be left alone
 where we are.  To that end, we declare our `\diffusability` to be 0, to
 inform well-behaved elements of our wish.  (See EventWindow.diffuse().)
 
-###stdlib
+### stdlib
 
-#####AtomUtils
+##### AtomUtils
 
 AtomUtils is a quark that provides utilities for dealing with atoms and 
 their types.  An AtomUtils instance can access the numeric element type 
@@ -88,23 +88,23 @@ length 0 to 32 bits from anywhere in an atom, and produce a copy of an
 atom containing a modified value for an arbitrary field of length 0 to
 32 bits anywhere in the atom.
 
-#####C2D
+##### C2D
 
 Coordinate in 2 Dimensions quark (see EventWindow).
 
-#####ColorUtils
+##### ColorUtils
 
 Color utility quark.
 
-#####DebugUtils
+##### DebugUtils
 
 Debug utility quark.
 
-#####Empty
+##### Empty
 
 The Empty element.
 
-#####EventWindow
+##### EventWindow
 
 Event Window quark provides access to the neighborhood.
 The 1D and 2D site indices are mapped in the following diagram, where `0` or `(0,0)` is _self_. 
@@ -115,94 +115,94 @@ Conversions between 1D and 2D indices are provided.
 
 The layout of the EventWindow coordinate axes during events is North-Up East-Right, by default, per element. A structured comment parameter,`symmetries`, associated with an element can be used to select a different axis layout, or choose __randomly__ for each event among any or all of the 8 flips/rotations of the axes. More about this to come in Tips & Tricks.
 
-#####Fail
+##### Fail
 
 A quark that causes the atom to be deleted when called.
 
-#####MDist
+##### MDist
 
 A quark that has access to selected MFM simulator 'MDist'
 methods. Often some higher-level interface (such as WindowServices)
 might be preferable to this.
 
-#####Once
+##### Once
 
 A quark that returns true once; and may be reset. Cost is one bit.
 
-#####Random
+##### Random
 
 Pseudorandom number generation service.
 
-#####SiteUtils
+##### SiteUtils
 
 Site utility quark provides access to the base layer for painting the
 site and temporary storage as well as sensing mouse movements and
 clicks.
 
-#####WindowServices
+##### WindowServices
 
 Window Services element is a simple scanning framework to help
 automate common event window search and selection tasks.
 
-#####XTimer
+##### XTimer
 
 Stochastic timer quark with extended features.
 
 
-###demos
+### demos
 
-#####Animal
+##### Animal
 
 Animal element has hunger, used as part of a simple ecological model
 with Plant.
 
-#####Box
+##### Box
 
 A demo element that changes symmetry.
 
-#####Burn
+##### Burn
 
 'Burnable' active media demo, consisting of Burn and Spark
 elements. Trying various Burn shapes and arrangements, can you make a
 fire that never goes out?
 
-#####DLA
+##### DLA
 
 Diffusion Limited Aggregation demo element.
 
-#####Evaporator
+##### Evaporator
 
 The anti-forkbomb element.
 
-#####FX
+##### FX
 
 FX, an element that swaps positions left and right.
 
-#####FY
+##### FY
 
 FY, an element that swaps positions up and down.
 
-#####Grass
+##### Grass
 
 Grass element to grow something like Frobworld grass.
 
-#####Plant
+##### Plant
 
 Plant element converts Res into Plants, DLA style. Consumed by Animals.
 
-#####SiteRiter
+##### SiteRiter
 
 SiteRiter element, a painting demo with SiteUtils. Two SiteRiter atoms
 generated a random walk in 10 dimensions [[video|https://www.youtube.com/watch?v=mhNuB_U-VTs]].
 
-#####Termite
+##### Termite
 
 Termite element to sort base atom types into piles.
 
-#####TouchReporter
+##### TouchReporter
 
 TouchReporter element demonstrates touch awareness features of SiteUtils.
 
-#####Trigger
+##### Trigger
 
 Trigger quark with safe, armed and pulled states. Used by Burn/Spark.
