@@ -1,7 +1,7 @@
 ### Introduction
 
-**Leximited** notation -- short for _lexicographically
-delimited_ -- is designed primarily to
+**Leximited** notation -- short for _**lex**icographically
+del**imited**_ -- is designed primarily to
 format typically small positive numbers
 so they have two key properties:
 
