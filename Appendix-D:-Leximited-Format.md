@@ -92,12 +92,12 @@ the lex encoding is '210'.
 
 So to summarize, we have
 
-  9 +          flag for long number
-  210 +        lex-encoded length of number
-  2000000000   the number itself
+   9            (flag for long number) +
+   210          (lex-encoding of number length) +
+   2000000000   (the number itself)
 
 for a final result of 92102000000000 as
-the leximited representation of one
+the leximited representation of two
 billion.
 
 ##### OK, another pop quiz:
