@@ -1,6 +1,6 @@
 ### Introduction
 
-**Leximited** -- short for _lexicographically
+**Leximited** notation -- short for _lexicographically
 delimited_ -- is designed primarily to
 format typically small positive numbers
 so they have two key properties:
