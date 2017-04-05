@@ -27,10 +27,10 @@ representation.
 
 ##### Simple examples
 
-So for example, the decimal
+So for example, the _decimal_
 representation of the number zero is
 "0", and that representation is one
-character long, so the leximited
+character long, so the **leximited**
 representation of zero is "10".
 
 Analogously, the leximited
