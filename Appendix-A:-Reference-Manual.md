@@ -139,7 +139,7 @@ A **file scope local def**, indicated by the keyword _local_ preceding a typedef
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual.
 
 ### Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. The **question-colon** expression is the _if-then-else_ conditional operator (ulam-3).
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
 
@@ -357,7 +357,7 @@ Logical **and** operator guarantees left-to-right evaluation: the first operand 
 Logical **or** operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is _false_, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
 
 #### Conditional Operator
-The conditional (ternary) operator (?:) is supported in ulam-3. Expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. These last two expressions must be the same type (unlike a control-if statement), safely castable for primitive types, or explicitly cast. The question-colon expression may be an _lvalue_.
+The conditional (or ternary) operator (`?:`) is supported in ulam-3. Question-colon expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. Unlike the control-if statement, these last two expressions must be the same type, safely castable for primitive types, or explicitly cast. Furthermore, the question-colon expression may be an _lvalue_; it may also be used inside a function call argument. 
 
 `<QUESTION_COLON_EXPRESSION> := <EXPRESSION> + '?' + <EXPRESSION> + ':' + <EXPRESSION>`
 
