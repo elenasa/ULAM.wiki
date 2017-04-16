@@ -28,13 +28,13 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bool|element|parameter|continue|ulam|case|false| 
 |Int|quark|typedef|else|use|is|instanceof|
 |String|transient|local|for | |otherwise|lengthof|
-|Unary|union| |_goto_| | |maxof|
+|Unary|union| |_goto_| |?: |maxof|
 |Unsigned| | |if| | |minof| 
 |Void|native| |return| | |sizeof|
 |Self|self| |which| | |true|
 |Super|super|virtual|while| | | |
 
-Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case' and 'otherwise' (ulam-3).
+Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case', 'otherwise', and '?:' (ulam-3).
 
 #### Comments
 Three types of comments are supported: 
@@ -139,9 +139,9 @@ A **file scope local def**, indicated by the keyword _local_ preceding a typedef
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual.
 
 ### Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly.
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. The **question-colon** expression is the _if-then-else_ conditional operator (ulam-3).
 
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' `
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
 
 
 ### Conversions
@@ -357,7 +357,9 @@ Logical **and** operator guarantees left-to-right evaluation: the first operand 
 Logical **or** operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is _false_, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
 
 #### Conditional Operator
-The conditional operator (?:) is not currently supported at this time.
+The conditional (ternary) operator (?:) is supported in ulam-3. Expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. These last two expressions must be the same type (unlike a control-if statement), safely castable for primitive types, or explicitly cast. The question-colon expression may be an _lvalue_.
+
+`<QUESTION_COLON_EXPRESSION> := <EXPRESSION> + '?' + <EXPRESSION> + ':' + <EXPRESSION>`
 
 #### Comma Operator
 Except in contexts where comma is given a special meaning, for example, in lists of function arguments and lists of initializers, the comma operator is not supported.
