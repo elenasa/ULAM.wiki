@@ -52,14 +52,32 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
 
-A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. An octal value may be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. Octal numbers are preceded by the digit zero and values 0 through 7. An octal value may also be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
 
-Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population bit count is the value of (odd width) Bool types.
+`<NUMBER> := (<HEX_NUMBER> | <OCT_NUMBER> | <DEC_NUMBER>) + <UNSIGNED_SUFFIX>`
+
+`<HEX_NUMBER> := /0[xX][0-9a-fA-F]+/`
+
+`<OCT_NUMBER> := /0[0-7]*/`
+
+`<DEC_NUMBER> := /[1-9][0-9]*/`
+
+`<UNSIGNED_SUFFIX> := 0 | 'u' | 'U'`
 
 A Unary value _n_, represented internally as n-ones, appears as _n_ when used.
 
+Boolean values, _true_ and _false_ initialize all bits to one and zero, respectively. The majority population bit count is the value of (odd width) Bool types.
+
+`<BOOLEAN> := 'true' | 'false'`
+
 #### Strings
-In __ulam__, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type String is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with square brackets. The length of the string (not including the NULL terminator) is available with the '.lengthof' operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In __ulam__, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the '.lengthof' operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+
+`<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
+
+`<BYTE_LITERAL> := <SINGLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_SINGLE_QUOTE>)  + <SINGLE_QUOTE>`
+
+`<ESCAPED_BYTE> := /\\([abtnvfr"'\\]|[0-7]{1,3}|[xX][0-9a-fA-F]{1,2})/`
 
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks), temporary structures (transients); members of elements, quarks, transients; parameters of functions, and template elements, quarks and transients; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
@@ -141,7 +159,7 @@ A **file scope local def**, indicated by the keyword _local_ preceding a typedef
 ### Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
 
-`<LVAL_EXPRESSION> := <IDENT> | <IDENT> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
+`<LVAL_EXPRESSION> := <IDENT> | <IDENT_EXPRESSION> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
 
 
 ### Conversions
@@ -216,9 +234,9 @@ The operators in postfix expressions group left to right. They currently include
 ##### Array References
 An _lvalue_ expression in **square brackets** is a postfix expression denoting a subscripted array reference.
 
-`<IDENT> + '[' + <EXPRESSION> + ']'`
+`<IDENT_EXPRESSION> + '[' + <EXPRESSION> + ']'`
 
-The subscript expression must be a numeric type. Out-of-bound array references undetectable by the compiler will cause a runtime failure.  
+The subscript expression must be a numeric type. Out-of-bound array references undetectable by the compiler will cause a runtime failure. The lefthand side of the square bracket may be an _ident expression_, including function calls returning a custom array object, a reference to an array, or a string (ulam-3).
 
 ##### Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
@@ -563,7 +581,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
-##### Model Parameter Statements
+##### Model Parameter Statementsst
 **Model Parameters** are preceded by the keyword `parameter` and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
