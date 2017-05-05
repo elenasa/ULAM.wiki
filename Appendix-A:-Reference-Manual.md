@@ -581,7 +581,7 @@ A **typedef** statement defines an identifier that names a type. It does not int
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
-##### Model Parameter Statementsst
+##### Model Parameter Statements
 **Model Parameters** are preceded by the keyword `parameter` and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
