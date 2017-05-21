@@ -28,13 +28,13 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bool|element|parameter|continue|ulam|case|false| 
 |Int|quark|typedef|else|use|is|instanceof|
 |String|transient|local|for | |otherwise|lengthof|
-|Unary|union| |_goto_| |?: |maxof|
+|Unary|union| |_goto_| | |maxof|
 |Unsigned| | |if| | |minof| 
 |Void|native| |return| | |sizeof|
 |Self|self| |which| | |true|
 |Super|super|virtual|while| | | |
 
-Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case', 'otherwise', and '?:' (ulam-3).
+Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case', and 'otherwise'(ulam-3).
 
 #### Comments
 Three types of comments are supported: 
@@ -47,7 +47,7 @@ Comments do not nest. Only structured comments are tokenized, the others are dro
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
 
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
@@ -136,8 +136,9 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | `Int toInt()` | Q | Custom cast to Int |
 | `T aref(Int)` | EQT | Custom array read |
 | `T& aref(Int)` | EQT | Custom array read/write (ulam-3)|
-| `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3) |
+| `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3)|
 | `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
+| `Self(T,)` | EQT | Class Constructor (ulam-3)|
 
 The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator.
 
@@ -241,9 +242,11 @@ The subscript expression must be a numeric type. Out-of-bound array references u
 ##### Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
 
-`<FUNC_CALL> := <IDENT> + '(' + <ARGS> + ')'`
+`<FUNC_CALL> := <IDENT> + '(' + <ARGS_OR_NONE> + ')'`
 
-`<ARGS> := 0 | <ARG> | <ARG> + ',' + <ARGS>`
+`<ARGS_OR_NONE>` := 0 | <ARGS> `
+
+`<ARGS> := <ARG> | <ARG> + ',' + <ARGS>`
 
 `<ARG>  := <ASSIGN_EXPRESSION>`
 
@@ -265,7 +268,7 @@ A postfix expression followed by a '**.**' (dot) followed by an identifier is a 
 
 To explicitly reference a local file scope constant, the first operand is the keyword 'local' followed by a dot (ulam-3).
 
-The **Of** constant operators (minof, maxof, sizeof, instanceof, lengthof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** constant postfix operators (minof, maxof, sizeof, instanceof, lengthof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -275,7 +278,7 @@ The operand must be an _lvalue_; the result is not an _lvalue_.
 #### Unary Operators
 Expressions with unary operators group right-to-left.
 
-`<UNOP> := '-' | '+' | '!' | <CAST>`
+`<UNOP> := '-' | '+' | '!' | <CAST> | 'local' + '.' `
 
 ##### Prefix Incrementation
 Prefix incrementation/decrementation is a unary expression preceded by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
@@ -406,7 +409,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; or as immediate **local variables** and **parameters** in a function definition; as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; as immediate **local variables** and **parameters** in a function definition; or, as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. Constructors may be used to initialize identifers of a class type only when they are used as local function variables. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
 
 #### Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
@@ -451,11 +454,13 @@ A special keyword, **virtual**, at the beginning of a function declaration:
 indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
 
 ##### Initialization
-When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C.
+When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
 
 Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration. Named constants and model parameters must be initialized.
 
-Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values (ulam-2).
+Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values (ulam-2). A constructor called on a class instance identifier may modify default class values when its a local function variable; constructors cannot be used with data members since constructors, like any function call, are not constant expressions (ulam-3).
+
+`<CONSTRUCTOR_CALL> := '(' + <ARGS> + ')' `
 
 ##### Type Names
 
@@ -653,11 +658,16 @@ A **transient**  is a temporary local class object consisting of a sequence of n
 #### Function Definitions
 Function definitions have the form:
 
-`<FUNC_DEF> := <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF>`
+`<FUNC_DEF> := <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | <VIRTUAL_FUNC_DEF> | <CLASS_CONSTRUCTOR_DEF> `
 
 `<ULAM_FUNC_DEF> := <FUNC_DECL> + <BLOCK>`
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
+
+`<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';') `
+
+`<CLASS_CONSTRUCTOR_DEF> := 'Self' + '(' + <FUNC_PARAMS> + ')'
+                        + ( <BLOCK> | 'native' + ';' ) `
 
 where,
 
@@ -676,6 +686,8 @@ A function may return an atom, element, quark or union, transient, or a primitiv
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
+
+Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#Return Statements]] statements are optional (as with Void). (ulam-3)
 
 ### Scope and Linkage
 Unlike C, an _ulam_ **library** needs to be compiled all at one time. _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within. Helper classes that reside within the same file as the named class have access to 'local' file scope constants (ulam-3).
