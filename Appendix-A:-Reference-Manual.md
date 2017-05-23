@@ -158,7 +158,7 @@ A **file scope local def**, indicated by the keyword _local_ preceding a typedef
 **Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual.
 
 ### Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object that is _store-into-able_. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT_EXPRESSION> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
 
@@ -242,13 +242,13 @@ The subscript expression must be a numeric type. Out-of-bound array references u
 ##### Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
 
-`<FUNC_CALL> := <IDENT> + '(' + <ARGS_OR_NONE> + ')'`
+`<FUNC_CALL> := <IDENT> + '(' + <ARGS_OR_NONE> + ')' `
 
-`<ARGS_OR_NONE>` := 0 | <ARGS> `
+`<ARGS_OR_NONE> := 0 | <ARGS> `
 
-`<ARGS> := <ARG> | <ARG> + ',' + <ARGS>`
+`<ARGS> := <ARG> | <ARG> + ',' + <ARGS> `
 
-`<ARG>  := <ASSIGN_EXPRESSION>`
+`<ARG> := <ASSIGN_EXPRESSION> `
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
@@ -263,12 +263,12 @@ In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UN
 ##### Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
-`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> )`
 
 
 To explicitly reference a local file scope constant, the first operand is the keyword 'local' followed by a dot (ulam-3).
 
-The **Of** constant postfix operators (minof, maxof, sizeof, instanceof, lengthof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -312,23 +312,28 @@ The **is** operator tests whether an atom or class object referred to by the lef
 #### *-Of Operators
 Five of the six **of** operators, applied to objects or types, yield constant values of varying types:
 
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'instanceof' | 'lengthof' `
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'instanceof' `
 
 The sixth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
 
-The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
+The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. When constructor arguments are appended to 'instanceof' with a non-reference operand, the default class is modified by the matching constructor; the result is no longer a constant (ulam-3).
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
+`<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
 
 The **lengthof** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
+
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The operator may not be applied to an operand of a function type. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function, a class, an array, or an unordered type. The result is the type of the operand.
 
 The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a function type, a class, an array, or unordered type. The result is the type of the operand.
 
-`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> )`
+The _of-operators_ appear in two grammatical expressions, one beginning with a type and the other with a named object:
 
-`<OF_EXPRESSION> := <TYPE> + '.' + <OF_CONSTANT>`
+`<OF_EXPRESSION> := <TYPE> + '.' + ( <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
+
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
+
 
 #### Binary Operators
 
@@ -687,7 +692,7 @@ Parameters are understood to be declared just after the beginning of the compoun
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
 
-Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#Return Statements]] statements are optional (as with Void). (ulam-3)
+Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#Return Statements]] statements are optional. (ulam-3)
 
 ### Scope and Linkage
 Unlike C, an _ulam_ **library** needs to be compiled all at one time. _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within. Helper classes that reside within the same file as the named class have access to 'local' file scope constants (ulam-3).
