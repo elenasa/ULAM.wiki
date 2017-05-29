@@ -322,7 +322,7 @@ The **instanceof** operator yields the default value of a class, based on its da
 
 The **lengthof** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or union, or transient, the result is the number of bits in the object. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
+The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or transient, the result is the number of bits in the object; sizeof a union is its maximum sized member. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
 
 The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or an unordered type. The result is the type of the operand.
 
@@ -461,7 +461,7 @@ indicates, as in C++, that function may be overridden by a subclass (ulam-2). __
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
 
-Data members and class parameters of elements, quarks, unions, and transients may be initialized as part of their declaration. Named constants and model parameters must be initialized.
+Data members and class parameters of elements, quarks and transients may be initialized as part of their declaration. Named constants and model parameters must be initialized. Data members of unions cannot be initialized.
 
 Only local variables defined within a function definition may be initialized with a variable expression. All other initializations must be constant expressions, including arrays initialized by a list of values (ulam-2). A constructor called on a class instance identifier may modify default class values when its a local function variable; constructors cannot be used with data members since constructors, like any function call, are not constant expressions (ulam-3).
 
@@ -633,7 +633,7 @@ Furthermore, element and quarks optionally may be defined as a  __subclass__ of 
 #### Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
 
-An **element** is an object consisting of a sequence of named members of various types, including `quarks`, excluding `elements` and `transients`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
+An **element** is an object consisting of a sequence of named members of various types, including `quarks` and `unions`, excluding `elements` and `transients`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -641,7 +641,9 @@ An **element** is an object consisting of a sequence of named members of various
 
 `<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself), but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
+A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself) and `unions`, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
+
+A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
                         ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
