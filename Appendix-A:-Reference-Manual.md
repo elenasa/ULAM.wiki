@@ -22,19 +22,19 @@ There are several token categories: delimiter, keyword, (internal) error, commen
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|Basic Type|Derived Type|Type Qualifier|Control|Pre- parse|Conditional|Value| 
+|Basic Type|Derived Type|Type Qualifier|Control|Preparse/Flag|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|Atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|case|false| 
 |Int|quark|typedef|else|use|is|instanceof|
-|String|transient|local|for | |otherwise|lengthof|
+|String|transient|local|for |@Override |otherwise|lengthof|
 |Unary|union| |_goto_| | |maxof|
 |Unsigned| | |if| | |minof| 
 |Void|native| |return| | |sizeof|
 |Self|self| |which| | |true|
 |Super|super|virtual|while| | | |
 
-Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which', 'case', and 'otherwise'(ulam-3).
+Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which' and 'case' (ulam-3).
 
 #### Comments
 Three types of comments are supported: 
@@ -155,7 +155,7 @@ A **file scope local def**, indicated by the keyword _local_ preceding a typedef
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
-**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual.
+**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual. The flag keyword **@Override** preceding a virtual function definition will insure its implementation overrides an ancestor's, similar to Java (ulam-3). 
 
 ### Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object that is _store-into-able_. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
