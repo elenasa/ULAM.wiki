@@ -260,6 +260,8 @@ The order of evaluation of arguments is unspecified, however, the arguments and 
  
 In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local function variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
+Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called in line following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
+
 ##### Member Select Expression
 A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
@@ -692,7 +694,7 @@ A function may return an atom, element, quark or union, transient, or a primitiv
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
-Functions with the same name may be overloaded to take different type parameters, and optionally return a different type.
+Functions with the same name may be overloaded to take different type parameters, and optionally return a different type. Like in C, **native** function definitions can specify a variable number of parameters using ellipsis `...` notation. Further discussion regarding these unspecified parameter types in _ulam_ can be found [[here|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#variable-argument-native-methods]].
 
 Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#Return Statements]] statements are optional. (ulam-3)
 
