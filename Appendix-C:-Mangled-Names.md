@@ -13,25 +13,27 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |element|Ue_|
 |quark|Uq_|
 |transient|Un_|
-|atom|Ua_|
-|constant|Uc_|
-|model parameter|Up_|
+|constant (appears as a comment only)| |
+|model parameter (as immediate only)|Ui_Up_|
 |typedef|Ut_|
-|data member|Um_|
+|data member (scalar class)|Ut_|
+|data member (non-class or array)|Up_Um_|
 |locals file scope|Ul_|
 |local function variable|Uv_|
 |local reference variable|Ur_|
 |function argument|Uv_|
 |function reference argument|Ur_|
 |ulam type|Ut_|
-|immediate type|Ui_|
-|immediate reference type|Ui_r|
+|ulam reference type|Ut_r|
+|immediate of type|Ui_U?_|
+|immediate of reference type|Ui_U?_r|
 |loop end label|Ul_|
 
 ### Single letter Type Codes
 
 |Type|Code|
 |:--|:---:|
+|Atom|a|
 |Bits|t|
 |Bool|b|
 |Int|i|
@@ -51,6 +53,47 @@ Briefly,
 
 
 ### Mangled Name Examples
+
+##### Mangled Primitive Names
+
+Primitive and atom mangled type names end in a single lower case letter; classes do not. To cast between primitive types, MFM helper methods are available (see src/core/include/CastOps.h). Signed integers smaller than a default size (32 or 64 bits) require an explicitly generated sign extension call (see MFM's src/core/include/Util.h).
+
+
+A 5-bit integer, that's a scalar (arraysize 0) with bitsize 5 (`1015`), has a mangled type name:
+
+`Ut_10151i`
+
+
+A generated immediate (local) variable declaration of this type, Int(5), named 'myi', would look like:
+
+`Ui_Ut_10151i  Uv_3myi;`
+
+
+An array of 6 of these 5-bit integers (hint, first set of lex numbers changes):
+
+`Ut_16151i`
+
+
+An array of 10 of these 5-bit integers:
+
+`Ut_9210151i`
+
+
+Here's a generated immediate (local) variable declaration of this type, Int(5), named 'iarr[10]':
+
+`Ui_Ut_9210151i  Ut_4iarr;`
+
+
+An immediate reference type to a 5-bit integer appears in the _Types.h file, as:
+
+`Ui_Ut_r10151i`
+
+
+A generated local variable declaration of this type, Int(5) &, named 'myref' :
+
+`Ui_Ut_r10151i  Ur_5myref;`
+
+
 
 ##### Mangled Quark and Element Names
 
@@ -76,6 +119,9 @@ Mangled names of a class instance with String template class arguments (ulam-3) 
 An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters, is named:
 
 `Ue_102323Foo10`
+
+
+Transient class names follow a similar naming pattern, beginning with `Un_`.
 
 Let's say, the file scope of the _namesake_ class, element 'Foo', has some [[locals|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#type-qualifiers]] defined in it.
 
@@ -116,7 +162,7 @@ The mangled name of the 'custom array' get method, 'aref':
 `Uf_4aref`
 
 
-The mangled name of the "hidden" self argument, 'ur', a reference to its 'UlamRef':
+The mangled name of the "hidden" **self** argument, 'ur', a reference to its 'UlamRef':
 
 `ur`
 
@@ -135,3 +181,11 @@ or a reference if it is writeable (ulam-3)
 `Ui_Ut_r102961a<CC>`
 
 The corresponding _set_ method is similar, taking the get method's return type as a second real argument and returning `void`. As of ulam-3, the 'aref' method returns a reference instead.
+
+
+##### Variable Argument Native Methods
+
+Unspecified arguments `...` in manually generated native ulam methods appear as pointers to the immediate ulam type of their values (down to the exact bit size), ending with `(void *) 0`. The base class for all non-reference ulam types is `BitStorage<CC>`. Virtual methods, declared pure in MFM's src/core/include/BitStorage.h, help identify their type from a mangled type name, learn its bitsize, and access, sign extend, or cast its value.
+
+Sample code for a 'max' function with variable arguments may be found in ULAM, spike/native/Uq_10104Math10_native.tcc.
+ 
