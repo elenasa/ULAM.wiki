@@ -47,9 +47,9 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 _Ulam_ __mangled__ names are created using the above codes along with the Type name, bitsize and arraysize in [[Leximited format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]. Furthermore, a class instance is uniquely named by appending the types and values of its class arguments in Lex to its mangled type name. We will look at some examples in the next section.
 
 Briefly,  
-* Leximited numbers include the number of digits in the number followed by the number; for double digit (_and nine_) number of digits, the '9' prefix appears; for zero digits, '10' is used.
+* Leximited numbers include the number of digits in the number followed by the number; for numbers _longer than eight_ digits, the '9' prefix appears; for zero digits, '10' is used.
 * Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, `-3` would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`. 
-* Leximited names include the number of characters in the name followed by the name; for double digit (_and nine_) number of characters, the '9' prefix is used ([[example|https://github.com/elenasa/ULAM/wiki/Appendix-C%3A-Mangled-Names/#mangled-locals-file-scope-names]]).
+* Leximited names include the number of characters in the name followed by the name; for names _longer than eight_ characters, the '9' prefix is used ([[example|https://github.com/elenasa/ULAM/wiki/Appendix-C%3A-Mangled-Names/#mangled-locals-file-scope-names]]).
 
 
 ### Mangled Name Examples
@@ -127,7 +127,7 @@ Let's say, the file scope of the _namesake_ class, element 'Foo', has some [[loc
 
 ##### Mangled Locals File Scope Names
 
-A virtual class for all the locals in the file, Foo.ulam, is generated. To insure this name is out-of-band, the prefix 'Ul_' is used, and the leximited class name has two extra letters '_l' prepended to the filename prefix, and no class arguments. Since constants and typedefs take no storage space, its size is zero. These four files are named:
+A virtual class for all the locals in the file, Foo.ulam, is generated. To insure this name is out-of-band, the prefix 'Ul_' is used, plus the Leximited class name has two extra letters '_l' prepended to the filename prefix, and no class arguments. Since constants and typedefs take no storage space, its size is zero. These four files are named:
 
 `Ul_10105_lFoo10`
 
@@ -137,7 +137,7 @@ For a template _namesake_ class, like FString (example above), the virtual class
 
 `Ul_1010919_lFString10`
 
-This is the first Leximited example that uses the `9` flag, so let's break it down. Recall, `9` is a flag that precedes the number of _double_ digits describing the length of a Lex item; in this case, it is also the number describing the length of the name `_lFString`. To disambiguate its use, `919` (instead of `9` alone) precedes the name.
+This is the first Leximited example we've come across that uses the (recursive) '9' flag, so let's break it down. Recall, '9' precedes the lex-encoded number of digits describing the length of a _longer_ name, that is, _longer than eight_ characters. In this case, nine is also the length of this localscope class name, `_lFString`. To disambiguate its use, `919` (instead of `9` alone) precedes the name.
 
 Next, two rich examples, a mangled function declaration and a model parameter, that use and extend what we've covered so far.
 
