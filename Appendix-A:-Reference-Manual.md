@@ -22,19 +22,19 @@ There are several token categories: delimiter, keyword, (internal) error, commen
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|Basic Type|Derived Type|Type Qualifier|Control|Preparse/Flag|Conditional|Value| 
+|Basic Type|Derived Type|Type Qualifier|Control|Preparse/Methods|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
-|Bits|Atom|constant|break|load|as|atomof|
-|Bool|element|parameter|continue|ulam|case|false| 
-|Int|quark|typedef|else|use|is|instanceof|
-|String|transient|local|for |@Override |otherwise|lengthof|
-|Unary|union| |_goto_| | |maxof|
-|Unsigned| | |if| | |minof| 
-|Void|native| |return| | |sizeof|
-|Self|self| |which| | |true|
-|Super|super|virtual|while| | | |
+|Bits|atom|constant|break|load|as|atomof|
+|Bool|element|parameter|continue|ulam|is|instanceof| 
+|Int|quark|typedef|else|use|case|lengthof|
+|String|transient|local|for | |otherwise|maxof|
+|Unary|union| |_goto_| | |minof|
+|Unsigned| | |if|native| |sizeof| 
+|Void| | |return|operator | ||
+|Self|self| |which|virtual| |true|
+|Super|super| |while|@Override| |false|
 
-Note: Italicized table entry: _goto_ is for internal use only. __Type__, here, refers to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event. The 4th row is mostly beta, as well as 'which' and 'case' (ulam-3).
+Note: Italicized table entry: _goto_ is for internal use only. 'Type' table headers, here, refer to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
 #### Comments
 Three types of comments are supported: 
@@ -47,7 +47,7 @@ Comments do not nest. Only structured comments are tokenized, the others are dro
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Special function identifiers may end with operator characters (ulam-3). Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
 
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
@@ -95,7 +95,8 @@ Packed storage designations for _ulam_ objects:
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
 | UNPACKED | (loop-able) 'C' variables |
 
-**Immediate** types are basic and derived types, scalars and arrays, that are packed into bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified.
+
+**Immediate** types are basic and derived types, scalars and arrays, that are packed into a bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified. Transient classes are temporary bit structures that can exceed the size of an atom.
 
 #### Basic Types
 There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
@@ -137,10 +138,11 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | `T aref(Int)` | EQT | Custom array read |
 | `T& aref(Int)` | EQT | Custom array read/write (ulam-3)|
 | `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3)|
-| `Void aset(Int, T)` | EQ | Custom array write (replaced in ulam-3)|
+| `Void aset(Int, T)` | EQ | Custom array write (deprecated ulam-3)|
 | `Self(T,)` | EQT | Class Constructor (ulam-3)|
+| `T operatorX(T')` | EQT | Class Operator-X Overload (ulam-3)|
 
-The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator.
+The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator. Method keywords are [[used| https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#function-declaration]] in function declarations.
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
@@ -149,13 +151,12 @@ A **named constant**, a declared object with a primitive type and value preceded
 
 A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
-A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
-
-A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A [[virtual class|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] is generated to represent the constants and typedefs that belong to each file scope.
-
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
-**Virtual functions**, indicated by the keyword _virtual_ preceding their function definition, are inheritable and override-able as in C++ (ulam-2); the default is non-virtual. The flag keyword **@Override** preceding a virtual function definition will insure its implementation overrides an ancestor's, similar to Java (ulam-3). 
+A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
+
+A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope.
+
 
 ### Objects and Lvalues
 An **object** is a named region of storage; an **lvalue** is an expression referring to an object that is _store-into-able_. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
@@ -242,7 +243,7 @@ The subscript expression must be a numeric type. Out-of-bound array references u
 ##### Function Calls
 A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
 
-`<FUNC_CALL> := <IDENT> + '(' + <ARGS_OR_NONE> + ')' `
+`<FUNC_CALL> := <FUNC_IDENT> + '(' + <ARGS_OR_NONE> + ')' `
 
 `<ARGS_OR_NONE> := 0 | <ARGS> `
 
@@ -445,20 +446,31 @@ Pointers are invisible to the _ulam_ programmer.
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
 greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, *aset* has been replaced by *aref* returning a reference.
 
-Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/_edit#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
+Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
 
 ##### Function Declaration
-A special keyword, **native**, at the end of a function declaration:
+
+Several reserved keywords apply to _ulam_ functions:
+
+The keyword **native** at the end of a function declaration:
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
 
 indicates to the _ulam_ compiler that no _ulam_ definition exists for this function, and that the C++ code is provided by the programmer (i.e., not generated). The provided code must follow internal _ulam_ conventions, including name mangling, and immediate types, as generated by the _ulam_ compiler.
 
-A special keyword, **virtual**, at the beginning of a function declaration:
+The keyword **virtual** at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_.
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_. The default is non-virtual.
+
+The keyword **@Override** preceding a virtual function definition will insure its implementation overrides an ancestor's, similar to Java (ulam-3). 
+
+A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
+
+`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> )`
+
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class; the righthand operand becomes the argument. The Class, or its ancestor, must define the function and matching argument; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
@@ -680,9 +692,11 @@ Function definitions have the form:
 
 where,
 
-`<FUNC_DECL> := <TYPE> + <IDENT> + '(' + <FUNC_PARAM_DECLS> + ')'`
+`<FUNC_DECL> := <TYPE> + <FUNC_IDENT> + '(' + <FUNC_PARAM_DECLS> + ')'`
 
-specifies the _return_ type, and function parameters are optional:
+specifies the _return_ type, its name, and optional function parameters:
+
+`<FUNC_IDENT> := <IDENT> | <IDENT_OPERATOR_OVERLOAD>`
 
 `<FUNC_PARAM_DECLS> := 0 | '...' | <FUNC_PARAMS> | <FUNC_PARAMS> + ',' + '...'`
 
