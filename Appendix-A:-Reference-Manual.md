@@ -186,7 +186,7 @@ The rules for arithmetic, logical, comparison, shift, bitwise and unary operatio
 
 #### Arithmetic
 
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including quarks) that precedes an arithmetic operation will automatically invoke a call to its operator overload function; for backward compatibility, a quark as the righthand operand will continue to use its `toInt` method.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator overload function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method.
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
@@ -303,7 +303,7 @@ The operand of the '**!**' operator is a boolean type, and the result is _true_ 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ automatically casts to an Int when the `toInt` method is present.
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present.
 
 #### Class Relational Operator
 _ulam_ has a class relational operator: **is**. Type is Bool.
