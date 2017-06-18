@@ -22,7 +22,7 @@ There are several token categories: delimiter, keyword, (internal) error, commen
 #### Keywords
 The following identifiers are reserved for use as keywords and may not be used otherwise:
 
-|Basic Type|Derived Type|Type Qualifier|Control|Preparse/Methods|Conditional|Value| 
+|Basic Type|Derived Type|Type Qualifier|Control|Preparse / Methods|Conditional|Value| 
 |:--|:--|:--|:--|:--|:--|:--|
 |Bits|atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|is|instanceof| 
