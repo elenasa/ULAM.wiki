@@ -228,7 +228,7 @@ Operand types to unary operators are: numeric for '+'; signed numeric for '-'; a
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
 
 #### Primary Expressions
-Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Strings are not yet supported in _ulam_ version 2.
+Primary expressions are identifiers and constants of type specified by its declaration, or expressions in parentheses. Constant Strings are supported in _ulam_ version 3.
 
 #### Postfix Expressions
 The operators in postfix expressions group left to right. They currently include: array references, function calls, selected members of an element, quark, or transient, and increment/decrement one after use.
@@ -279,9 +279,9 @@ Postfix incrementation/decrementation (ulam-3) is a unary expression followed by
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
 #### Unary Operators
-Expressions with unary operators group right-to-left.
+Expressions with unary operators, including casts, the class relational operator, and of-operators, group right-to-left.
 
-`<UNOP> := '-' | '+' | '!' | <CAST> | 'local' + '.' `
+`<UNOP> := '-' | '+' | '!' `
 
 ##### Prefix Incrementation
 Prefix incrementation/decrementation is a unary expression preceded by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
@@ -289,16 +289,16 @@ Prefix incrementation/decrementation is a unary expression preceded by a '**++**
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
 ##### Unary Plus Operator
-The operand of the unary '**+**' operator must have a numeric type, and the result is the type of the operand.
+The operand of the unary '**+**' operator must have a numeric type, and the result is the type of the operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
 
 ##### Unary Minus Operator
-The operand of the unary '**-**' operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand.
+The operand of the unary '**-**' operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
 
 ##### One's Complement Operator
 Is not currently supported at this time.
 
 ##### Logical Negation Operator
-The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand.
+The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
@@ -468,9 +468,9 @@ The keyword **@Override** preceding a virtual function definition will insure it
 
 A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
-`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> )`
+`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> )`
 
-**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class; the righthand operand becomes the argument. The Class, or its ancestor, must define the function and matching argument; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
