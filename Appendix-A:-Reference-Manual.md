@@ -278,6 +278,12 @@ Postfix incrementation/decrementation (ulam-3) is a unary expression followed by
 
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
+`<LVAL_EXPRESSION> + <LVAL_UNOP> `
+
+`<LVAL_UNOP> := '++' | '--' `
+
+However, when the operand is a Class, the result is the return type of its operator overload function with one integer argument of value 1 (ulam-3).
+
 #### Unary Operators
 Expressions with unary operators, including casts, the class relational operator, and of-operators, group right-to-left.
 
@@ -287,6 +293,12 @@ Expressions with unary operators, including casts, the class relational operator
 Prefix incrementation/decrementation is a unary expression preceded by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
 
 The operand must be an _lvalue_; the result is not an _lvalue_.
+
+`<LVAL_UNOP> + <LVAL_EXPRESSION>`
+
+`<LVAL_UNOP> := '++' | '--' `
+
+However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
 
 ##### Unary Plus Operator
 The operand of the unary '**+**' operator must have a numeric type, and the result is the type of the operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
@@ -405,6 +417,9 @@ In _ulam_, the **as** operator allows an arbitrary atom or element object referr
 #### Assignment Expressions
 All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
 
+`<ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + <ASSIGN_EXPRESSION>
+                    | <LVAL_EXPRESSION> + <LVAL_UNOP>`
+
 `<ASSIGN_OP> := '=' | '+=' | '-=' | '*=' | '/=' | '%=' | '&=' | '|=' | '^=' | '<<=' | '>>='`
 
 The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits; Shift operator equal operators require the lefthand side be a Bits type, and the right safely castable to Unsigned.
@@ -468,7 +483,7 @@ The keyword **@Override** preceding a virtual function definition will insure it
 
 A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
-`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> )`
+`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> | <LVAL_UNOP> )`
 
 **Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
 
