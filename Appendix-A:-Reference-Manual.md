@@ -186,7 +186,7 @@ The rules for arithmetic, logical, comparison, shift, bitwise and unary operatio
 
 #### Arithmetic
 
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator overload function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator overload function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method, if one exists.
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
@@ -424,6 +424,8 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits; Shift operator equal operators require the lefthand side be a Bits type, and the right safely castable to Unsigned.
 
+When the left operand is a Class, an _operator=_ overload function with exact matching argument as the righthand type is called and the result is the return type of that function plus any side-effects; otherwise, C++ default structure assignment is used. In the case of a reference argument, if the reference type is not found, its non-reference type may be matched. (ulam-3)
+
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 #### Constant Expressions
@@ -483,9 +485,9 @@ The keyword **@Override** preceding a virtual function definition will insure it
 
 A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
-`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> | <LVAL_UNOP> )`
+`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> | <LVAL_UNOP> | '=' )`
 
-**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and exact matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
