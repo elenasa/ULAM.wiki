@@ -424,7 +424,7 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits; Shift operator equal operators require the lefthand side be a Bits type, and the right safely castable to Unsigned.
 
-When the left operand is a Class, an _operator=_ overload function with exact matching argument as the righthand type is called and the result is the return type of that function plus any side-effects; otherwise, C++ default structure assignment is used. In the case of a reference argument, if the reference type is not found, its non-reference type may be matched. (ulam-3)
+When the left operand is a Class, an _operator=_ overload function with matching argument as the righthand type is called and the result is the return type of that function including any side-effects; otherwise, C++ default structure assignment is used (ulam-3). As with any function call, arguments may be implicitly _safely_ cast to match parameter types; perfect matches have precedence; ambiguous matches cause a compilation error.
 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
