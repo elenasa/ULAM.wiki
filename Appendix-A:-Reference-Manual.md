@@ -201,13 +201,15 @@ The resulting bitsize is operation specific as delineated in the following table
 As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 #### Logical
-All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. 
+All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. Class overload functions for the logical operators is not supported.
 
 #### Comparison
-Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool.
+Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool. 
+
+However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3).
 
 #### Shift
-Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed. However, when the operand is a Class, the result is the return type of its operator overload function with one matching argument (ulam-3).
 
 |Op| Result Bitsize|
 |:--:| :---:|
@@ -219,7 +221,7 @@ Since Bits do not saturate their bitsize, shift operations allow bits to drop. F
 Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0. Ints do not sign extend when cast to Bits.
 
 #### Bitwise
-Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed.
+Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed. However, when the operand is a Class, the result is the return type of its operator overload function with one matching argument (ulam-3).
 
 #### Unary
 Operand types to unary operators are: numeric for '+'; signed numeric for '-'; and, boolean for '!'. The results are in the type and size performed.
@@ -485,9 +487,12 @@ The keyword **@Override** preceding a virtual function definition will insure it
 
 A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
-`<IDENT_OPERATOR_OVERLOAD> := 'operator' + (<ADDOP> | <MULOP> | <EQOP> | <COMPOP> | <UNOP> | <LVAL_UNOP> | '=' )`
+`<IDENT_OPERATOR_OVERLOAD> := 'operator' + <OVERLOAD_OP>`
 
-**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and exact matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation, provided.
+`<OVERLOAD_OP> := <ASSIGN_OP> | <BITOP> | <EQOP> | <COMPOP> | <SHIFTOP>
+              | <ADDOP> | <MULOP> | <UNOP> | <LVAL_UNOP>`
+
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided. In the case of Class assignments, the default C++ structure assignment is used when no matching overload function is defined. Note, the logical operators, _&& and ||_,  are not supported.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
