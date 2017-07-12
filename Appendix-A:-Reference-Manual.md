@@ -382,14 +382,14 @@ The relational operators group left-to-right. The operands are ordered primitive
 
 The result is _false_ if the specified relation is false and _true_ if it is true. The type of the result is Bool.
 
-However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3)
+However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
 
 ##### Equality Operators
 The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits and Bools, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
-However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3)
+However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
 
 ##### Bitwise Operators
 Bitwise operators apply only to Bits type operands. The result is Bits of the same bitsize.
@@ -504,7 +504,7 @@ A function identifier that begins with the keyword **operator** followed by an o
 `<OVERLOAD_OP> := <ASSIGN_OP> | <BITOP> | <EQOP> | <COMPOP> | <SHIFTOP>
               | <ADDOP> | <MULOP> | <UNOP> | <LVAL_UNOP>`
 
-**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided. In the case of Class assignments, the default C++ structure assignment is used when no matching overload function is defined. Note, the logical operators, _&& and ||_,  are not supported.
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided. In the case of Class assignments, the default C++ structure assignment is used when no matching overload function is defined. Note, the logical operators, _&& and ||_,  are not supported.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
