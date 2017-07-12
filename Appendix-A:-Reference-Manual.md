@@ -142,7 +142,7 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | `Self(T,)` | EQT | Class Constructor (ulam-3)|
 | `T operatorX(T')` | EQT | Class Operator-X Overload (ulam-3)|
 
-The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator. Method keywords are [[used| https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#function-declaration]] in function declarations.
+The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator. Method keywords are [[used| https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#function-declaration]] in function declarations. For Class operator overload functions,`T'` stands for none, one or more argument types (ulam-3).
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
@@ -201,15 +201,13 @@ The resulting bitsize is operation specific as delineated in the following table
 As in 'C', 32-bit or 64-bit operations may overflow and produce incorrect results.
 
 #### Logical
-All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed. Class overload functions for the logical operators is not supported.
+All logical operations are performed on two Bool operands as Bool in the size of the larger operand type. The result is Bool in the size performed.
 
 #### Comparison
 Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool. 
 
-However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3).
-
 #### Shift
-Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed. However, when the operand is a Class, the result is the return type of its operator overload function with one matching argument (ulam-3).
+Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
 |Op| Result Bitsize|
 |:--:| :---:|
@@ -221,7 +219,7 @@ Since Bits do not saturate their bitsize, shift operations allow bits to drop. F
 Unlike 'C', shift distances greater than or equal to the data width (32- or 64- bits) return 0. Ints do not sign extend when cast to Bits.
 
 #### Bitwise
-Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed. However, when the operand is a Class, the result is the return type of its operator overload function with one matching argument (ulam-3).
+Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed. 
 
 #### Unary
 Operand types to unary operators are: numeric for '+'; signed numeric for '-'; and, boolean for '!'. The results are in the type and size performed.
@@ -262,6 +260,8 @@ The number of arguments must be the same in type and number of the explicitly de
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
 In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local function variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
+
+##### Class Constructors
 
 Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called in line following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
 
@@ -354,6 +354,8 @@ The _of-operators_ appear in two grammatical expressions, one beginning with a t
 
 #### Binary Operators
 
+In _ulam_, for most binary operators, when the left operand is a Class (including quarks with a toInt method), the result is the return type of its operator overload function with argument matching the right operand type (ulam-3).
+
 ##### Multiplicative Operators
 The multiplicative operators group from left-to-right and must have a numeric type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
 
@@ -371,7 +373,7 @@ The shift operators group from left-to-right, lefthand side must be castable to 
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom, element, and transient shifts are not supported.
+Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom shifts are not supported.
 
 ##### Relational Operators
 The relational operators group left-to-right. The operands are ordered primitive types.
@@ -380,10 +382,14 @@ The relational operators group left-to-right. The operands are ordered primitive
 
 The result is _false_ if the specified relation is false and _true_ if it is true. The type of the result is Bool.
 
+However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3)
+
 ##### Equality Operators
 The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits and Bools, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
+
+However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically compliments the result of the inverse operation provided (ulam-3)
 
 ##### Bitwise Operators
 Bitwise operators apply only to Bits type operands. The result is Bits of the same bitsize.
@@ -399,10 +405,14 @@ Logical **and** operator guarantees left-to-right evaluation: the first operand 
 
 Logical **or** operator guarantees left-to-right evaluation: the first operand is evaluated, including all side-effects, and if the value is _false_, the expression takes the truth value of the second operand; otherwise the expression takes the truth value of the first operand without evaluating the second.
 
+Unlike C++, Class overload functions for the logical operators is not supported (ulam-3).
+
 #### Conditional Operator
 The conditional (or ternary) operator (`?:`) is supported in ulam-3. Question-colon expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. Unlike the control-if statement, these last two expressions must be the same type, safely castable for primitive types, or explicitly cast. Furthermore, the question-colon expression may be an _lvalue_; it may also be used inside a function call argument. 
 
 `<QUESTION_COLON_EXPRESSION> := <EXPRESSION> + '?' + <EXPRESSION> + ':' + <EXPRESSION>`
+
+Class overload functions for the conditional operator is not supported (ulam-3).
 
 #### Comma Operator
 Except in contexts where comma is given a special meaning, for example, in lists of function arguments and lists of initializers, the comma operator is not supported.
@@ -484,6 +494,8 @@ The keyword **virtual** at the beginning of a function declaration:
 indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_. The default is non-virtual.
 
 The keyword **@Override** preceding a virtual function definition will insure its implementation overrides an ancestor's, similar to Java (ulam-3). 
+
+##### Operator Overload
 
 A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
