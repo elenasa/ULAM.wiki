@@ -1,7 +1,7 @@
 ### Introduction
 This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard submitted 31 October 1988 [K&R, 1988]. Whenever possible, it addresses the same points of interest, while identifying differences to avoid any surprises to the experienced C/C++ programmer.
 
-The **ulam** compiler is written in C++, and its output is heavily templated C++.
+The _ulam_ compiler is written in C++, and its output is heavily templated C++.
 
 ### Lexical Conventions
 A program consists of one or more files with the `.ulam` suffix. 
@@ -43,7 +43,7 @@ Three types of comments are supported:
 - C++ style comments begin with `//` and end a line; and, 
 - Structured comments, traditional comments that begin with `/**`. 
 
-Comments do not nest. Only structured comments are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union, transient), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
+Comments do not nest. Only _structured comments_ are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union, transient), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
@@ -71,7 +71,7 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 `<BOOLEAN> := 'true' | 'false'`
 
 #### Strings
-In __ulam__, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the '.lengthof' operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 `<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
 
@@ -85,7 +85,7 @@ Identifiers, or names, refer to a variety of things: functions or methods, class
 A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
 #### Storage
-For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an __EventWindow__ [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 of the center. The underlying MFM tile structure is not directly accessible from _ulam_.
+For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an **EventWindow** [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 of the center. The underlying MFM tile structure is not directly accessible from _ulam_.
 
 Packed storage designations for _ulam_ objects:
 
@@ -140,26 +140,26 @@ The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/o
 | `Unsigned alengthof()` | EQT | Custom array lengthof (ulam-3)|
 | `Void aset(Int, T)` | EQ | Custom array write (deprecated ulam-3)|
 | `Self(T,)` | EQT | Class Constructor (ulam-3)|
-| `T operatorX(T')` | EQT | Class Operator-X Overload (ulam-3)|
+| `T operatorX(T')` | EQT | Class Operator Overload (ulam-3)|
 
-The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator. Method keywords are [[used| https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#function-declaration]] in function declarations. For Class operator overload functions,`T'` stands for none, one or more argument types (ulam-3).
+The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual methods (ulam-2); a base class quark's _getColor_ is called automatically by the simulator. Method keywords are [[used| https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#function-declaration]] in function declarations. `T'` stands for none, one, or more argument types for a Class [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function defined for operator _X_ (ulam-3).
 
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
 
-A **named constant**, a declared object with a primitive type and value preceded by the _constant_ keyword, announces its value will not be changed and occupies no space in the element, quark or transient, it belongs.
+A **named constant**, a declared object with a primitive type and value preceded by the `constant` keyword, announces its value will not be changed and occupies no space in the element, quark or transient, it belongs.
 
-A **model parameter**, indicated by the keyword _parameter_ preceding a declared primitive scalar data member is similar to the `static` keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
+A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the 'static' keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
 **Class parameters**, like _template parameters_ in C++, are treated as named constants; their values are instance specific and may influence the overall size of their object; default values are optional.
 
-A **typedef**, indicated by the keyword _typedef_ preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
+A **typedef**, indicated by the keyword `typedef` preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **file scope local def**, indicated by the keyword _local_ preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope.
+A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope.
 
 
 ### Objects and Lvalues
-An **object** is a named region of storage; an **lvalue** is an expression referring to an object that is _store-into-able_. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The **atomof** operator references the storage or reference of an element or an inherited quark explicitly. A **question-colon** expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
+An **object** is a named region of storage; an **lvalue** is an expression referring to an object that is _store-into-able_. In _ulam_ lvalues are limited to object names and array references. The name _lvalue_ originates from the assignment expression `y = x` where the left operand y must be an _lvalue_ expression. Each operator specifies whether it expects _lvalue_ operands and whether it yields an _lvalue_. The `atomof` operator references the storage or reference of an element or an inherited quark explicitly. A 'question-colon' expression, also known as the conditional (or ternary) operator, can be used in places where an _if-then-else_ statement cannot (ulam-3).
 
 `<LVAL_EXPRESSION> := <IDENT> | <IDENT_EXPRESSION> + '[' + <EXPRESSION> + ']' | <IDENT_EXPRESSION> + '.atomof' | <QUESTION_COLON_EXPRESSION>`
 
@@ -186,7 +186,7 @@ The rules for arithmetic, logical, comparison, shift, bitwise and unary operatio
 
 #### Arithmetic
 
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator overload function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method, if one exists.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method, if one exists.
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
@@ -222,7 +222,7 @@ Unlike 'C', shift distances greater than or equal to the data width (32- or 64- 
 Bitwise operations are performed as Bits in the size of the larger operand. The result is Bits in the size performed. 
 
 #### Unary
-Operand types to unary operators are: numeric for '+'; signed numeric for '-'; and, boolean for '!'. The results are in the type and size performed.
+Operand types to unary operators are: numeric for `+`; signed numeric for `-`; and, boolean for `!`. The results are in the type and size performed.
 
 ### Expressions
 The grammar in [[Appendix B|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]] incorporates the precedence and associativity of the operators.
@@ -253,9 +253,9 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword _self_ is of type 'Self&'.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword **`self`** is of type **`Self&`**.
 
-The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation (, ...). In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is 'native'. 
+The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation `(, ...)`. In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is _native_. 
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
@@ -266,17 +266,17 @@ In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UN
 Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called in line following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
 
 ##### Member Select Expression
-A postfix expression followed by a '**.**' (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
+A postfix expression followed by a **`.`** (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> )`
 
 
-To explicitly reference a local file scope constant, the first operand is the keyword 'local' followed by a dot (ulam-3).
+To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3).
 
 The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
-Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
+Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
 
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
@@ -292,7 +292,7 @@ Expressions with unary operators, including casts, the class relational operator
 `<UNOP> := '-' | '+' | '!' `
 
 ##### Prefix Incrementation
-Prefix incrementation/decrementation is a unary expression preceded by a '**++**' or '**--**' operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
+Prefix incrementation/decrementation is a unary expression preceded by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value after the incrementation (decrementation). 
 
 The operand must be an _lvalue_; the result is not an _lvalue_.
 
@@ -303,16 +303,16 @@ The operand must be an _lvalue_; the result is not an _lvalue_.
 However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
 
 ##### Unary Plus Operator
-The operand of the unary '**+**' operator must have a numeric type, and the result is the type of the operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
+The operand of the unary **`+`** operator must have a numeric type, and the result is the type of the operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 ##### Unary Minus Operator
-The operand of the unary '**-**' operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
+The operand of the unary **`-`** operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 ##### One's Complement Operator
 Is not currently supported at this time.
 
 ##### Logical Negation Operator
-The operand of the '**!**' operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator overload function with no arguments (ulam-3).
+The operand of the **`!`** operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
@@ -320,30 +320,30 @@ A unary expression preceded by the parenthesized name of a type causes an explic
 In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present.
 
 #### Class Relational Operator
-_ulam_ has a class relational operator: **is**. Type is Bool.
+_ulam_ has a class relational operator: **`is`**. Type is Bool.
  
 `<IDENT_EXPRESSION> + 'is' + <TYPE_IDENT>`
 
-The **is** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is `true` when it is. The _is_ operator works in conjunction with the conditional expression 'as', as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
+The **`is`** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is _true_ when it is. The `is` operator works in conjunction with the conditional expression `as`, as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
 
 #### *-Of Operators
 Five of the six **of** operators, applied to objects or types, yield constant values of varying types:
 
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'instanceof' `
 
-The sixth, **atomof**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'.
+The sixth, **`atomof`**, yields a reference to the atom storage of a class object (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
 
-The **instanceof** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. When constructor arguments are appended to 'instanceof' with a non-reference operand, the default class is modified by the matching constructor; the result is no longer a _known_ constant (ulam-3).
+The **`instanceof`** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. When constructor arguments are appended to 'instanceof' with a non-reference operand, the default class is modified by the matching constructor; the result is no longer a _known_ constant (ulam-3).
 
 `<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
 
-The **lengthof** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the **alengthof** method exists, it is automatically called. The result is an Unsigned constant.
+The **`lengthof`** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the `alengthof` method exists, it is automatically called. The result is an Unsigned constant.
 
-The **sizeof** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or transient, the result is the number of bits in the object; sizeof a union is its maximum sized member. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
+The **`sizeof`** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or transient, the result is the number of bits in the object; size of a union is its maximum sized member. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
 
-The **maxof** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or an unordered type. The result is the type of the operand.
+The **`maxof`** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or an unordered type. The result is the type of the operand.
 
-The **minof** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or unordered type. The result is the type of the operand.
+The **`minof`** operator yields the least possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or unordered type. The result is the type of the operand.
 
 The _of-operators_ appear in two grammatical expressions, one beginning with a type and the other with a named object:
 
@@ -354,7 +354,7 @@ The _of-operators_ appear in two grammatical expressions, one beginning with a t
 
 #### Binary Operators
 
-In _ulam_, for most binary operators, when the left operand is a Class (including quarks with a toInt method), the result is the return type of its operator overload function with argument matching the right operand type (ulam-3).
+In _ulam_, for most binary operators, when the left operand is a Class (including quarks with a toInt method), the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function with argument matching the right operand type (ulam-3).
 
 ##### Multiplicative Operators
 The multiplicative operators group from left-to-right and must have a numeric type. The usual arithmetic conversions are performed on the operands, and predict the type of the result.
@@ -373,7 +373,7 @@ The shift operators group from left-to-right, lefthand side must be castable to 
 
 In _ulam_, the bitsize of the type influences the result of a shift operation due to dropped bit positions; arithmetic and multiplicative operations saturate their results rather than dropping bits. 
 
-Quarks cast to Int provided the toInt method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom shifts are not supported.
+Quarks cast to Int provided the `toInt` method exists, and then to Bits. Ints do not sign extend when cast to Bits. Atom shifts are not supported.
 
 ##### Relational Operators
 The relational operators group left-to-right. The operands are ordered primitive types.
@@ -382,14 +382,14 @@ The relational operators group left-to-right. The operands are ordered primitive
 
 The result is _false_ if the specified relation is false and _true_ if it is true. The type of the result is Bool.
 
-However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
+However, when the operand is a Class, if the operator used has no defined [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
 
 ##### Equality Operators
 The equality operators follow the same rules as the relational operators except for their lower precedence, and an ordered type is not required. (Thus, except for Bits and Bools, `a<b == c<d` is 1 whenever `a<b` and `c<d` have the same truth-value.)
 
 `<EQOP> := '==' | '!='`
 
-However, when the operand is a Class, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
+However, when the operand is a Class, if the operator used has no defined [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] method, _ulam_ automatically complements the result of the inverse operation provided; return types compatible with Bool recommended (ulam-3).
 
 ##### Bitwise Operators
 Bitwise operators apply only to Bits type operands. The result is Bits of the same bitsize.
@@ -422,7 +422,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **as** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The _self_ keyword is a valid lefthand side identifier; 'Self' is a valid righthand type.
+In _ulam_, the **`as`** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The `self` keyword is a valid lefthand side identifier; `Self` is a valid righthand type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
@@ -436,7 +436,7 @@ All assignment expressions group left-to-right. All require an _lvalue_ as left 
 
 The type of an assignment expression is that of its left operand, and the value is the value stored in the left operand after the assignment has taken place. In _ulam_, all primitive type assignments saturate in the destination type; Bitwise operator equal operators require the lefthand side be a Bits type, and the right safely castable to Bits; Shift operator equal operators require the lefthand side be a Bits type, and the right safely castable to Unsigned.
 
-When the left operand is a Class, an _operator=_ overload function with matching argument as the righthand type is called and the result is the return type of that function including any side-effects; otherwise, C++ default structure assignment is used (ulam-3). As with any function call, arguments may be implicitly _safely_ cast to match parameter types; perfect matches have precedence; ambiguous matches cause a compilation error.
+When the left operand is a Class, an _operator=_ [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function with matching argument as the righthand type is called and the result is the return type of that function including any side-effects; otherwise, C++ default structure assignment is used (ulam-3). As with any function call, arguments may be implicitly _safely_ cast to match parameter types; perfect matches have precedence; ambiguous matches cause a compilation error.
 
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
@@ -473,7 +473,7 @@ Pointers are invisible to the _ulam_ programmer.
 
 ##### Array Declarators
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
-greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, *aref* and *aset*, offer the _ulam_ programmer the option of creating _custom arrays_. When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, *aset* has been replaced by *aref* returning a reference.
+greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, `aref` and `aset`, offer the _ulam_ programmer the option of creating _custom arrays_.  When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, `aset` has been replaced by `aref` returning a reference; and overload `operator[]` supercedes `aref`. 
 
 Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
 
@@ -481,30 +481,29 @@ Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-R
 
 Several reserved keywords apply to _ulam_ functions:
 
-The keyword **native** at the end of a function declaration:
+The keyword **`native`** at the end of a function declaration:
 
 `<NATIVE_FUNC_DEF> := <FUNC_DECL> + 'native' + ';'`
 
 indicates to the _ulam_ compiler that no _ulam_ definition exists for this function, and that the C++ code is provided by the programmer (i.e., not generated). The provided code must follow internal _ulam_ conventions, including name mangling, and immediate types, as generated by the _ulam_ compiler.
 
-The keyword **virtual** at the beginning of a function declaration:
+The keyword **`virtual`** at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2). __Pure__ virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be _native_. The default is non-virtual.
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). **Pure** virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be native. The default is non-virtual.
 
-The keyword **@Override** preceding a virtual function definition will insure its implementation overrides an ancestor's, similar to Java (ulam-3). 
+The keyword **`@Override`** preceding a virtual function definition will insure its implementation overrides an ancestors', similar to Java (ulam-3). 
 
 ##### Operator Overload
 
-A function identifier that begins with the keyword **operator** followed by an operator (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
+A function identifier that begins with the keyword `operator` followed by an operation (e.g., `operator+`), names an _operator overload_ method, as in C (ulam-3). 
 
 `<IDENT_OPERATOR_OVERLOAD> := 'operator' + <OVERLOAD_OP>`
 
-`<OVERLOAD_OP> := <ASSIGN_OP> | <BITOP> | <EQOP> | <COMPOP> | <SHIFTOP>
-              | <ADDOP> | <MULOP> | <UNOP> | <LVAL_UNOP>`
+`<OVERLOAD_OP> := <ASSIGN_OP> | <BITOP> | <EQOP> | <COMPOP> | <SHIFTOP> | <ADDOP> | <MULOP> | <UNOP> | <LVAL_UNOP> | '[]' `
 
-**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided. In the case of Class assignments, the default C++ structure assignment is used when no matching overload function is defined. Note, the logical operators, _&& and ||_,  are not supported.
+**Operator overload** methods are called automatically when the lefthand operand of a binary operator is a Class (the righthand operand becomes the argument); or when the operand of a unary operator is a Class (no argument). The Class, or its ancestor, must define the function and matching argument type; its return type depends on the function definition.  These methods may also be called directly. In the case of comparison and equality operators, if the operator used has no defined overload method, _ulam_ automatically complements the result of the inverse operation provided. In the case of Class assignments, the default C++ structure assignment is used when no matching overload function is defined. In the case of array item access, `operator[]` supercedes a custom array `aref` method. Note, the logical operators, `&&` and `||`,  are not supported.
 
 ##### Initialization
 When an object is declared, its init-declarator may specify an initial value for the identifier being declared. The initializer is preceded by `=`. Arrays of a primitive type may be initialized to a list of comma-delimited constant value expressions within a set of curly braces (ulam-2); arrays of an unspecified size is the same size as the number of items in the list; arrays of specified size with fewer initialization items propagates the last constant value to the remaining array items, unlike C. 
@@ -565,7 +564,7 @@ In both forms of the **if** statement, the condition expression, of type Bool, i
 
 The **else** ambiguity is resolved by connecting an `else` with the last encountered else-less `if` at the same block nesting level.
 
-A kind of _switch_ statement is supported in ulam-3. The keyword __which__ is used in contrast to 'C'. The switch value is evaluated once before any cases are considered; an empty value is shorthand to select the first _true_ case, and is required for the 'as' [[conditional expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]]. Unlike C, cases are not constant expressions, and checking is performed **in order** with possible side-effects. Furthermore, the default case, __otherwise__, is considered last. There is no fall-through, however, multiple cases may share the same body, except for 'as' cases.
+A kind of _switch_ statement is supported in ulam-3. The keyword **`which`** is used in contrast to 'C'. The switch value is evaluated once before any cases are considered; an empty value is shorthand to select the first _true_ case, and is required for the `as` [[conditional expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]]. Unlike C, cases are not constant expressions, and checking is performed **in order** with possible side-effects. Furthermore, the default case, `otherwise`, is considered last. There is no fall-through, however, multiple cases may share the same body, except for 'as' cases.
 
 `<SWITCH_STATEMENT> := 'which + '(' + <SWITCH_VALUE> + ')' + '{' + <CASE_EXPRESSIONS> + '}' `
 
@@ -575,7 +574,7 @@ It is equivalent to a parse tree shaped like:
 
 
 ##### Iteration Statements
-The iteration statements, **while** and **for**, specify looping. The **do** statement is not supported at this time.
+The iteration statements, **`while`** and **`for`**, specify looping. The **do** statement is not supported at this time.
 
 In the **while** statement, the body is executed repeatedly so long as the value of its conditional expression remains _true_.
 
@@ -585,7 +584,7 @@ With **while**, the test, including all side effects from the expression, occurs
 
 `while(true) { if(! <CONDITIONAL_EXPR) break; <STATEMENT> }`
 
-In the **for** statement, the first expression is evaluated once, and thus specifies initialization for the loop. There is no restriction on its type. The second expression is of type Bool; it is evaluated before each iteration, and if it becomes _false_, the **for** is terminated. The third expression is evaluated after each iteration and thus specifies a re-initialization for the loop. There is no restriction on its type. Side effects from each expression are completed immediately after its evaluation. 
+In the **for** statement, the first expression is evaluated once, and thus specifies initialization for the loop. There is no restriction on its type. The second expression is of type Bool; it is evaluated before each iteration, and if it becomes _false_, the 'for' is terminated. The third expression is evaluated after each iteration and thus specifies a re-initialization for the loop. There is no restriction on its type. Side effects from each expression are completed immediately after its evaluation. 
 
 `<FOR_STATEMENT> := 'for' + '('
 		   	+ ( 0 | <STATEMENT_DECL> | <ASSIGN_EXPRESSION>) + ';'
@@ -602,29 +601,29 @@ Any of the three expressions may be dropped. A missing second expression makes t
 ##### Jump Statements
 The following jump statements transfer control unconditionally.
 
-The **goto** statement, is used internally only by the _ulam_ compiler, and is unavailable to the _ulam_ programmer.
+The **`goto`** statement, is used internally only by the _ulam_ compiler, and is unavailable to the _ulam_ programmer.
 
-A **continue** statement may appear only within an iteration statement. It causes control to pass to the loop-continuation portion of the smallest enclosing such statement.
+A **`continue`** statement may appear only within an iteration statement. It causes control to pass to the loop-continuation portion of the smallest enclosing such statement.
 
 `<CONTINUE_STATEMENT> := 'continue' + ';'`
 
-A **break** statement may appear only in an iteration statement, and terminates execution of the smallest enclosing such statement; control passes to the statement following the terminated statement.
+A **`break`** statement may appear only in an iteration statement, and terminates execution of the smallest enclosing such statement; control passes to the statement following the terminated statement.
 
 `<BREAK_STATEMENT> := 'break' + ';'`
 
-The **return** statement is considered a simple statement.
+The **`return`** statement is considered a simple statement.
 
 #### Simple Statement
-Simple statements end in a **;**. Most statements are simple statements.
+Simple statements end in a `;`. Most statements are simple statements.
 
 `<SIMPLE_STATEMENT> := ( 0 | <STATEMENT_DECL> | <TYPE_DEF> | <CONST_DEF> | <ASSIGN_EXPRESSION>
                           | <RETURN_STATEMENT> ) + ';'`
 
 ##### Decl Statement
-A **decl** statement allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, but not their function parameters where each type must be explicit and default values are not supported; and likewise, to element, quark, and transient data members but not their class parameters. 
+A **declaration** allows the programmer to declare a list of variables with the same type, and to assign a value to any variable in the list. This declaration list applies to local variables within a function definition, but not their function parameters where each type must be explicit and default values are not supported; and likewise, to element, quark, and transient data members but not their class parameters. 
 
 ##### Typedef Statement
-A **typedef** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark or transient using the dot operator; and, Typedef names may be redeclared in an inner scope.
+A **`typedef`** statement defines an identifier that names a type. It does not introduce new types, only an alias for a type that could be specified in another way. Typedef names may refer to typedefs in another element or quark or transient using the dot operator; and, Typedef names may be redeclared in an inner scope.
 
 `<TYPE_DEF> := 'typedef' + <TYPE> + <TYPE_EXPRESSION>`
 
@@ -635,17 +634,17 @@ A **typedef** statement defines an identifier that names a type. It does not int
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 ##### Constant Statements
-**Named constants** are preceded by the keyword `constant`. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs.
+**Named constants** are preceded by the keyword **`constant`**. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs.
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 ##### Model Parameter Statements
-**Model Parameters** are preceded by the keyword `parameter` and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
+**Model Parameters** are preceded by the keyword **`parameter`** and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
 
 `<PARAMETER_DEF> := 'parameter' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
 
 ##### Return Statement
-A function returns to its caller by the **return** statement. When 'return' is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. In a function returning Void, the return statement with expression can be used, if the expression type is Void, or explicitly cast to Void. Flowing off the end of a function is equivalent to a return with no expression.
+A function returns to its caller by the **return** statement. When **`return`** is followed by an expression, the value is returned to the caller of the function. The expression is converted, as if by assignment, to the type returned by the function in which it appears. Return values may be safely cast to match the return type. In a function returning Void, the return statement with expression can be used, if the expression type is Void, or explicitly cast to Void. Flowing off the end of a function is equivalent to a return with no expression.
 
 `<RETURN_STATEMENT> := 'return' + ( 0 | <ASSIGN_EXPRESSION>)`
 
@@ -676,12 +675,12 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore, element and quarks optionally may be defined as a  __subclass__ of a quark instance; transients as a __subclass__ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
+Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 #### Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
 
-An **element** is an object consisting of a sequence of named members of various types, including `quarks` and `unions`, excluding `elements` and `transients`. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the element.
+An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from a single quark instance; ancestor sizes contribute to the overall size of the element.
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
 
@@ -689,9 +688,9 @@ An **element** is an object consisting of a sequence of named members of various
 
 `<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
-A **quark**  is an object consisting of a sequence of named members of various types, including other `quarks` (not an instance of itself) and `unions`, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may __inherit__ from a single quark instance; ancestor sizes contribute to the overall size of the quark.
+A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may inherit from a single quark instance; ancestor sizes contribute to the overall size of the quark.
 
-A **union** is a `quark` that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings.
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings.
 
 `<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
                         ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
@@ -701,7 +700,7 @@ A **union** is a `quark` that contains, at different times, any one of several m
 `<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **transient**  is a temporary local class object consisting of a sequence of named members of various types, including other `transients` (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may __inherit__ from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
+A **`transient`**  is a temporary local class object consisting of a sequence of named members of various types, including other transients (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may inherit from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
 
 `<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + ( <TRANSIENT_INSTANCE> | <QUARK_UNION_INSTANCE>) ) + <CLASS_BLOCK>`
 
@@ -758,7 +757,7 @@ Unlike C, the same identifier may not be used for different purposes, within the
 
 If an identifier is explicitly declared at the head of a block, including the block constituting a function, any declaration of the identifier outside the block is suspended until the end of the block. This is known as _shadowing_. 
 
-__File scope__ constants and typedefs, declared outside of a class, with the keyword 'local', are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope. A local def may be explicitly specified with 'local.' before its name.
+**File scope** constants and typedefs, declared outside of a class, with the keyword `local`, are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope. A local def may be explicitly specified with `local.` before its name.
 
 Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
 
@@ -768,9 +767,9 @@ Within a translation unit, all declarations of the same object or function ident
 _Ulam_ generates the **static** specifier for element and quark and transient non-virtual function definitions. The _ulam_ programmer does not have access to the **extern** or **static** specifiers.
 
 ##### Preprocessing
-_ulam_ supports three preprocessing directives: **use**, **load**, and **ulam**.
+_ulam_ supports three preprocessing directives: use, load, and ulam.
 
-The **ulam** directive specifies the version of the language. The source ulam version may not exceed the current compiler version.
+The **`ulam`** directive specifies the version of the language. The source ulam version may not exceed the current compiler version.
 
 ##### File Inclusion
 A control line of the form
