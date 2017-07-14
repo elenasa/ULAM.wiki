@@ -52,13 +52,15 @@ Underscores are treated as a letter after the first character. Upper and lower c
 #### Constant Numbers
 A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
 
-A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned. Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. Octal numbers are preceded by the digit zero and values 0 through 7. An octal value may also be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Floats are not supported.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned; Hexidecimal, octal and binary numbers are unsigned by default (ulam-3). Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. Octal numbers are preceded by the digit zero and values 0 through 7. An octal value may also be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Binary numbers are preceded by `0b` or `0B` (digit zero) and values 0 and 1 (ulam-3).  Floats are not supported.
 
-`<NUMBER> := (<HEX_NUMBER> | <OCT_NUMBER> | <DEC_NUMBER>) + <UNSIGNED_SUFFIX>`
+`<NUMBER> := <HEX_UNSIGNED> | <OCT_UNSIGNED> | <BIN_UNSIGNED> | <DEC_NUMBER> + <UNSIGNED_SUFFIX>`
 
-`<HEX_NUMBER> := /0[xX][0-9a-fA-F]+/`
+`<HEX_UNSIGNED> := /0[xX][0-9a-fA-F]+/`
 
-`<OCT_NUMBER> := /0[0-7]*/`
+`<OCT_UNSIGNED> := /0[0-7]*/`
+
+`<BIN_UNSIGNED> := /0[bB][0-1]+/`
 
 `<DEC_NUMBER> := /[1-9][0-9]*/`
 
@@ -186,7 +188,7 @@ The rules for arithmetic, logical, comparison, shift, bitwise and unary operatio
 
 #### Arithmetic
 
-Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method, if one exists.
+Arithmetic operations are performed as 32-bit or 64-bit signed or unsigned numbers. Unary types are treated as unsigned. Arithmetic on Bools and Bits is not supported without explicit casting. The result is either signed or unsigned. If one operand is unsigned, and the other isn't: signed wins and the resulting size is adjusted by operation. For unsigned constants, append lowercase 'u' to a decimal number to avoid the need to cast. A quark along with anything else always (pre-ulam-3) goes to Int(32) (the `toInt` method per quark, if present, is responsible for its conversion). As of ulam-3, any Class (including a quark) that precedes an arithmetic operation will automatically invoke a call to its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#operator-overload]] function; for backward compatibility, a quark (or quark ref) as the righthand operand will continue to use its `toInt` method, if one exists.
 
 The resulting bitsize is operation specific as delineated in the following table, where 'l' is the bitsize of the _left_ operand after any conversion, and 'r' represents the _right_ operand bitsize after any conversion (e.g. Unary to Unsigned/Int), without exceeding its word size. Numbers take on the bitsize required to fit their value; for example, `3` is type Int(3), `3u` is type Unsigned(2).
 
