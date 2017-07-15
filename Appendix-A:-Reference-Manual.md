@@ -784,7 +784,11 @@ Similarly, a control line of the form
 
 `load Filename;`
 
-causes the replacement of that line by the entire contents of the file, Filename.ulam, regardless if it has been seen before.
+causes the replacement of that line by the entire contents of the file, Filename.ulam, regardless if it has been seen before. Note, Filename.ulam will also be compiled separately.
+
+`load "NonUlamFilename";`
+
+Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file.
 
 ###### Line Splicing
 ###### Macro Definition and Expansion
