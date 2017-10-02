@@ -8,26 +8,28 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 
 |Object|Code|
 |:--|:---:|
-|array|Ut_|
-|function|Uf_|
 |element|Ue_|
+|element reference type|Ue_r|
 |quark|Uq_|
+|quark reference type|Uq_r|
 |transient|Un_|
+|transient reference type|Un_r|
+|ulam non-class type|Ut_|
+|ulam non-class reference type|Ut_r|
 |constant (appears as a comment only)| |
-|model parameter (as immediate only)|Ui_Up_|
 |typedef|Ut_|
-|data member (scalar class)|Ut_|
+|data member (scalar class)|Ut_Um_|
 |data member (non-class or array)|Up_Um_|
-|locals file scope|Ul_|
-|local function variable|Uv_|
-|local reference variable|Ur_|
+|function|Uf_|
 |function argument|Uv_|
 |function reference argument|Ur_|
-|ulam type|Ut_|
-|ulam reference type|Ut_r|
+|local function variable|Uv_|
+|local reference variable|Ur_|
 |immediate of type|Ui_U?_|
 |immediate of reference type|Ui_U?_r|
+|model parameter (as immediate only)|Ui_Up_|
 |loop end label|Ul_|
+|locals file scope|Ul_|
 
 ### Single letter Type Codes
 
@@ -104,7 +106,7 @@ A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013
 
 An array of 2 of these quarks (hint, one digit changed!):
 
-`Ut_Uq_12133Bar10`
+`Uq_12133Bar10`
 
 
 A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters (note `12` after the mangled name), followed by the types and values of its arguments: scalar, Unsigned(3) with value 5 encoded as `10131u15`; and scalar, Bool(1) with value `true` encoded as `10111b11`:
