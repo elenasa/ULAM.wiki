@@ -665,7 +665,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. 
+Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
