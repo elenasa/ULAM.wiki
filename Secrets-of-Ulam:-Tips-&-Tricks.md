@@ -11,7 +11,8 @@ They act the same in all cases _except_ the former yields `true`, while the latt
 2. `ew.swap(i,0)`,
 in that the latter refuses to perform the swap if either of its arguments are non-existent sites, while the former will merrily cause the contents of `ew[0]` to vanish entirely.
 
-# Hacking and Debugging
+# Hacking and debugging
+## Creating an ulam project
 * To create a new ulam project to hack on, try a sequence like this:
 
  ```
@@ -26,7 +27,11 @@ in that the latter refuses to perform the swap if either of its arguments are no
  $ make
 ```
 
-and then start editing in `code/MyElement.ulam` or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
+and then start editing in `code/MyElement.ulam` or create addition ulam files like `code/Foo.ulam`, or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
+
+In addition to saying just `make` to rebuild your project, other useful ulam project make targets include:
+ * `make run` which rebuilds the project as needed and then runs the resulting `a.mfz` file in a single step.
+ * `make ishtar` which produces a tar file (in the parent directory) containing all source code and generated files along with the captured compilation outputs.  If you are having a compilation issue that you don't understand, using `make ishtar` is the best way to capture the information to help others diagnose it.
 * MFM Debugging in GDB: 
   * `show args` (gives arguments to 'r' command); 
   * `info br` (lists all your breakpoints and conditions); 
