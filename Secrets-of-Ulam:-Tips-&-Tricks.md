@@ -31,7 +31,7 @@ in that the latter refuses to perform the swap unless `isLive()` is true of both
 and then start editing in `code/MyElement.ulam` or create addition ulam files like `code/Foo.ulam`, or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
 
 In addition to saying just `make` to rebuild your project, other useful ulam project make targets include:
- * `make run` which rebuilds the project as needed and then runs the resulting `a.mfz` file in a single step.
+ * `make run` which rebuilds the project as needed and then runs the resulting `.mfz` file in a single step.
  * `make ishtar` which produces a tar file (in the parent directory) containing all source code and generated files along with the captured compilation outputs.  If you are having a compilation issue that you don't understand, using `make ishtar` is the best way to capture the information to help others diagnose it.
 
 # Debugging (advanced!)
