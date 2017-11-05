@@ -3,13 +3,13 @@
 * The [[EventWindow Map|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library#eventwindow]] is your best friend.
 ## Watching Your Step at the Edge of the Universe
 * There is a subtle difference between two very similar code passages:
-1. `ew[i] is Empty`, and
-2. `ew.isEmpty(i)`.
+ 1. `ew[i] is Empty`, and
+ 2. `ew.isEmpty(i)`.
 
 They act the same in all cases _except_ the former yields `true`, while the latter yields `false`, when `ew[i]` corresponds to a non-existent 'off the edge of the universe' site.  The latter is equivalent to a passage like `(ew.isLive(i) && ew[i] is Empty)`.
 * Similarly, there is a subtle difference between this:
-1. `Atom a = ew[i]; ew[i] = ew[0]; ew[0] = a;` and this:
-2. `ew.swap(i,0)`,
+ 1. `Atom a = ew[i]; ew[i] = ew[0]; ew[0] = a;` and this:
+ 2. `ew.swap(i,0)`,
 
 in that the latter refuses to perform the swap unless `isLive()` is true of both its arguments, while the former can merrily cause the contents of `ew[0]` to vanish entirely off the edge of the universe.
 
