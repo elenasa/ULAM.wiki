@@ -6,12 +6,12 @@
 1. `ew[i] is Empty`, and
 2. `ew.isEmpty(i)`.
 
-They act the same in all cases _except_ the former yields `true`, while the latter yields `false`, when `ew[i]` corresponds to a non-existent 'off the edge of the universe' site.
+They act the same in all cases _except_ the former yields `true`, while the latter yields `false`, when `ew[i]` corresponds to a non-existent 'off the edge of the universe' site.  The latter is equivalent to a passage like `ew.isLive(i) && ew[i] is Empty`.
 * Similarly, there is a subtle difference between this:
 1. `ew[i] = ew[0]; ew[0] = Empty.instanceof;` and this:
 2. `ew.swap(i,0)`,
 
-in that the latter refuses to perform the swap if either of its arguments are non-existent sites, while the former will merrily cause the contents of `ew[0]` to vanish entirely.
+in that the latter refuses to perform the swap unless `isLive()` is true of both its arguments, while the former can merrily cause the contents of `ew[0]` to vanish entirely off the edge of the universe.
 
 # Creating an ulam project
 * To create a new ulam project to hack on, try a sequence like this:
