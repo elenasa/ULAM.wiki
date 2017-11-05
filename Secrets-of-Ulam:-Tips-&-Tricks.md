@@ -12,16 +12,25 @@ They act the same in all cases _except_ the former yields `true`, while the latt
 in that the latter refuses to perform the swap if either of its arguments are non-existent sites, while the former will merrily cause the contents of `ew[0]` to vanish entirely.
 
 # Hacking and Debugging
-* ulam -i (initializes a directory for creating a new ulam element; modify Makefile ULAM_BIN_DIR and MFM_BIN_DIR);
+* To create a new ulam project to hack on, try a sequence like this:
+    $ mkdir MyNewUlamDir 
+    $ cd MyNewUlamDir
+    $ ulam -i
+    [Wrote /home/you/ETCETC/MyNewUlamDir/Makefile]
+    [Created /home/you/ETCETC/MyNewUlamDir/code/]
+    [Created /home/you/ETCETC/MyNewUlamDir/notes/]
+    [Wrote /home/you/ETCETC/MyNewUlamDir/code/Makefile]
+    [Wrote /home/you/ETCETC/MyNewUlamDir/code/MyElement.ulam]
+    $ make
+and then start editing in `code/MyElement.ulam` or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
 * MFM Debugging in GDB: 
   * `show args` (gives arguments to 'r' command); 
   * `info br` (lists all your breakpoints and conditions); 
   * `set scheduler-locking on` (on to suspend threads, off to restore threads);
   * `p MFM::LOG::m_logLevel=n` (n=9 for most debug messages to the screen, n=0 NONE, n=3 MESSAGE level);
   * `r {2B3}` (checkerboard grid layout, 2 columns, 3 rows, square tile dimension 'B' defined by src/drivers/mfmc/include/TileSizes.inc); 
-  * `r {{2H3}}` (staggered grid layout, 2 columns, 3 rows, rectangular tile dimension 'H' defined by src/drivers/mfmc/include/TileSizes.inc); 
+  * `r {{2H3}}` (staggered grid layout, 2 columns, 3 rows, rectangular tile dimension 'H' defined by src/drivers/mfmc/include/TileSizes.inc); (_MFMv5+_ required for staggered layout) 
   * `r {{2H3}} -ep /path_to_my_new_element/code/.gen/bin/libcue.so` (puts my new ulam element in the tool panel); 
 * Tiles in a grid are assumed to be the same size. Each tile has an EventWindow (EW), CacheProcessors (CP) for all 8 directions, and CP locks for up to 4 directions.
-* Checkerboard grid layouts use 3 locks max (at corners); Staggered grid layouts use 2 locks max. 
-
+* Checkerboard grid layouts use 3 locks max (at corners); Staggered grid layouts use 2 locks max. (_MFMv5+_ required for staggered layout) 
 
