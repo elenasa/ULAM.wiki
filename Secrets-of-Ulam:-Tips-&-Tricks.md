@@ -1,12 +1,12 @@
 # Secrets of the Event Window
-* The `EventWindow` quark consumes 0 bits, so you can make it a data member of your element (or other class) without fear.  Instances of `EventWindow` are traditionally named `ew`, whether they are data members or local variablesl.
+* The `EventWindow` quark consumes 0 bits, so you can make it a data member of your element (or other class) without bit-budgetary fears.  Instances of `EventWindow` are traditionally named `ew`, whether they are data members or local variables.
 * The [[EventWindow Map|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library#eventwindow]] is your best friend.
-## Watch Your Step at the Edge of the Universe
+## Watching Your Step at the Edge of the Universe
 * There is a subtle difference between two very similar code passages:
 1. `ew[i] is Empty`, and
 2. `ew.isEmpty(i)`.
 
-They act the same in all cases _except_ the former yields `true`, while the latter yields `false`, when `ew[i]` corresponds to a non-existent 'off the edge of the universe' site.  The latter is equivalent to a passage like `ew.isLive(i) && ew[i] is Empty`.
+They act the same in all cases _except_ the former yields `true`, while the latter yields `false`, when `ew[i]` corresponds to a non-existent 'off the edge of the universe' site.  The latter is equivalent to a passage like `(ew.isLive(i) && ew[i] is Empty)`.
 * Similarly, there is a subtle difference between this:
 1. `ew[i] = ew[0]; ew[0] = Empty.instanceof;` and this:
 2. `ew.swap(i,0)`,
