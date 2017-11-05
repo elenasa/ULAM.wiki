@@ -1,5 +1,7 @@
 ### Introduction
-This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard submitted 31 October 1988 [K&R, 1988]. Whenever possible, it addresses the same points of interest, while identifying differences to avoid any surprises to the experienced C/C++ programmer.
+This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard 
+submitted 31 October 1988 [K&R, 1988]. Whenever possible, it addresses the same points of interest, while 
+identifying differences to help avoid surprises for the experienced C/C++ programmer.
 
 While _ulam_ is a powerful language for its intended purpose, it is not self-hosting.  The _ulam_ 
 compiler is written in C++, and its output is heavily templated C++.
@@ -271,7 +273,7 @@ In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UN
 
 ##### Class Constructors
 
-Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called in line following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
+Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called inline following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
 
 ##### Member Select Expression
 A postfix expression followed by a **`.`** (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
