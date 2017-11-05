@@ -11,8 +11,7 @@ They act the same in all cases _except_ the former yields `true`, while the latt
 2. `ew.swap(i,0)`,
 in that the latter refuses to perform the swap if either of its arguments are non-existent sites, while the former will merrily cause the contents of `ew[0]` to vanish entirely.
 
-# Hacking and debugging
-## Creating an ulam project
+# Creating an ulam project
 * To create a new ulam project to hack on, try a sequence like this:
 
  ```
@@ -32,6 +31,8 @@ and then start editing in `code/MyElement.ulam` or create addition ulam files li
 In addition to saying just `make` to rebuild your project, other useful ulam project make targets include:
  * `make run` which rebuilds the project as needed and then runs the resulting `a.mfz` file in a single step.
  * `make ishtar` which produces a tar file (in the parent directory) containing all source code and generated files along with the captured compilation outputs.  If you are having a compilation issue that you don't understand, using `make ishtar` is the best way to capture the information to help others diagnose it.
+
+# Debugging (advanced!)
 * MFM Debugging in GDB: 
   * `show args` (gives arguments to 'r' command); 
   * `info br` (lists all your breakpoints and conditions); 
