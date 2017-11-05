@@ -14,15 +14,15 @@ in that the latter refuses to perform the swap if either of its arguments are no
 # Hacking and Debugging
 * To create a new ulam project to hack on, try a sequence like this:
 
-    $ mkdir MyNewUlamDir 
-    $ cd MyNewUlamDir
-    $ ulam -i
-    [Wrote /home/you/ETCETC/MyNewUlamDir/Makefile]
-    [Created /home/you/ETCETC/MyNewUlamDir/code/]
-    [Created /home/you/ETCETC/MyNewUlamDir/notes/]
-    [Wrote /home/you/ETCETC/MyNewUlamDir/code/Makefile]
-    [Wrote /home/you/ETCETC/MyNewUlamDir/code/MyElement.ulam]
-    $ make
+     $ mkdir MyNewUlamDir 
+     $ cd MyNewUlamDir
+     $ ulam -i
+     [Wrote /home/you/ETCETC/MyNewUlamDir/Makefile]
+     [Created /home/you/ETCETC/MyNewUlamDir/code/]
+     [Created /home/you/ETCETC/MyNewUlamDir/notes/]
+     [Wrote /home/you/ETCETC/MyNewUlamDir/code/Makefile]
+     [Wrote /home/you/ETCETC/MyNewUlamDir/code/MyElement.ulam]
+     $ make
 
 and then start editing in `code/MyElement.ulam` or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
 * MFM Debugging in GDB: 
