@@ -35,6 +35,8 @@ In addition to saying just `make` to rebuild your project, other useful ulam pro
  * `make ishtar` which produces a tar file (in the parent directory) containing all source code and generated files along with the captured compilation outputs.  If you are having a compilation issue that you don't understand, using `make ishtar` is the best way to capture the information to help others diagnose it.
 
 # Debugging (advanced!)
+
+* Compile MFM: `DEBUG=1 make -k `
 * MFM Debugging in GDB: 
   * `show args` (gives arguments to 'r' command); 
   * `info br` (lists all your breakpoints and conditions); 
