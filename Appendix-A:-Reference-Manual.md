@@ -7,7 +7,7 @@ While _ulam_ is a powerful language for its intended purpose, it is not self-hos
 compiler is written in C++, and its output is heavily templated C++.
 
 ### Lexical Conventions
-A program consists principally of one or more files with the `.ulam` suffix, although other suffixes (such as '.inc' for explicitly [loaded](#preprocessing) files) do occasionally appear. 
+A program consists principally of one or more files with the `.ulam` suffix, although other suffixes (such as '.inc' for explicitly [[loaded|#preprocessing]] files) do occasionally appear. 
 
 `<LIBRARY> := <PROGRAM_OR_LOCAL_DEF>* + <EOF>`
 
