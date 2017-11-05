@@ -1,10 +1,11 @@
 ### Introduction
 This manual describes the **ulam** language adhering to the broad outline of the proposed C language standard submitted 31 October 1988 [K&R, 1988]. Whenever possible, it addresses the same points of interest, while identifying differences to avoid any surprises to the experienced C/C++ programmer.
 
-The _ulam_ compiler is written in C++, and its output is heavily templated C++.
+While _ulam_ is a powerful language for its intended purpose, it is not self-hosting.  The _ulam_ 
+compiler is written in C++, and its output is heavily templated C++.
 
 ### Lexical Conventions
-A program consists of one or more files with the `.ulam` suffix. 
+A program consists principally of one or more files with the `.ulam` suffix, although other suffixes (such as '.inc' for included files) do occasionally appear. 
 
 `<LIBRARY> := <PROGRAM_OR_LOCAL_DEF>* + <EOF>`
 
@@ -14,7 +15,12 @@ A program consists of one or more files with the `.ulam` suffix.
 
 `<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'` (ulam-3)
 
-It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the semantics defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling phase identifies interdependent types, checks type constraints, folds constant expressions, and determines the sizes of classes. The final compilation phase generates the C++ code that represents the _ulam_ code.
+It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of 
+tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the syntax
+and semantics 
+defined by the [[grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]. The check-and-labeling 
+phase identifies interdependent types, enforces type constraints, folds constant expressions, and determines the 
+sizes of classes. The final compilation phase generates 'intermediate' C++ code, which is passed to g++ for translation to machine code.
 
 #### Tokens
 There are several token categories: delimiter, keyword, (internal) error, comment, identifier, type identifier, number, and operator. White space (blanks, tabs, newlines, formfeeds) are ignored except to separate tokens. There is a single token look ahead and unread, where the next token is the longest string of characters that could constitute a token.
@@ -41,7 +47,7 @@ Three types of comments are supported:
 
 - Traditional C style comments that begin with `/*` and end with `*/` and may span multiple lines; 
 - C++ style comments begin with `//` and end a line; and, 
-- Structured comments, traditional comments that begin with `/**`. 
+- _Structured comments_ are traditional comments that begin with `/**`. 
 
 Comments do not nest. Only _structured comments_ are tokenized, the others are dropped. A structured comment that immediately precedes a class (element, quark or union, transient), or any of its _class members_, is passed to the MFM Simulator for subsequent processing.
 
