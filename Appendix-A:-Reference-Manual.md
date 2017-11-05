@@ -58,9 +58,9 @@ An _identifier_ is a sequence of letters and digits where the first character mu
 Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Special function identifiers may end with operator characters (ulam-3). Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
 
 #### Constant Numbers
-A subset of the C constants that _ulam_ supports include: integer, unsigned, unary, and boolean. Their size is the smallest number of bits needed to represent them.
+_ulam_ supports a subset of the C constants: integer, unsigned, and boolean.  Their size is the smallest number of bits needed to represent them.
 
-A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned; Hexidecimal, octal and binary numbers are unsigned by default (ulam-3). Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. Octal numbers are preceded by the digit zero and values 0 through 7. An octal value may also be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Binary numbers are preceded by `0b` or `0B` (digit zero) and values 0 and 1 (ulam-3).  Floats are not supported.
+A numeric constant may be suffixed by the letter `u` or `U` to indicate that it is unsigned; Hexadecimal, octal and binary numbers are unsigned by default (ulam-3). Hexadecimal numbers are preceded by `0x` or `0X` (digit zero); values 10 through 15 are represented by `a` or `A` through `f` or `F`. Octal numbers are preceded by the digit zero and values 0 through 7. An octal value may also be represented by a single-quoted character or by an escaped sequence (e.g., bell, backslash, newline, ..) as defined in 'C'. Binary numbers are preceded by `0b` or `0B` (digit zero) and values 0 and 1 (ulam-3).  Floats are not supported.
 
 `<NUMBER> := <HEX_UNSIGNED> | <OCT_UNSIGNED> | <BIN_UNSIGNED> | <DEC_NUMBER> + <UNSIGNED_SUFFIX>`
 
