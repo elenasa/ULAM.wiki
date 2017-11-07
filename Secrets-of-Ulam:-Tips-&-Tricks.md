@@ -1,3 +1,10 @@
+# Use the Source
+
+If you are using the Ubuntu `ulam` package available from [ppa:ackley/mfm](https://launchpad.net/~ackley/+archive/ubuntu/mfm), you can find lots of `ulam` source code under `/usr/lib/ulam/`.  For example:
+ * `/usr/lib/ulam/ULAM/share/ulam/stdlib/` has the ulam source of all the standard library functions, and
+ * `/usr/lib/ulam/ULAM/share/demos/` has the sources for all the included demos.  Related to that,
+ * `/usr/lib/ulam/MFM/res/elements/demos/` has the `.mfz` files for all those demos.
+
 # Secrets of the Event Window
 * The `EventWindow` quark consumes 0 bits, so you can make it a data member of your element (or other class) without bit-budgetary fears.  Instances of `EventWindow` are traditionally named `ew`, whether they are data members or local variables.
 * The [[EventWindow Map|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library#eventwindow]] is your best friend.
