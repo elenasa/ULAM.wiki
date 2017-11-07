@@ -3,7 +3,7 @@
 
 * Compile MFM: `DEBUG=1 make -k `
 * MFM Debugging in GDB: 
-  * `b MFMLongJmpHere` puts a breakpoint in the 'fail' execution sequence, allowing you to get control while the context of the failure is still accessible.
+  * `b MFMLongJmpHere` puts a breakpoint in the 'fail' execution sequence, allowing you to regain control while the context of the failure is still accessible;
   * `show args` (gives arguments to 'r' command); 
   * `info br` (lists all your breakpoints and conditions); 
   * `set scheduler-locking on` (on to suspend threads, off to restore threads);
