@@ -1,5 +1,5 @@
 
-# Debugging (advanced!)
+# Debugging
 
 * Compile MFM: `DEBUG=1 make -k `
 * MFM Debugging in GDB: 
