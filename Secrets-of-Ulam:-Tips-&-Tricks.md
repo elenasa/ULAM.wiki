@@ -1,6 +1,6 @@
 # Use the Source
 
-If you are using the Ubuntu `ulam` package available from [ppa:ackley/mfm](https://launchpad.net/~ackley/+archive/ubuntu/mfm), you can find lots of `ulam` source code under [[`/usr/lib/ulam/`|file:///usr/lib/ulam/]].  For example:
+If you are using the Ubuntu `ulam` package available from [ppa:ackley/mfm](https://launchpad.net/~ackley/+archive/ubuntu/mfm), you can find lots of `ulam` source code under [[/usr/lib/ulam/|file:///usr/lib/ulam/]].  For example:
  * `/usr/lib/ulam/ULAM/share/ulam/stdlib/` has the ulam source of all the standard library functions, and
  * `/usr/lib/ulam/ULAM/share/demos/` has the sources for all the included demos.  Related to that,
  * `/usr/lib/ulam/MFM/res/elements/demos/` has the `.mfz` files for all those demos.
