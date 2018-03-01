@@ -38,6 +38,7 @@ The following abbreviations appear in mangled names in the 'C++' code generated 
 |Atom|a|
 |Bits|t|
 |Bool|b|
+|Class|c|
 |Int|i|
 |Unary|y|
 |Unsigned|u|
@@ -124,6 +125,16 @@ Mangled names of a class instance with a primitive type array class argument (ul
 Here, class 'S' is a zero-size quark, type `Uq_10101S`. The `12` following the class name `S` means there are two class parameters, the first one is an array of 10, 32-bit Ints (type, `2102321i`), with single digit values 1,2,3,-4, and the remaining six all 4s; the second parameter is a 32-bit Int with a value of -3, encoded as `n13`. 
 
 As you can see Strings and primitive arrays can quickly expand the length of a template instance class name, and also its filename. Don't let the 256 byte Linux filename limit ruin your day; Use Strings and arrays in moderation. An array can have up to 16 items; and primitive types can have at most 32-bits; String arrays are not supported.
+
+With the introduction of **constant classes** (ulam-4) came the possibility of template classes with other classes as class parameters. Mangled names of a class instance with another class as a class argument contain the lex encoded hex-value of the class constant. For example, the internal name for an instance of class 'S',`quark S(Bool bp, Q(bp) v)`, with `bp` value of `true`, and a _constant_ value of its second argument `v`, a class (`Q(Bool flag) { Bool b = flag; Int(4) i; }`) with `i` initialized to `7`, looks like:
+
+ `Uq_10101S1210111b1110151c2b8`
+
+At the end is the value of `v`, type `Q(true)`, for this instance of class 'S':
+
+`10151c2b8`
+
+Following the lex encoded scalar, bit size 5, and single-character code for a class ('c'), is the lex encoded 2-digit hex-value, `2b8` that represents `true` and `7` (`1011 1000` left-justified).
 
 
 An element, `Ue_`, scalar, bitsize 32, name 'Foo' with no class parameters, is named:
