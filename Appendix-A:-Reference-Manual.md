@@ -456,7 +456,27 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; as immediate **local variables** and **parameters** in a function definition; or, as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. Constructors may be used to initialize identifers of a class type only when they are used as local function variables. There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. 
+In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; as immediate **local variables** and **parameters** in a function definition; or, as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. 
+
+There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. Constructors may be used to initialize identifers of a class type only when they are used as local function variables. Class type identifiers used as data members, local function variables, or as named constants, may be initialized with a C-99 **struct** initialization style syntax (ulam-4):
+
+`<CLASS_INIT> := '{' + <DM_INIT_LIST> + '}'`
+
+
+`<DM_INIT_LIST> := <DM_LIST> | <DM_LIST> + ',' + <DM_INIT_LIST>`
+
+
+`<DM_INIT> := '.' + <IDENT> + '=' + ( <CONSTANT_EXPRESSION>`
+
+         ` | '{' + ( 0 | <CONSTANT_EXPR_LIST> ) + '}' | <CLASS_INIT>`
+
+          `| '{' + ( 0 | <CLASS_ARRAY_INIT_LIST> ) + '}' )`
+
+
+In the case of arrays, the last initialized value propagates when the array size exceeds the number of initialized entries provided:
+
+`<CLASS_ARRAY_INIT_LIST := <CLASS_INIT> | <CLASS_INIT> + ',' + <CLASS_ARRAY_INIT_LIST>`
+
 
 #### Type Specifiers
 In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
@@ -644,9 +664,16 @@ A **`typedef`** statement defines an identifier that names a type. It does not i
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 ##### Constant Statements
-**Named constants** are preceded by the keyword **`constant`**. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs.
+**Named constants** are preceded by the keyword **`constant`**. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs. A named constant may be a scalar or an array. Named constants may also be classes (ulam-4).
 
-`<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + <CONSTANT_EXPRESSION>`
+`<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + `
+
+         `( <CONSTANT_EXPRESSION> | '{' ( 0 | <CONSTANT_EXPR_LIST> ) '}'`
+
+         `| <CLASS_INIT> | '{' + ( 0 | <CLASS_ARRAY_INIT_LIST> ) + '}' )`
+
+Named constants require an initialization value at declaration. An empty initialization in the case of arrays or a class, reverts to the default value of the class, or zero in the case of primitive type arrays. When the array size exceeds the number of initialized entries provided, the last one propagates.
+
 
 ##### Model Parameter Statements
 **Model Parameters** are preceded by the keyword **`parameter`** and include a default constant value. Unlike a named constant, its value can be changed, though only through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. It occupies no space in the element class it belongs. Type must be a scalar primitive type, excluding Void (and Atom).
@@ -673,7 +700,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings. A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
+Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings, and Classes (ulam-4). A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
@@ -745,9 +772,9 @@ specifies the _return_ type, its name, and optional function parameters:
 
 `<FUNC_PARAMS> := <FUNC_PARAM> | <FUNC_PARAM> + ',' + <FUNC_PARAMS>`
 
-`<FUNC_PARAM>  := <TYPE> + <VAR_DECL>`
+`<FUNC_PARAM>  := ( 0 | 'constant') + <TYPE> + <VAR_DECL>`
 
-A function may return an atom, element, quark or union, transient, or a primitive type (including Void); a reference (ulam-3); not a function. 
+A function may return an atom, element, quark or union, transient, or a primitive type (including Void); a reference (ulam-3); not a function. A `constant` modifier preceding a function parameter announces that its value will not be modified by the function (ulam-4).
 
 Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
@@ -770,6 +797,8 @@ If an identifier is explicitly declared at the head of a block, including the bl
 **File scope** constants and typedefs, declared outside of a class, with the keyword `local`, are available to all the classes defined in the same ulam file, and may be redeclared in an inner scope. A local def may be explicitly specified with `local.` before its name.
 
 Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
+
+Class parameters of elements and quarks and transients may be used by their other parameters, including ancestors, in any order. 
 
 ##### Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
