@@ -81,7 +81,7 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 `<BOOLEAN> := 'true' | 'false'`
 
 #### Strings
-In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents a two part index into a class-specific user string pool. Each class' table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine the class that defines the string, and its position in that user string pool. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously in (ulam-3), the class that defines the string. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 `<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
 
@@ -463,7 +463,7 @@ There are no external declarations of element, quarks, unions, transients, or fu
 `<CLASS_INIT> := '{' + <DM_INIT_LIST> + '}'`
 
 
-`<DM_INIT_LIST> := <DM_LIST> | <DM_LIST> + ',' + <DM_INIT_LIST>`
+`<DM_INIT_LIST> := 0 | <DM_INIT> | <DM_INIT> + ',' + <DM_INIT_LIST>`
 
 
 `<DM_INIT> := '.' + <IDENT> + '=' + ( <CONSTANT_EXPRESSION>`
@@ -476,6 +476,8 @@ There are no external declarations of element, quarks, unions, transients, or fu
 In the case of arrays, the last initialized value propagates when the array size exceeds the number of initialized entries provided:
 
 `<CLASS_ARRAY_INIT_LIST := <CLASS_INIT> | <CLASS_INIT> + ',' + <CLASS_ARRAY_INIT_LIST>`
+
+An empty list, `{}`, initializes a primitive array to all zeros; a class to its default value. 
 
 
 #### Type Specifiers
@@ -700,7 +702,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings, and Classes (ulam-4). A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
+Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings, and constant Classes (ulam-4). A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
