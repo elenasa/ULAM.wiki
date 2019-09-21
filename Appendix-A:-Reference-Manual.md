@@ -55,7 +55,7 @@ Comments do not nest. Only _structured comments_ are tokenized, the others are d
 
 #### Identifiers
 An _identifier_ is a sequence of letters and digits where the first character must be a letter.
-Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Special function identifiers may end with operator characters (ulam-3). Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported in ulam-3.
+Underscores are treated as a letter after the first character. Upper and lower case letters are different. This difference is extended in _ulam_, such that, identifiers that begin with an upper case letter indicate a type, and lower case letters are names of variables, named constants, model parameters, methods, and class instances. Special function identifiers may end with operator characters (ulam-3). Constant [[Strings|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#strings]] are supported since ulam-3.
 
 #### Constant Numbers
 _ulam_ supports a subset of the C constants: integer, unsigned, and boolean.  Their size is the smallest number of bits needed to represent them.
@@ -81,7 +81,7 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 `<BOOLEAN> := 'true' | 'false'`
 
 #### Strings
-In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously in (ulam-3), the class that defines the string. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously (in ulam-3), the class that defines the string. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 `<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
 
@@ -276,12 +276,15 @@ In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UN
 Unlike regular functions, _Class Constructors_ are called by local function variable declarations during [[initialization|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#initialization]] where the variable name is substituted for the function designator (_i.e. Self_), followed by a non-empty list of arguments within parentheses. Class constructors may also be called inline following an [[instanceof|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]] operator.
 
 ##### Member Select Expression
-A postfix expression followed by a **`.`** (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or its ancestor. The value is the named member of the element, quark or transient, and its type is the type of the member.
+A postfix expression followed by a **`.`** (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or one of its ancestors. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
-`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> )`
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
+
+`<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR_INSTANCE> | <QUARK_ANCESTOR_INSTANCE> |
+                            <TRANSIENT_ANCESTOR_INSTANCE> ) + '.' + <IDENT_EXPRESSION>`  (ulam-5)
 
 
-To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3).
+To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
 
 The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
@@ -717,35 +720,73 @@ Each instance of a _template_ class with unique (constant expression) values for
 Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 #### Class Definitions
-In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2).
+In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are `shared`, thus avoiding the diamond inheritance problem. Only one class is the 'super' class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/member-select-expression]]).
 
-An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from a single quark instance; ancestor sizes contribute to the overall size of the element.
+An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the element.
 
-`<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | ':' + <QUARK_UNION_INSTANCE> ) + <CLASS_BLOCK>`
+`<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | <ELEMENT_SUPERCLASS> ) 
+                  + ( 0 | <ELEMENT_BASECLASSES> ) + <CLASS_BLOCK>`
+
+`<ELEMENT_SUPERCLASS> := ':' + <ELEMENT_ANCESTOR_INSTANCE>`
+
+`<ELEMENT_BASECLASSES> := <ELEMENT_BASECLASS> | ( <ELEMENT_BASECLASS> + <ELEMENT_BASECLASSES> )`
+
+`<ELEMENT_BASECLASS> := ( 0 | '+' + <ELEMENT_ANCESTOR_INSTANCE> )`
+
+`<ELEMENT_ANCESTOR_INSTANCE> := <QUARK_INSTANCE>`
 
 `<ELEMENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
 
 `<ELEMENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
 
-A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may inherit from a single quark instance; ancestor sizes contribute to the overall size of the quark.
-
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings.
-
-`<QUARK_OR_UNION_DEF> := ('quark' | 'union') + <QUARK_OR_UNION_IDENT> + 
-                        ( 0 | ':' + <QUARK_OR_UNION_INSTANCE> ) + <CLASS_BLOCK>`
-
-`<QUARK_OR_UNION_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' )`
-
-`<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' )`
 
 
-A **`transient`**  is a temporary local class object consisting of a sequence of named members of various types, including other transients (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may inherit from a single transient or quark instance; ancestor sizes contribute to the overall size of the transient.
+A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the quark.
 
-`<TRANSIENT_DEF> := 'transient' + <TRANSIENT_IDENT> + ( 0 | ':' + ( <TRANSIENT_INSTANCE> | <QUARK_UNION_INSTANCE>) ) + <CLASS_BLOCK>`
+`<QUARK_DEF> := 'quark' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_SUPERCLASS> ) +
+            ( 0 | <QUARK_BASECLASSES> ) + <CLASS_BLOCK>`
 
-`<TRANSIENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
+`<QUARK_SUPERCLASS> := ':' + <QUARK_ANCESTOR_INSTANCE>`
 
-`<TRANSIENT_INSTANCE> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_ARGS>) + ')' ) `
+`<QUARK_BASECLASSES> := <QUARK_BASECLASS> | ( <QUARK_BASECLASS> + <QUARK_BASECLASSES> )`
+
+`<QUARK_BASECLASS> := ( 0 | '+' + <QUARK_ANCESTOR_INSTANCE> )`
+
+`<QUARK_ANCESTOR_INSTANCE> := <QUARK_INSTANCE>`
+
+`<QUARK_INSTANCE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
+
+`<QUARK_OR_UNION_INSTANCE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
+
+`<QUARK_OR_UNION_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS> + ')' )`
+
+
+
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings. Furthermore, a union may not inherit nor be inherited from.
+
+`<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + <CLASS_BLOCK>`
+
+`<QUARK_OR_UNION_DEF> := <QUARK_DEF> | <UNION_DEF>`
+
+
+A **`transient`**  is a temporary local class object consisting of a sequence of named members of various types, including other transients (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may inherit from one, or more (ulam-5), transient or quark instances; ancestor sizes contribute to the overall size of the transient.
+
+`<TRANSIENT_DEF> := 'transient + <TRANSIENT_IDENT> + ( 0 | <TRANSIENT_SUPERCLASS> ) +
+                ( 0 | <TRANSIENT_BASECLASSES> ) + <CLASS_BLOCK>`
+
+`<TRANSIENT_SUPERCLASS> := ':' + <TRANSIENT_ANCESTOR_INSTANCE>`
+
+`<TRANSIENT_BASECLASSES> := <TRANSIENT_BASECLASS> |
+                ( <TRANSIENT_BASECLASS> + <TRANSIENT_BASECLASSES> )`
+
+`<TRANSIENT_BASECLASS> := ( 0 | '+' + <TRANSIENT_ANCESTOR_INSTANCE> )`
+
+`<TRANSIENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS> + ')' )`
+
+`<TRANSIENT_INSTANCE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
+
+`<TRANSIENT_ANCESTOR_INSTANCE> := ( <TRANSIENT_INSTANCE> | <QUARK_INSTANCE> )`
+
 
 
 #### Function Definitions
