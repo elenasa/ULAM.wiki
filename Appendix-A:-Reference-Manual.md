@@ -280,8 +280,11 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
+
+To reference a specific baseclass member, the ancestor instance follows the first operand, deliniated by a dot, and preceeds the member. No more than one explicit ancestor instance is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or a variable must precede the ancestor instance. (ulam-5)
+
 `<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR_INSTANCE> | <QUARK_ANCESTOR_INSTANCE> |
-                            <TRANSIENT_ANCESTOR_INSTANCE> ) + '.' + <IDENT_EXPRESSION>`  (ulam-5)
+                            <TRANSIENT_ANCESTOR_INSTANCE> ) + '.' + <IDENT_EXPRESSION>` 
 
 
 To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
@@ -720,7 +723,7 @@ Each instance of a _template_ class with unique (constant expression) values for
 Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
 
 #### Class Definitions
-In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are `shared`, thus avoiding the diamond inheritance problem. Only one class is the 'super' class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/member-select-expression]]).
+In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are `shared`, thus avoiding the diamond inheritance problem. Only one class is the 'super' class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#member-select-expression]]).
 
 An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the element.
 
