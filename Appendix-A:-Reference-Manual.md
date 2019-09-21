@@ -281,7 +281,7 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
-To reference a specific baseclass member, the ancestor instance follows the first operand, deliniated by a dot, and preceeds the member. No more than one explicit ancestor instance is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or a variable must precede the ancestor instance. (ulam-5)
+As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor instance follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or a variable must precede the ancestor instance.
 
 `<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR_INSTANCE> | <QUARK_ANCESTOR_INSTANCE> |
                             <TRANSIENT_ANCESTOR_INSTANCE> ) + '.' + <IDENT_EXPRESSION>` 
