@@ -4,7 +4,7 @@
 tbd, 2019
 
 * Multiple inheritance
-* Shared baseclasses
+* Shared base classes
 
 ***
 
@@ -15,6 +15,8 @@ tbd, 2019
 * Named `constant` classes
 * `constant` function parameter: won't be changed
 * Global String pool
+* Compile-time assignment of Class Registry IDs
+* Compile-time assignment of MFM Element Types
 
 ***
 
