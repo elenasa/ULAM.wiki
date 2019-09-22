@@ -263,7 +263,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword **`self`** is of type **`Self&`**.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword **`self`** is of type **`Self&`**; may not be shadowed, and has scope within a function definition.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation `(, ...)`. In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is _native_. 
 
@@ -281,7 +281,7 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
-As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor instance follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or a variable must precede the ancestor instance.
+As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor instance follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor instance.
 
 `<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR_INSTANCE> | <QUARK_ANCESTOR_INSTANCE> |
                             <TRANSIENT_ANCESTOR_INSTANCE> ) + '.' + <IDENT_EXPRESSION>` 
@@ -438,7 +438,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **`as`** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The `self` keyword is a valid lefthand side identifier; `Self` is a valid righthand type.
+In _ulam_, the **`as`** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The `self` keyword is a valid lefthand side identifier (keyword `super` keyword is also adjusted for the scope of the as-block (ulam-5)); `Self` is a valid righthand type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
