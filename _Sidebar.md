@@ -8,4 +8,4 @@
     B.  [[Grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]  
     C.  [[Mangled-Names|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]  
     D.  [[Leximited-Format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]  
-    E.  [[Ulam-Releases|https://github.com/elenasa/ULAM/wiki/Appendix-E:-Ulam-Releases]]
+    E.  [[Ulam-Release-Notes|https://github.com/elenasa/ULAM/wiki/Appendix-E:-Ulam-Releases]]
