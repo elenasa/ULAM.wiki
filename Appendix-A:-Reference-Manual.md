@@ -15,7 +15,7 @@ A program consists principally of one or more files with the `.ulam` suffix, alt
 
 `<PROGRAM_DEF> := <QUARK_OR_UNION_DEF> | <ELEMENT_DEF> | <TRANSIENT_DEF>`
 
-`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'` (ulam-3)
+`<LOCAL_DEF> := 'local' + ( <TYPE_DEF> | <CONST_DEF> ) + ';'`
 
 It is translated in several phases. The low-level lexical transformation reduces the program to a sequence of 
 tokens, and carries out _ulam_ pre-parsing directives. Using the tokens, the parser implements the syntax
@@ -720,7 +720,7 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`.  The space of the ancestor is included at the beginning of the subclass' allotted space. Inherited functions may be overridden by a subclass; data members cannot be shadowed by a subclass.
+Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`. Optional sibling baseclasses are preceded by `+` in ulam-5, where the declaration order determines the order members are found. By default, searches are depth-first, each complete baseclass hierarchy in turn; the exception for virtual function overrides are found in breadth-first order across the declared baseclasses, followed by their ancestors. Prior to ulam-5, the space of the ancestor was included at the beginning of the subclass' allotted space; with multiple baseclasses, a subclass' data members come before its ancestors', followed by each ancestor in order of declaration (breadth-first); shared bases of direct ancestors follow. The relative position of a baseclass is found by table look-up, sometimes (e.g., virtual functions, class references) at runtime. Inherited functions may be overridden by a subclass, or related baseclasses (ulam-5); data members cannot be shadowed by a subclass, but may be shadowed across sibling baseclasses (ulam-5).
 
 #### Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are `shared`, thus avoiding the diamond inheritance problem. Only one class is the 'super' class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#member-select-expression]]).
