@@ -1,1 +1,55 @@
-# Change Summary
+## Change Summary
+
+#### _ulam_, v 5 
+tbd, 2019
+
+* Multiple inheritance
+* Shared baseclasses
+
+***
+
+#### _ulam_, v 4 
+11/28/2018
+
+* C-99 struct initialization for classes
+* Named `constant` classes
+* `constant` function parameter: won't be changed
+* Global String pool
+
+***
+
+#### _ulam_, v 3 
+11/28/2017
+
+* Strings: constant, 32-bit
+* Functions: may return a reference (`&`)
+* Class Constructors: `Self(T,)`
+* Custom Arrays: `aref` returns a reference (`aset` deprecated)
+* Overloaded operators
+* `local` filescope constants and typedefs
+* `lengthof` operator: number of items in array, characters in a String
+* Ternary operator (`?:`)
+* `@Override` insures implementation of a virtual function (like Java)
+* Switch-like statement: `which`
+* Double-quoted filename to `load` non-ulam files
+
+***
+
+#### _ulam_, v 2 
+7/31/2016
+
+* Single inheritance
+* `UrSelf`, the primal base class
+* Virtual functions
+* `Self`/`Super` keywords
+* Elements: atom-based, atom-size
+* Transients: 8Kb max size
+* Array, initialization
+
+
+***
+
+#### _ulam_, v 1 
+8/5/2015
+
+* Initial Release: Elements, Quarks, and Unions
