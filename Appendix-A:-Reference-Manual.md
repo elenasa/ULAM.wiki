@@ -159,7 +159,7 @@ The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual me
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
 
-A **named constant**, a declared object with a primitive type and value preceded by the `constant` keyword, announces its value will not be changed and occupies no space in the element, quark or transient, it belongs.
+A **named constant**, a declared object with a primitive, or class (ulam-4), type and value preceded by the `constant` keyword, announces its value will not be changed and occupies no space in the element, quark, or transient, it belongs.
 
 A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the 'static' keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
