@@ -6,6 +6,8 @@ identifying differences to help avoid surprises for the experienced C/C++ progra
 While _ulam_ is a powerful language for its intended purpose, it is not self-hosting.  The _ulam_ 
 compiler is written in C++, and its output is heavily templated C++.
 
+The initial release of _ulam_ was announced at [[ECAL2015|https://www.cs.york.ac.uk/nature/ecal2015/paper-126.html]] in York, England. A [[summary of changes|https://github.com/elenasa/ULAM/wiki/Appendix-E:-Ulam-Release-Notes]] for subsequent releases shows our progress. This manual reflects the latest _ulam_, version 5. 
+
 ### Lexical Conventions
 A program consists principally of one or more files with the `.ulam` suffix, although other suffixes (such as '.inc' for explicitly [loaded](#preprocessing) files) do occasionally appear. 
 
