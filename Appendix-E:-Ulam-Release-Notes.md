@@ -43,7 +43,7 @@ tbd, 2019
 * Single inheritance
 * `UrSelf`, the primal base class
 * Virtual functions
-* `Self`/`Super` keywords
+* `Self`,`self`,`Super`,`super` keywords
 * Elements: atom-based, atom-size
 * Transients: 8Kb max size
 * Array, initialization
