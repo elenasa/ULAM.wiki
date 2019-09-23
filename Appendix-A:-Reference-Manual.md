@@ -94,7 +94,7 @@ In _ulam_, a limited form of compile-time constant character strings is supporte
 ### Meaning of Identifiers
 Identifiers, or names, refer to a variety of things: functions or methods, classes (elements), structures or unions (quarks), temporary structures (transients); members of elements, quarks, transients; parameters of functions, and template elements, quarks and transients; typedef _alias_ names, named constants, model parameters, function call arguments, and objects. An object is also called a _variable_. 
 
-A name also has _scope_, the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
+A name also has [[scope|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#scope-and-linkage]], the region of the program in which it is known, and whether or not the same name in another region refers to the same object or function.
 
 #### Storage
 For indefinite scalability, the only persistent data memory is a spatial grid of **Atom** storage; there is no dedicated heap nor random-access main memory.  There is an implicit stack for function calls during a single event, and an **EventWindow** [[library|https://github.com/elenasa/ULAM/wiki/Ulam-Standard-Library]] provides read/write access to the local grid neighborhood, comprising 41 total Atoms within Manhattan distance 4 of the center. The underlying MFM tile structure is not directly accessible from _ulam_.
@@ -192,6 +192,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Any type to Void (size 0);
 * Element to Atom;
 * Subclass to its superclass;
+* Subclass to any of its baseclasses (ulam-5);
 * A reference (&) and its referenced type.
 
 The rules for arithmetic, logical, comparison, shift, bitwise and unary operations in _ulam_ are as follows: 
@@ -459,7 +460,7 @@ When the left operand is a Class, an _operator=_ [[overload|https://github.com/e
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 #### Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported. Constant classes are also supported (ulam-4).
 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
@@ -722,10 +723,10 @@ Each instance of a _template_ class with unique (constant expression) values for
 
 `<CLASS_ARG> := <CONSTANT_EXPRESSION>`
 
-Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`. Optional sibling baseclasses are preceded by `+` in ulam-5, where the declaration order determines the order members are found. Inherited functions may be overridden by a subclass, or related baseclasses (ulam-5); data members cannot be shadowed by a subclass, but may be shadowed across sibling baseclasses (ulam-5). By default, member searches are depth-first, each complete baseclass hierarchy, in turn; the exception, virtual function overrides are found in breadth-first order across the declared baseclasses, followed by their ancestors. Prior to ulam-5, the space of the ancestor was included at the beginning of the subclass' allotted space; with multiple baseclasses, a subclass' data members come first, followed by each _direct_ ancestor in order of declaration (breadth-first); and lastly, by the shared bases of the direct ancestors. The relative position of a baseclass in a subclass, though known at compile-time, is sometimes necessarily queried at runtime (_e.g.,_ virtual functions, class references), using its Registry Number assigned at compile-time (ulam-4). For an at-a-glance reference, a class' components are listed with start position, bitsize, name, and type at the close of its generated header (.h) file. 
+Furthermore, element and quarks optionally may be defined as a _subclass_ of a quark instance; transients as a _subclass_ of a transient or quark instance (ulam-2). The super class is preceded by `:`. Optional sibling baseclasses are preceded by `+` in ulam-5, where the declaration order determines the order members are found. Inherited functions may be overridden by a subclass, or related baseclasses (ulam-5); data members cannot be shadowed by a subclass, but may be shadowed across sibling baseclasses (ulam-5). By default, member searches are depth-first, each complete baseclass hierarchy, in turn; the exception, virtual function overrides are found in breadth-first order across the declared baseclasses, followed by their ancestors. Prior to ulam-5, the space of the ancestor was included at the beginning of the subclass' allotted space; with multiple baseclasses, a subclass' data members come first, followed by each _direct_ ancestor in order of declaration (breadth-first); and lastly, by the shared bases of the direct ancestors. The relative position of a baseclass in a subclass, though known at compile-time, is sometimes necessarily queried at runtime (_e.g.,_ virtual functions, class references), using its Registry Number assigned at compile-time (ulam-4). For an at-a-glance reference, a class' components are charted with start position, bitsize, name, and type at the close of its generated header (.h) file. 
 
 #### Class Definitions
-In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are `shared`, thus avoiding the diamond inheritance problem. Only one class is the 'super' class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#member-select-expression]]).
+In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified ancestor inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are _shared_, thus avoiding the diamond inheritance problem. Only one class is the _super_ class; the other bases may be referred to specifically by ancestor instance (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#member-select-expression]]).
 
 An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the element.
 
