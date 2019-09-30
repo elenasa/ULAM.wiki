@@ -133,10 +133,10 @@ Derived types are constructed from the basic types as follows:
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type.
-  - **self**, type Self&; refers to the _effective-self_ within virtual functions;
+  - **self**, type Self&; refers to the _effective-self_ within virtual functions, and the override class' position within the effective-self;
   - **Self**, a quark, element, or transient's type (ulam-2);
-  - **super**, type Super&; refers to the _effective-self_ within virtual functions;
-  - **Super**, a quark, element, or transient's ancestor type (ulam-2).
+  - **super**, type Super&; refers to the _effective-self_ within virtual functions, and the superclass' position within the effective-self;
+  - **Super**, a quark, element, or transient's super ancestor type (ulam-2).
 
 #### Reserved Method Names
 The following methods for _elements_ (E) and/or  _quarks_ and _unions_ (Q) and/or _transients_ (T) indicate special functionality in _ulam_ :
@@ -266,7 +266,7 @@ A function call is a postfix expression: a function designator/name followed by 
 
 The term _argument_ is used for an expression passed by a function call; the term _parameter_ is used for an input object received by a function definition, or as described in a function declaration.
 
-Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword **`self`** is of type **`Self&`**; may not be shadowed, and has scope within a function definition.
+Argument passing in _ulam_ is by value, unless a reference (&) is designated. A function may change the values of its parameter objects, but these changes do not affect the values of non-reference arguments. The first two "hidden" arguments are passed as reference: the _ulam_ _context_, and the _self_ object. The special keyword **`self`** is of type **`Self&`**; may not be shadowed, and has scope within a function definition. The 'as' [[conditional expression|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-Reference-Manual/#conditional-expression]] is the exception: _self_ is a valid lefthand side identifier that modifies the position of the _self_ object, not its _effective-self_, and has scope within the _as_-block. Use with caution.
 
 The number of arguments must be the same in type and number of the explicitly described parameters, unless the declaration's parameter list ends with the ellipsis notation `(, ...)`. In that case, the number of arguments must equal or exceed the number of parameters, and the function definition is _native_. 
 
