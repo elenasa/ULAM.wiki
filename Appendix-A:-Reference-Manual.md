@@ -38,7 +38,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bool|element|parameter|continue|ulam|is|instanceof| 
 |Int|quark|typedef|else|use|case|lengthof|
 |String|transient|local|for | |otherwise|maxof|
-|Unary|union| |_goto_| | |minof|
+|Unary|union| |_goto_|`__MACROS__`*| |minof|
 |Unsigned| | |if|native| |sizeof| 
 |Void| | |return|operator | ||
 |Self|self| |which|virtual| |true|
@@ -48,14 +48,14 @@ Note: Italicized table entry: _goto_ is for internal use only. 'Type' table head
 
 ##### Macro Keywords
 
-Like the C++ macros, _ulam-5_ provides the following out-of-band keywords, useful for logs and debugging:
+Like C++ preprocessor macros, _ulam-5_ provides the following out-of-band keywords, useful for logs and debugging:
 
-* `__FILE__` : a constant String of the current ulam filename ;
-* `__FILEPATH__` : a constant String of the current ulam file path, including the filename ;
-* `__LINE__` : an Unsigned terminal constant of the current line number in the ulam file ;
-* `__FUNC__` : an constant String of the current ulam function name .
+* `__FILE__` :  a constant String of the current ulam filename ;
+* `__FILEPATH__` :  a constant String of the current ulam file path, including the filename ;
+* `__LINE__` :  an Unsigned terminal constant of the current line number in the ulam file ;
+* `__FUNC__` :  an constant String of the current ulam function name .
 
-The Lexer converts the first three into ulam constants before parsing; `__FUNC__`, without full signature, is converted during parsing.
+The first three are _expanded_ into ulam constants before parsing by the Lexer; `__FUNC__`, without full signature, _known_ later, is converted by the Parser.
 
 
 #### Comments
