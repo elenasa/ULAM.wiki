@@ -46,6 +46,18 @@ The following identifiers are reserved for use as keywords and may not be used o
 
 Note: Italicized table entry: _goto_ is for internal use only. 'Type' table headers, here, refer to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
+##### Macro Keywords
+
+Like the C++ macros, _ulam-5_ provides the following out-of-band keywords, useful for logs and debugging:
+
+* `__FILE__` : a constant String of the current ulam filename ;
+* `__FILEPATH__` : a constant String of the current ulam file path, including the filename ;
+* `__LINE__` : an Unsigned terminal constant of the current line number in the ulam file ;
+* `__FUNC__` : an constant String of the current ulam function name .
+
+The Lexer converts the first three into ulam constants before parsing; `__FUNC__`, without full signature, is converted during parsing.
+
+
 #### Comments
 Three types of comments are supported: 
 
