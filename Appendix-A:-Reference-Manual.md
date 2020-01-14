@@ -296,15 +296,15 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
-As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor instance. A special syntax to reference a specific baseclass virtual function table by `classid` (its unique registration number) within square brackets, and following a common baseclass (type, instance or reference) (ulam-5). 
+As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor instance. The expression within square brackets is a special syntax to reference a specific baseclass virtual function table by its unique `classid`; it follows a common baseclass (type, instance or reference) (ulam-5). 
 
-`<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR_TYPE> | <QUARK_ANCESTOR_TYPE> |
-                               <TRANSIENT_ANCESTOR_TYPE> ) + ( 0 |
+`<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR> | <QUARK_ANCESTOR> |
+                               <TRANSIENT_ANCESTOR> ) + ( 0 |
                                '[' + <EXPRESSION> + ']' ) + '.' + <IDENT_EXPRESSION>`
 
 To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
 
-The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof) are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof), as well as atomof and classid, are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -749,13 +749,13 @@ An **`element`** is an object consisting of a sequence of named members of vario
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | <ELEMENT_SUPERCLASS> ) 
                   + ( 0 | <ELEMENT_BASECLASSES> ) + <CLASS_BLOCK>`
 
-`<ELEMENT_SUPERCLASS> := ':' + <ELEMENT_ANCESTOR_TYPE>`
+`<ELEMENT_SUPERCLASS> := ':' + <ELEMENT_ANCESTOR>`
 
 `<ELEMENT_BASECLASSES> := <ELEMENT_BASECLASS> | ( <ELEMENT_BASECLASS> + <ELEMENT_BASECLASSES> )`
 
-`<ELEMENT_BASECLASS> := ( 0 | '+' + <ELEMENT_ANCESTOR_TYPE> )`
+`<ELEMENT_BASECLASS> := ( 0 | '+' + <ELEMENT_ANCESTOR> )`
 
-`<ELEMENT_ANCESTOR_TYPE> := <QUARK_TYPE>`
+`<ELEMENT_ANCESTOR> := <QUARK_TYPE>`
 
 `<ELEMENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
 
@@ -768,13 +768,13 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 `<QUARK_DEF> := 'quark' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_SUPERCLASS> ) +
             ( 0 | <QUARK_BASECLASSES> ) + <CLASS_BLOCK>`
 
-`<QUARK_SUPERCLASS> := ':' + <QUARK_ANCESTOR_TYPE>`
+`<QUARK_SUPERCLASS> := ':' + <QUARK_ANCESTOR>`
 
 `<QUARK_BASECLASSES> := <QUARK_BASECLASS> | ( <QUARK_BASECLASS> + <QUARK_BASECLASSES> )`
 
-`<QUARK_BASECLASS> := ( 0 | '+' + <QUARK_ANCESTOR_TYPE> )`
+`<QUARK_BASECLASS> := ( 0 | '+' + <QUARK_ANCESTOR> )`
 
-`<QUARK_ANCESTOR_TYPE> := <QUARK_TYPE>`
+`<QUARK_ANCESTOR> := <QUARK_TYPE>`
 
 `<QUARK_TYPE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
 
@@ -796,18 +796,18 @@ A **`transient`**  is a temporary local class object consisting of a sequence of
 `<TRANSIENT_DEF> := 'transient + <TRANSIENT_IDENT> + ( 0 | <TRANSIENT_SUPERCLASS> ) +
                 ( 0 | <TRANSIENT_BASECLASSES> ) + <CLASS_BLOCK>`
 
-`<TRANSIENT_SUPERCLASS> := ':' + <TRANSIENT_ANCESTOR_TYPE>`
+`<TRANSIENT_SUPERCLASS> := ':' + <TRANSIENT_ANCESTOR>`
 
 `<TRANSIENT_BASECLASSES> := <TRANSIENT_BASECLASS> |
                 ( <TRANSIENT_BASECLASS> + <TRANSIENT_BASECLASSES> )`
 
-`<TRANSIENT_BASECLASS> := ( 0 | '+' + <TRANSIENT_ANCESTOR_TYPE> )`
+`<TRANSIENT_BASECLASS> := ( 0 | '+' + <TRANSIENT_ANCESTOR> )`
 
 `<TRANSIENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS> + ')' )`
 
 `<TRANSIENT_TYPE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
 
-`<TRANSIENT_ANCESTOR_TYPE> := ( <TRANSIENT_TYPE> | <QUARK_TYPE> )`
+`<TRANSIENT_ANCESTOR> := ( <TRANSIENT_TYPE> | <QUARK_TYPE> )`
 
 
 
