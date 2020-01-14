@@ -293,7 +293,7 @@ Unlike regular functions, _Class Constructors_ are called by local function vari
 ##### Member Select Expression
 A postfix expression followed by a **`.`** (dot) followed by an identifier is a postfix expression. The first operand expression must reference an element, quark or transient, and the identifier must name a member of the element, quark, transient, or one of its ancestors. The value is the named member of the element, quark or transient, and its type is the type of the member.
 
-`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_OPERATOR> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
 As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor instance. The expression within square brackets is a special syntax to reference a specific baseclass virtual function table by its unique `classid`; it follows a common baseclass (type, instance or reference) (ulam-5). 
@@ -304,7 +304,7 @@ As of ulam-5, multiple inheritance is supported (see [[Class Definition | https:
 
 To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
 
-The **Of** constant postfix operators (minof, maxof, sizeof, lengthof, instanceof), as well as atomof and classid, are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** postfix operators (minof, maxof, sizeof, lengthof, instanceof, atomof, classid), are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -358,15 +358,16 @@ _ulam_ has a class relational operator: **`is`**. Type is Bool.
 The **`is`** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is _true_ when it is. The `is` operator works in conjunction with the conditional expression `as`, as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#conditional-expression]].
 
 #### *-Of Operators
-Five of the seven **of** operators, applied to objects or types, yield constant values of varying types:
+Four of the seven **of** operators, applied to objects or types, yield constant values of varying types:
 
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'instanceof' `
+`<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof' | 'classid'
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof'
 
-The seventh, **`classid`**, yields the unique registration number of a class object, reference or type. Unlike the other Of-operators, besides not ending in 'of', it is not a constant.  Using a special syntax, it is a way to specify the virtual function table of a baseclass when calling a virtual function (see ClassUtils). (ulam-5)
+The seventh, **`classid`**, yields the unique registration number of a class object, reference or type. Unlike the OF_CONSTANT operators, besides not ending in 'of', it is not a constant.  Using a special syntax, it is a way to specify the virtual function table of a baseclass when calling a virtual function (see ClassUtils). (ulam-5)
 
 The sixth, **`atomof`**, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
 
-The **`instanceof`** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. When constructor arguments are appended to 'instanceof' with a non-reference operand, the default class is modified by the matching constructor; the result is no longer a _known_ constant (ulam-3).
+The **`instanceof`** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. To initialize a constant class with default values use the expression `= {};` instead.
 
 `<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
 
@@ -380,9 +381,9 @@ The **`minof`** operator yields the least possible value of the type of its oper
 
 The _of-operators_ appear in two grammatical expressions, one beginning with a type and the other with a named object:
 
-`<OF_EXPRESSION> := <TYPE> + '.' + ( <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
+`<OF_EXPRESSION> := <TYPE> + '.' + ( <OF_OPERATOR> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
 
-`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_CONSTANT> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
+`<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_OPERATOR> | <INSTANCEOF_CONSTRUCTOR_CALL> ) `
  
 
 #### Binary Operators
