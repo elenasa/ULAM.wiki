@@ -56,7 +56,8 @@ Like C++ preprocessor macros, _ulam-5_ provides the following out-of-band keywor
 * `__FUNC__` :  a constant String of the current ulam function name ;
 * `__CLASS__` :  a constant String of the name of the current ulam class: `Q` ;
 * `__CLASSSIGNATURE__` :  a constant String, signature of the current ulam class: `Q(Int(32) b,Unsigned(4) s)` ;
-* `__CLASSPRETTY__` :  a constant String, full signature (with arg values) of the current ulam class: `Q(Int(32) b=4,Unsigned(4) s=2u)' ;
+* `__CLASSPRETTY__` :  a constant String, full signature (with arg values) of the current ulam class: 
+`Q(Int(32) b=4,Unsigned(4) s=2u)' ;
 * `__CLASSSIMPLE__` :  a constant String, simple name of the current ulam class: `Q(4,2u)` ;
 * `__CLASSMANGLED__` :  a constant String, mangled name of the current ulam class: `Uq_10121Q12102321i1410141u12`.
 
