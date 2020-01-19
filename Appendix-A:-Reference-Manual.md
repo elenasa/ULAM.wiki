@@ -55,9 +55,10 @@ Like C++ preprocessor macros, _ulam-5_ provides the following out-of-band keywor
 * `__LINE__` :  an Unsigned terminal constant of the current line number in the ulam file ;
 * `__FUNC__` :  a constant String of the current ulam function name ;
 * `__CLASS__` :  a constant String of the name of the current ulam class: `Q` ;
-* `__CLASS_SIGNATURE__` :  a constant String, signature of the current ulam class: `Q(Int(32) b,Unsigned(4) s)` ;
+* `__CLASS_SIGNATURE__` :  a constant String, signature of the current ulam class:
+                          `Q(Int(32) b,Unsigned(4) s)` ;
 * `__CLASS_PRETTY__` :  a constant String, full signature (with arg values) of the current ulam class: 
-`Q(Int(32) b=4,Unsigned(4) s=2u)` ;
+                       `Q(Int(32) b=4,Unsigned(4) s=2u)` ;
 * `__CLASS_SIMPLE__` :  a constant String, simple name of the current ulam class: `Q(4,2u)` ;
 * `__CLASS_MANGLED__` :  a constant String, mangled name of the current ulam class: `Uq_10121Q12102321i1410141u12`.
 
