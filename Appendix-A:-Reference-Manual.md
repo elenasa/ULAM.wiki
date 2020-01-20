@@ -154,7 +154,7 @@ Derived types are constructed from the basic types as follows:
               quarks are the UNDEFINED MFM type.
   - **self**, type Self&; refers to the _effective-self_ within virtual functions, and the override class' position within the effective-self;
   - **Self**, a quark, element, or transient's type (ulam-2);
-  - **super**, type Super&; refers to the _effective-self_ within virtual functions, and the superclass' position within the effective-self; `UrSelf` by default, it is a _direct_ baseclass;
+  - **super**, type Super&; refers to the _effective-self_ within virtual functions, and the superclass' position within the effective-self; a _direct_ baseclass; `UrSelf` by default; 
   - **Super**, a quark, element, or transient's super ancestor type (ulam-2).
 
 #### Reserved Method Names
