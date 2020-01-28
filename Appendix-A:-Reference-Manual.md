@@ -303,7 +303,7 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_OPERATOR> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
-As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor type. The expression within square brackets is a special syntax to reference a specific baseclass virtual function table by its unique `classId`; it follows a common baseclass (type, instance or reference) (ulam-5). 
+As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor type. The expression within square brackets is a special syntax to request a specific baseclass virtual function table by its unique `classId`; it follows a common baseclass type (ulam-5). 
 
 `<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR> | <QUARK_ANCESTOR> |
                                <TRANSIENT_ANCESTOR> ) + ( 0 |
