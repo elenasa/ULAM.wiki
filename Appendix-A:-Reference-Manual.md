@@ -303,7 +303,7 @@ A postfix expression followed by a **`.`** (dot) followed by an identifier is a 
 `<MEMBER_SELECT_EXPRESSION> := <IDENT_EXPRESSION> + '.' + ( <IDENT_EXPRESSION> | <OF_OPERATOR> | <INSTANCEOF_CONSTRUCTOR_CALL> | <MEMBERSELECT_BY_BASECLASS> )`
 
 
-As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor type. The expression within square brackets is a special syntax to request a specific baseclass virtual function table by its unique `classId`; it follows a common baseclass type (ulam-5). 
+As of ulam-5, multiple inheritance is supported (see [[Class Definition | https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#class-definitions]]).  To reference a specific baseclass member, its ancestor type follows the first operand, delineated by dots. No more than one explicit ancestor is expected, since all baseclasses share common ancestors. The keyword `super` is shorthand only for the superclass; otherwise `self` or an identifier must precede the ancestor type. The expression within square brackets is a special syntax to request, at runtime, a specific baseclass virtual function table by its unique `classId`; it follows a known common baseclass type (ulam-5). 
 
 `<MEMBERSELECT_BY_BASECLASS> := ( <ELEMENT_ANCESTOR> | <QUARK_ANCESTOR> |
                                <TRANSIENT_ANCESTOR> ) + ( 0 |
@@ -370,13 +370,13 @@ Five of the seven **of** operators, applied to objects or types, yield constant 
 `<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof'
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof'
 
-The seventh, **`atomof`**, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
+The **`atomof`** operator, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
 
 The **`instanceof`** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. To initialize a constant class with default values use the expression `= {};` instead.
 
 `<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
 
-The **`classidof`** operator (ulam-5) yields the unique Registry Number of a class object, reference or type. Using a special syntax, it is a way to specify the virtual function table of a baseclass when calling a virtual function (see ClassUtils). The result is an Unsigned constant.
+The **`classidof`** operator (ulam-5) yields the unique Registry Number, or _classId_, of a class object, reference or type. The result is an Unsigned constant.
 
 The **`lengthof`** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the `alengthof` method exists, it is automatically called. The result is an Unsigned constant.
 
