@@ -102,7 +102,7 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 `<BOOLEAN> := 'true' | 'false'`
 
 #### Strings
-In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously (in ulam-3), the class that defines the string. A specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously (in ulam-3), the class that defines the string. To insure an index accesses the start of a string entry, an indirect consecutive user-visible index is assigned (ulam-5). Furthermore, a specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 `<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
 
@@ -200,7 +200,9 @@ Many operators cause conversions. The effect is to bring operands into a common 
 
 **Safe Casts**:
 * To the same type that's at least as big; 
-* Any type to Bits that's at least as big;
+* Any non-class type to Bits that's at least as big;
+* Quark to Bits (and back), explicitly with exact bitsizes;
+* Long (<= 64bits) Transient to Bits (and back), explicitly with exact bitsizes;
 * Bool to Bool, any sizes;
 * 1-bit Unary or Unsigned to Bool;
 * Unsigned to Int when the Int is bigger;
@@ -355,7 +357,7 @@ The operand of the **`!`** operator is a boolean type, and the result is _true_ 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present.
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. A _quark_, or at most a "long" (64-bit) _transient_, may be explicitly cast to Bits when the bitsizes are identical (ulam-5). 
 
 #### Class Relational Operator
 _ulam_ has a class relational operator: **`is`**. Type is Bool.
