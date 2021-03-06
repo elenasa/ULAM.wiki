@@ -359,6 +359,8 @@ A unary expression preceded by the parenthesized name of a type causes an explic
 
 In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. A _quark_, or at most a "long" (64-bit) _transient_, may be explicitly cast to Bits when the bitsizes are identical (ulam-5). 
 
+A String may be cast to a Bool to ascertain its validity (ulam-5).
+
 #### Class Relational Operator
 _ulam_ has a class relational operator: **`is`**. Type is Bool.
  
@@ -514,7 +516,7 @@ An empty list, `{}`, initializes a primitive array to all zeros; a class to its 
 
 
 #### Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 20-bits. Arrays may be declared using square brackets as in 'C'.
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default bitsize. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared, such as
 named constant, model parameter, and local file scope. The **typedef** specifier is an _alias_ for a type.
@@ -794,7 +796,7 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 
 
 
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized data member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized.
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union may be a baseclass (ulam-5).
 
 `<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + <CLASS_BLOCK>`
 
