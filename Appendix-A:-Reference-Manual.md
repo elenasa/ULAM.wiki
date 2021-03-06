@@ -102,7 +102,7 @@ Boolean values, _true_ and _false_ initialize all bits to one and zero, respecti
 `<BOOLEAN> := 'true' | 'false'`
 
 #### Strings
-In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 32-bit value that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the size representable by a single byte (255). The index is used to determine its position in the user string pool; and previously (in ulam-3), the class that defines the string. To insure an index accesses the start of a string entry, an indirect consecutive user-visible index is assigned (ulam-5). Furthermore, a specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
+In _ulam_, a limited form of compile-time constant character strings is supported (ulam-3). The primitive type **String** is a 20-bit consecutive user-visible index, as of ulam-5, that represents an index into a string pool; in its first implementation (ulam-3) as a two part index into a class-specific user string pool. In its second implementation (ulam-4), there is one global user string pool for all the classes compiled into a single shared object (_.so_); in future work, a few SLOT-specific user string pools will allow for multiple shared objects without the runtime overhead of class-specific string pools. A table of user strings is an array of 8-bit unsigned chars (typedef ASCII in UrSelf). Each entry (starting at position 1) has the length of the user string followed by the NULL terminated string of ascii characters; index zero is reserved to mean _undefined_.  A user string may not exceed the length representable by a single byte (255). The string index is used to determine its position in the user string pool; and previously (in ulam-3), the class that defines the string. To insure an index accesses the start of a string entry, an indirect consecutive user-visible index is assigned (ulam-5). New to ulam-5, a user may validate a string index by casting it to a Bool. Furthermore, a specific character in a user string may be accessed with **square brackets**. The length of the string (not including the NULL terminator) is available with the `.lengthof` operator [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. Arrays of variable length Strings is supported.
 
 `<STRING_LITERAL> := <DOUBLE_QUOTE> + (<ESCAPED_BYTE> | <NOT_DOUBLE_QUOTE>)* + <DOUBLE_QUOTE>`
 
@@ -140,7 +140,7 @@ There are several fundamental, primitive types that can be declared in widths (_
 | `Bool(k)` | Boolean (majority of pop. count) | N| 1 |'b'|
 | `Bits(k)` | Uninterpreted bit values | N| 32 |'t'|
 | `Void` | Empty set of values | N| 0 |'v'|
-| `String` | User String index | N| 32 |'s'|
+| `String` | User String index | N| 20 |'s'|
 
 #### Derived Types
 Derived types are constructed from the basic types as follows:
@@ -514,7 +514,7 @@ An empty list, `{}`, initializes a primitive array to all zeros; a class to its 
 
 
 #### Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 32-bits. Arrays may be declared using square brackets as in 'C'.
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default 20-bits. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared, such as
 named constant, model parameter, and local file scope. The **typedef** specifier is an _alias_ for a type.
@@ -794,7 +794,7 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 
 
 
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, nor be Strings. Furthermore, a union may not inherit nor be inherited from.
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its size is that of the maximum sized data member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized.
 
 `<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + <CLASS_BLOCK>`
 
