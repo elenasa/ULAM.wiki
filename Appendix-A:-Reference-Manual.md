@@ -148,7 +148,7 @@ Derived types are constructed from the basic types as follows:
   - **function**, returning an object of a given type; a class member;
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
-  - **union**, a quark capable of containing any one of several objects of various types; 
+  - **union**, a quark capable of containing any one of several objects of various types from 1 to 32 bits; 
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type.
