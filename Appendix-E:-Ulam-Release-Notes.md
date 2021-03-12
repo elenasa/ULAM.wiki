@@ -3,10 +3,15 @@
 In addition to RESOLVED issues and _pesky bug fixes_, here are the major enhancements to the _ulam_ compiler since 2015, by version:
 
 #### _ulam_, v 5 
-tbd, 2019
+tbd, 2021
 
 * Multiple inheritance
 * Shared base classes
+* Union inheritance (like quarks)
+* Casting Bits and classes (<=long)
+* 20-bit consecutive user String indexes
+* Cast String to Bool to validate
+
 
 ***
 
