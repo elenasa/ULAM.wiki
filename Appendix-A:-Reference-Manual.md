@@ -384,7 +384,7 @@ The **`classidof`** operator (ulam-5) yields the unique Registry Number, or _cla
 
 The **`lengthof`** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the `alengthof` method exists, it is automatically called. The result is an Unsigned constant.
 
-The **`sizeof`** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or transient, the result is the number of bits in the object; size of a union is its maximum sized member. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
+The **`sizeof`** operator yields the number of bits required to store an object of the type of its operand. The operand is either an identifier, reference, or a type name. When _sizeof_ is applied to an array object, the result is the total number of bits in the array, that is, the number of array items times the size of one item. When applied to a quark or transient, the result is the number of bits in the object; size of a union is its maximum sized data member. Atoms and atom references are a constant size. An element is atom-based and returns the size of an atom (ulam-2). Like C++, this operator behaves like a non-virtual function in the case of reference operands, where the size returned is that of the referenced type. The result is an Unsigned constant.
 
 The **`maxof`** operator yields the greatest possible value of the type of its operand. The operand is either an identifier, or a type name. The operator may not be applied to an operand of a class, an array, or an unordered type. The result is the type of the operand.
 
@@ -756,7 +756,7 @@ Furthermore, element and quarks optionally may be defined as a _subclass_ of a q
 #### Class Definitions
 In _ulam_, there are four class types: elements, quarks, unions, and transients. Classes that do not have a specified superclass inherit from the zero-sized **UrSelf** quark (ulam-2). As of ulam-5, a class may inherit from multiple bases; and, all of them are _shared_, thus avoiding the diamond inheritance problem. _Direct_ bases are those that appear with the class definition preceded by `+`, including the superclass. Only one class is the _super_ class; the other bases may be referred to specifically by ancestor type, or baseclass and _classId_ when calling virtual functions (see [[Member Select Expression|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#member-select-expression]]).
 
-An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the element.
+An **`element`** is an object consisting of a sequence of named members of various types, including quarks and unions, excluding elements and transients. An element must fit into the storage allotted to an atom less any space reserved for type and error correction. An element may inherit from one, or more (ulam-5), quark or union instances; ancestor sizes contribute to the overall size of the element.
 
 `<ELEMENT_DEF> := 'element' + <ELEMENT_IDENT> + ( 0 | <ELEMENT_SUPERCLASS> ) 
                   + ( 0 | <ELEMENT_BASECLASSES> ) + <CLASS_BLOCK>`
@@ -767,7 +767,7 @@ An **`element`** is an object consisting of a sequence of named members of vario
 
 `<ELEMENT_BASECLASS> := ( 0 | '+' + <ELEMENT_ANCESTOR> )`
 
-`<ELEMENT_ANCESTOR> := <QUARK_TYPE>`
+`<ELEMENT_ANCESTOR> := <QUARK_OR_UNION_TYPE>`
 
 `<ELEMENT_IDENT> := <TYPE_IDENT> + ( 0 | '(' + <CLASS_PARAM_DECLS>) + ')' ) `
 
@@ -777,18 +777,16 @@ An **`element`** is an object consisting of a sequence of named members of vario
 
 A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the quark.
 
-`<QUARK_DEF> := 'quark' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_SUPERCLASS> ) +
-            ( 0 | <QUARK_BASECLASSES> ) + <CLASS_BLOCK>`
+`<QUARK_DEF> := 'quark' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_OR_UNION_SUPERCLASS> ) +
+            ( 0 | <QUARK_OR_UNION_BASECLASSES> ) + <CLASS_BLOCK>`
 
-`<QUARK_SUPERCLASS> := ':' + <QUARK_ANCESTOR>`
+`<QUARK_OR_UNION_SUPERCLASS> := ':' + <QUARK_OR_UNION_ANCESTOR>`
 
-`<QUARK_BASECLASSES> := <QUARK_BASECLASS> | ( <QUARK_BASECLASS> + <QUARK_BASECLASSES> )`
+`<QUARK_OR_UNION_BASECLASSES> := <QUARK_OR_UNION_BASECLASS> | ( <QUARK_OR_UNION_BASECLASS> + <QUARK_OR_UNION_BASECLASSES> )`
 
-`<QUARK_BASECLASS> := ( 0 | '+' + <QUARK_ANCESTOR> )`
+`<QUARK_OR_UNION_BASECLASS> := ( 0 | '+' + <QUARK_OR_UNION_ANCESTOR> )`
 
-`<QUARK_ANCESTOR> := <QUARK_TYPE>`
-
-`<QUARK_TYPE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
+`<QUARK_OR_UNION_ANCESTOR> := <QUARK_OR_UNION_TYPE>`
 
 `<QUARK_OR_UNION_TYPE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
 
@@ -796,14 +794,15 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 
 
 
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union may be a baseclass (ulam-5).
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member,excluding any ancestors, where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union, same as quarks, may be a baseclass and may inherit from other quarks or unions (ulam-5).
 
-`<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + <CLASS_BLOCK>`
+`<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_OR_UNION_SUPERCLASS> ) +
+            ( 0 | <QUARK_OR_UNION_BASECLASSES> ) + <CLASS_BLOCK>`
 
 `<QUARK_OR_UNION_DEF> := <QUARK_DEF> | <UNION_DEF>`
 
 
-A **`transient`**  is a temporary local class object consisting of a sequence of named members of various types, including other transients (not an instance of itself), as well as elements, quarks and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may inherit from one, or more (ulam-5), transient or quark instances; ancestor sizes contribute to the overall size of the transient.
+A **`transient`**  is a temporary local class object consisting of a sequence of named members of various types, including other transients (not an instance of itself), as well as elements, quarks, unions, and atoms, and may occupy no more than 8K (8192) bits (including arrays) and as little as zero (ulam-2). A transient may inherit from one, or more (ulam-5), transient, quark or union instances; ancestor sizes contribute to the overall size of the transient.
 
 `<TRANSIENT_DEF> := 'transient + <TRANSIENT_IDENT> + ( 0 | <TRANSIENT_SUPERCLASS> ) +
                 ( 0 | <TRANSIENT_BASECLASSES> ) + <CLASS_BLOCK>`
@@ -819,7 +818,7 @@ A **`transient`**  is a temporary local class object consisting of a sequence of
 
 `<TRANSIENT_TYPE> := <TYPE_IDENT_DESC> + ( 0 | '(' + <CLASS_ARGS> + ')' )`
 
-`<TRANSIENT_ANCESTOR> := ( <TRANSIENT_TYPE> | <QUARK_TYPE> )`
+`<TRANSIENT_ANCESTOR> := ( <TRANSIENT_TYPE> | <QUARK_OR_UNION_TYPE> )`
 
 
 
