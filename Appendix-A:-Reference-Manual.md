@@ -491,7 +491,7 @@ Expressions that evaluate to a constant are required in several contexts: array 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
 
-In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; as immediate **local variables** and **parameters** in a function definition; or, as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may only be used as local function variables, and must be initialized. 
+In _ulam_, identifiers are declared as: **data members** and **template parameters** of element, quark, unions, or transients as part of their definition; as immediate **local variables** and **parameters** in a function definition; or, as **local defs** constants shared by the classes in an ulam file. Declarations specify the type given to an identifier. Initialization as part of a declaration may occur with class parameters, data members and local function variables (not function parameters), and must occur with model parameters and named constants. These required and optional initializations, excluding local function variables, must be constant expressions. References (&) may be used as local function variables, and must be initialized. References may be used as function parameters, and as function return values that do not reference local function variables.
 
 There are no external declarations of element, quarks, unions, transients, or functions in _ulam_, and their definitions immediately follow their declarations. Constructors may be used to initialize identifers of a class type only when they are used as local function variables. Class type identifiers used as data members, local function variables, or as named constants, may be initialized with a C-99 **struct** initialization style syntax (ulam-4):
 
@@ -794,7 +794,7 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 
 
 
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member,excluding any ancestors, where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union, same as quarks, may be a baseclass and may inherit from other quarks or unions (ulam-5).
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member,excluding any ancestors, where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union, same as quarks, may be a baseclass and may inherit from other quarks or unions (ulam-5). Unions could be useful to "cast" between arrays of the same total bitsize but different ulam types (scalar type and arraysize). 
 
 `<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_OR_UNION_SUPERCLASS> ) +
             ( 0 | <QUARK_OR_UNION_BASECLASSES> ) + <CLASS_BLOCK>`
@@ -874,7 +874,7 @@ If an identifier is explicitly declared at the head of a block, including the bl
 
 Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
 
-Class parameters of elements and quarks and transients may be used by their other parameters, including ancestors, in any order. 
+Class parameters of elements and quarks and transients may be used by their other parameters, including ancestors, in any order. Filescope and member constants and typedefs may be used by class parameters in their types and default values.
 
 ##### Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
