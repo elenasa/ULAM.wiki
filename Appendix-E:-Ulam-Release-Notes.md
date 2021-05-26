@@ -9,8 +9,9 @@ tbd, 2021
 * Shared base classes
 * Union inheritance (like quarks)
 * Casting Bits and classes (<=long)
-* 20-bit consecutive user String indexes
+* 20-bit consecutive user String indexes (String.sizeof)
 * Cast String to Bool to validate
+* Member constants and typedefs in Class Parameter types and default values
 
 
 ***
