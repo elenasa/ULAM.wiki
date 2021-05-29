@@ -130,7 +130,7 @@ Packed storage designations for _ulam_ objects:
 **Immediate** types are basic and derived types, scalars and arrays, that are packed into a bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified. Transient classes are temporary bit structures that can exceed the size of an atom.
 
 #### Basic Types
-There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with the exception that Bool uses only odd widths. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
+There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with these exceptions: Bool uses only odd widths, Void is always zero, and String is only its default size. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
 
 | Ulam type | Interpretation | Numeric/Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:--:|
