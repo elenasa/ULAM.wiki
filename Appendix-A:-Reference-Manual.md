@@ -122,9 +122,9 @@ Packed storage designations for _ulam_ objects:
 
 | Storage | 'Fits Into' |
 |:--| :---|
-| PACKED | an Atom |
+| PACKED | Atom state bits |
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
-| UNPACKED | (loop-able) 'C' variables |
+| UNPACKED | Atom or Element (including Type), big arrays  |
 
 
 **Immediate** types are basic and derived types, scalars and arrays, that are packed into a bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified. Transient classes are temporary bit structures that can exceed the size of an atom.
@@ -151,7 +151,7 @@ Derived types are constructed from the basic types as follows:
   - **union**, a quark capable of containing any one of several objects of various types from 1 to 32 bits; 
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
-              quarks are the UNDEFINED MFM type.
+              quarks are the UNDEFINED MFM type. Default atoms are the Empty type.
   - **self**, type Self&; refers to the _effective-self_ within virtual functions, and the override class' position within the effective-self;
   - **Self**, a quark, element, or transient's type (ulam-2);
   - **super**, type Super&; refers to the _effective-self_ within virtual functions, and the superclass' position within the effective-self; is the first _direct_ baseclass in breadth-first order; `UrSelf` by default; 
@@ -178,7 +178,7 @@ The primal base class, **UrSelf**, defines _behave_ and _getColor_ as virtual me
 #### Type Qualifiers
 In addition to packed bit fields, _ulam_ has qualifiers that help to reduce the space requirements of an object:
 
-A **named constant**, a declared object with a primitive, or class (ulam-4), type and value preceded by the `constant` keyword, announces its value will not be changed and occupies no space in the element, quark, or transient, it belongs.
+A **named constant**, a declared object with a primitive, class (ulam-4), or atom (ulam-5), type and value preceded by the `constant` keyword, announces its value will not be changed and occupies no space in the element, quark, or transient, it belongs.
 
 A **model parameter**, indicated by the keyword `parameter` preceding a declared primitive scalar data member is similar to the 'static' keyword in C; and has a zero cost in space to the element it belongs. Its default value is required at declaration, and is modifiable by the user through the MFM Simulator interface. Its value is shared among all instances of the same _ulam_ class type. Maximum bit size is 32.
 
@@ -293,7 +293,7 @@ The number of arguments must be the same in type and number of the explicitly de
 
 The order of evaluation of arguments is unspecified, however, the arguments and the function designator are completely evaluated, including all side effects, before the function is entered. Recursive calls to any function are permitted.
  
-In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects. UNPACKED arrays and transients may be used as local function variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
+In _ulam_, argument and return values must be PACKED or PACKLOADABLE objects, an UNPACKED atom or class. UNPACKED arrays and transients may be used as local function variables or reference arguments. Furthermore, arguments may be implicitly _safely_ cast to match parameter types. Perfect matches have precedence; Ambiguous matches cause a compilation error.
 
 ##### Class Constructors
 
@@ -486,7 +486,7 @@ When the left operand is a Class, an _operator=_ [[overload|https://github.com/e
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 #### Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported. Constant classes are also supported (ulam-4), however constant functions are not.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported. Constant classes are also supported (ulam-4), however constant functions are not. Constant atoms, initialized to constant classes, are supported (ulam-5); and, an array of constant atoms may be initialized to different constant class types.
 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
