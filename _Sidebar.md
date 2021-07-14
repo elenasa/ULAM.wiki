@@ -4,7 +4,7 @@
  0. [[Secrets of Ulam: Tips & Tricks|https://github.com/elenasa/ULAM/wiki/Secrets-of-Ulam:-Tips-&-Tricks]]
  0. [Notes for ulam and MFM developers](Notes-for-ulam-and-MFM-developers)
  0. Appendices:  
-    A.  [[Reference Manual|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual]]  
+    A.  [[Reference Manual|https://github.com/elenasa/ULAM/wiki/Appendix-A:-ulam-Programming-Language-Reference-Manual]]  
     B.  [[Grammar|https://github.com/elenasa/ULAM/wiki/Appendix-B:-Grammar]]  
     C.  [[Mangled-Names|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]  
     D.  [[Leximited-Format|https://github.com/elenasa/ULAM/wiki/Appendix-D:-Leximited-Format]]  
