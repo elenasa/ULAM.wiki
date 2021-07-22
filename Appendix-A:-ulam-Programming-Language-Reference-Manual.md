@@ -590,6 +590,9 @@ Only local variables defined within a function definition may be initialized wit
 ##### Typedef
 Declarations whose storage class specifier is _typedef_ do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names. A typedef in another class may be referred to by using the select operator (dot). A typedef defined as a local in the file scope, may be redeclared in an inner scope.
 
+##### Typedef Priority
+Clarified in ulam-5, the priority of typedef use is predictable. For inheritance definitions and template class parameter types, the order of search is: class hierarchy, locals filescope, followed by global scope. There are no typedefs in global scope, only classes. Class names may be shadowed by typedef alias names. Typedefs may shadow another tyepdef, at every level. First one found will be used, unless specified with a baseclass type, `self`, or `local` (dot) prefix. The class hierarchy search starts in the current member class, then depth-first through the bases classes, in order of declaration on the class definition line. Typedefs preceded with the `local.` specifier, will skip the class hierarchy, and use the typedef, _if any_, in the locals filescope; otherwise, the global class will be used. Typedefs in locals filescope may be defined before or after the class definition, and are accessible to all the classes in the file. The parsing order of classes does not effect the result. For purposes other than inheritance definitions, the search begins with the current block where the typedef definition must precede its use, and subsequently each outer block until the class hierarchy, locals filescope, and finally the global scope is reached and searched.
+
 ##### Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
 
