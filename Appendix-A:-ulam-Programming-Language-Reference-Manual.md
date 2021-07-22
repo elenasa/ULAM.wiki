@@ -372,6 +372,7 @@ The **`is`** operator tests whether an atom or class object referred to by the l
 Five of the seven **of** operators, applied to objects or types, yield constant values of varying types:
 
 `<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof'
+
 `<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof' | 'constantof'
 
 The **`atomof`** operator, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
@@ -380,7 +381,7 @@ The **`instanceof`** operator yields the default value of a class, based on its 
 
 `<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
 
-The **`constantof`** operator (ulam-5) yields the default value of a class, based on its data members' initial values. Similar to 'instanceof', except the result is a constant.
+The **`constantof`** operator (ulam-5) yields the default value of a class, based on its data members' initial values. Similar to 'instanceof', except the result is a Class constant.
 
 The **`classidof`** operator (ulam-5) yields the unique Registry Number, or _classId_, of a class object, reference or type. The result is an Unsigned constant.
 
