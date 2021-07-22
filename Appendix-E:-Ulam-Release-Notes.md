@@ -12,9 +12,9 @@ tbd, 2021
 * 20-bit consecutive user String indexes (String.sizeof)
 * Cast String to Bool to validate
 * Member constants and typedefs in Class Parameter types and default values
-* Constant atoms and atom arrays
+* Constant atoms and constant atom arrays
 * `constantof` default class value as a constant (unlike `instanceof`)
-
+* Typedef Search Priority: class hierarchy, locals filescope, global scope
 
 ***
 
