@@ -41,8 +41,8 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unary|union| |_goto_|`__MACROS__`*| |minof|
 |Unsigned| | |if|native| |sizeof| 
 |Void| | |return|operator | |classidof|
-|Self|self| |which|virtual| |true|
-|Super|super| |while|@Override| |false|
+|Self|self| |which|virtual| |constantof|
+|Super|super| |while|@Override| |true,false|
 
 Note: Italicized table entry: _goto_ is for internal use only. 'Type' table headers, here, refer to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -313,7 +313,7 @@ As of ulam-5, multiple inheritance is supported (see [[Class Definition | https:
 
 To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
 
-The **Of** postfix operators (minof, maxof, sizeof, lengthof, instanceof, atomof, classidof), are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
+The **Of** postfix operators (minof, maxof, sizeof, lengthof, instanceof, atomof, classidof, constantof), are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A:-Reference-Manual#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -372,13 +372,15 @@ The **`is`** operator tests whether an atom or class object referred to by the l
 Five of the seven **of** operators, applied to objects or types, yield constant values of varying types:
 
 `<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof'
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof'
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof' | 'constantof'
 
 The **`atomof`** operator, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
 
 The **`instanceof`** operator yields the default value of a class, based on its data members' initial values. The operand is either an identifier, reference, or a type name. The result of a reference operand is a new Atom whose type is known at runtime, otherwise the result is the type of the operand. This operator behaves like a virtual function in the case of reference operands, including 'self' and 'super'. To initialize a constant class with default values use the expression `= {};` instead.
 
 `<INSTANCEOF_CONSTRUCTOR_CALL> := 'instanceof' + <CONSTRUCTOR_CALL> `
+
+The **`constantof`** operator (ulam-5) yields the default value of a class, based on its data members' initial values. Similar to 'instanceof', except the result is a constant.
 
 The **`classidof`** operator (ulam-5) yields the unique Registry Number, or _classId_, of a class object, reference or type. The result is an Unsigned constant.
 
@@ -486,7 +488,7 @@ When the left operand is a Class, an _operator=_ [[overload|https://github.com/e
 An expression of the form `E1 op = E2` is equivalent to `E1 = E1 op (E2)` except that `E1` is evaluated only once.
 
 #### Constant Expressions
-Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported. Constant classes are also supported (ulam-4), however constant functions are not. Constant atoms, initialized to constant classes, are supported (ulam-5); and, an array of constant atoms may be initialized to different constant class types.
+Expressions that evaluate to a constant are required in several contexts: array bounds, bit-field lengths, the value of a named constant, the initial value of a model parameter, element/quark/transient class arguments, and class parameter and data member default values. The primitive scalar types are supported. Constant classes are also supported (ulam-4), however constant functions are not. Constant atoms, initialized to constant classes, are supported (ulam-5); and, an array of constant atoms may be initialized to different constant class types (see 'constantof' operator).
 
 ### Declarations
 The distinction between _declaration_ and _definition_ is different in _ulam_ than C, C++, or Java.
@@ -744,7 +746,7 @@ The scope of these declarations persists to the end of the translational unit in
 
 Only at this level may the code for functions be given.
 
-Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings, and constant Classes (ulam-4). A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
+Classes optionally may be defined as _template_ with one or more class parameters within parentheses that are akin to named constants that take no space. Template parameter types are limited to 32-bit primitive scalars and arrays with no more than 16 items, as well as scalar Strings, and constant Classes (ulam-4). A class parameter may be given a default value, however, subsequent parameters must then also have defaults to avoid ambiguity during instantiation. Default values, in the order searched, can be: sibling parameters, class hierarchy member constants, or locals filescope constants. Template parameter values are encoded in instance class names and thus file names, so the 256 byte Linux filename limit can really ruin your day --- use constant arrays and strings in moderation.  
 
 `<CLASS_PARAM_DECLS> := <CLASS_PARAM> | <CLASS_PARAM> + ',' + <CLASS_PARAM_DECLS>`
 
