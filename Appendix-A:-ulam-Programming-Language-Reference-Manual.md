@@ -186,7 +186,7 @@ A **model parameter**, indicated by the keyword `parameter` preceding a declared
 
 A **typedef**, indicated by the keyword `typedef` preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope.
+A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope; A locals filescope does not inherit from 'UrSelf', or any base class.
 
 
 ### Objects and Lvalues
@@ -594,7 +594,7 @@ Only local variables defined within a function definition may be initialized wit
 Declarations whose storage class specifier is _typedef_ do not declare objects; instead they define identifiers that name types. These identifiers are called typedef names. A typedef in another class may be referred to by using the select operator (dot). A typedef defined as a local in the file scope, may be redeclared in an inner scope.
 
 ##### Typedef Priority
-Clarified in ulam-5, the priority of typedef use is predictable. For inheritance definitions and template class parameter types, the order of search is: class hierarchy, locals filescope, followed by global scope. There are no typedefs in global scope, only classes. Class names may be shadowed by typedef alias names. Typedefs may shadow another tyepdef, at every level. First one found will be used, unless specified with a baseclass type, `self`, or `local` (dot) prefix. The class hierarchy search starts in the current member class, then depth-first through the bases classes, in order of declaration on the class definition line. Typedefs preceded with the `local.` specifier, will skip the class hierarchy, and use the typedef, _if any_, in the locals filescope; otherwise, the global class will be used. Typedefs in locals filescope may be defined before or after the class definition, and are accessible to all the classes in the file. The parsing order of classes does not effect the result. For purposes other than inheritance definitions, the search begins with the current block where the typedef definition must precede its use, and subsequently each outer block until the class hierarchy, locals filescope, and finally the global scope is reached and searched.
+Clarified in ulam-5, the priority of typedef use is predictable. For inheritance definitions and template class parameter types, the order of search is: class hierarchy, locals filescope, followed by global scope. There are no typedefs in global scope, only classes. Class names may be shadowed by typedef alias names. Typedefs may shadow another tyepdef, at every level. First one found will be used, unless specified with a baseclass type, `self`, or `local` (dot) prefix. The class hierarchy search starts in the current member class, then depth-first through the bases classes, in order of declaration on the class definition line. Typedefs preceded with the `local.` specifier, will skip the class hierarchy, and use the typedef, _if any_, in the locals filescope; otherwise, the global class will be used. Locals filescope has no class hierarchy of its own. Typedefs in locals filescope may be defined before or after the class definition, and are accessible to all the classes in the file. The parsing order of classes does not effect the result. For purposes other than inheritance definitions, the search begins with the current block where the typedef definition must precede its use, and subsequently each outer block until the class hierarchy, locals filescope, and finally the global scope is reached and searched.
 
 ##### Type Equivalence
 Two type specifier lists are equivalent if they contain the same set of type specifiers, taking into account that some specifiers can be implied by others.
@@ -711,7 +711,7 @@ A **`typedef`** statement defines an identifier that names a type. It does not i
 `<TYPE_EXPRESSION> := <TYPE_IDENT> | <TYPE_IDENT> + '[' + <CONSTANT_EXPRESSION> + ']'`
 
 ##### Constant Statements
-**Named constants** are preceded by the keyword **`constant`**. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs. A named constant may be a scalar or an array. Named constants may also be classes (ulam-4).
+**Named constants** are preceded by the keyword **`constant`**. It announces its value will not be changed and occupies no space in the element or quark or transient or locals file scope, it belongs. A named constant may be a scalar or an array. Named constants may also be classes (ulam-4), or atoms (ulam-5).
 
 `<CONST_DEF> := 'constant' + <TYPE> + <IDENT> + '=' + `
 
@@ -860,7 +860,7 @@ specifies the _return_ type, its name, and optional function parameters:
 
 A function may return an atom, element, quark or union, transient, or a primitive type (including Void); a reference (ulam-3); not a function. A `constant` modifier preceding a function parameter announces that its value will not be modified by the function (ulam-4). Constant functions are not currently supported: the lefthandside of a function call must be modifiable.
 
-Parameters are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
+Parameters, essentially variables, are understood to be declared just after the beginning of the compound statement constituting the function's body, and thus the same identifiers must not be redeclared there (although they may, like other identifiers, be redeclared in inner blocks). Unlike in C, if the parameter is declared to have type "array of _type_", the declaration is not adjusted to read "pointer to _type_"; it is passed by value as with C-style structures. During the call to a function, the arguments are assigned, in order, to the parameters, and _safely_ converted as necessary.
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type. Like in C, **native** function definitions can specify a variable number of parameters using ellipsis `...` notation. Further discussion regarding these unspecified parameter types in _ulam_ can be found [[here|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#variable-argument-native-methods]].
 
@@ -882,7 +882,7 @@ If an identifier is explicitly declared at the head of a block, including the bl
 
 Data members of elements and quarks and transients, and file scope locals, may be declared after they are used.
 
-Class parameters of elements and quarks and transients may be used by their other parameters, including ancestors, in any order. Filescope and member constants and typedefs may be used by class parameters in their types and default values.
+Class parameters of elements and quarks and transients, are essentially named constants, and may be used by their other parameters, including ancestors, in any order. Filescope and member constants and typedefs may be used by class parameters in their types and default values.
 
 ##### Linkage
 Within a translation unit, all declarations of the same object or function identifier with internal? linkage refer to the same thing, and the object or function is unique to that translation unit.  All declaration for the same object or function identifier with external linkage refer to the same thing, and the object or function is shared by the entire _library_.  
