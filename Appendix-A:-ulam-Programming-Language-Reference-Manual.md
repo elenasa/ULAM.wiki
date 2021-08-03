@@ -186,7 +186,7 @@ A **model parameter**, indicated by the keyword `parameter` preceding a declared
 
 A **typedef**, indicated by the keyword `typedef` preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A virtual class is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope; A locals filescope does not inherit from 'UrSelf', or any base class.
+A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A separate context is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope. There is no inheritance, from `UrSelf` or any base class. Typedefs explicitly specified from another class can be used in a locals scope context.
 
 
 ### Objects and Lvalues
