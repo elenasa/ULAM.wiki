@@ -130,7 +130,7 @@ Packed storage designations for _ulam_ objects:
 **Immediate** types are basic and derived types, scalars and arrays, that are packed into a bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified. Transient classes are temporary bit structures that can exceed the size of an atom.
 
 #### Basic Types
-There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with these exceptions: Bool uses only odd widths, Void is always zero, and String is only its default size. Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
+There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with these exceptions: Bool uses only odd widths, Void is always zero, String is only its default size, and Bits may be up to 8K (ulam-5). Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
 
 | Ulam type | Interpretation | Numeric/Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:--:|
@@ -202,7 +202,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * To the same type that's at least as big; 
 * Any non-class type to Bits that's at least as big;
 * Quark to Bits (and back), explicitly with exact bitsizes;
-* Long (<= 64bits) Transient to Bits (and back), explicitly with exact bitsizes;
+* Transient to Bits (and back), explicitly with exact bitsizes;
 * Bool to Bool, any sizes;
 * 1-bit Unary or Unsigned to Bool;
 * Unsigned to Int when the Int is bigger;
@@ -241,7 +241,7 @@ All logical operations are performed on two Bool operands as Bool in the size of
 Same as arithmetic rules with the following exception: Bits and Bools may be compared for equality in their respective type. The result is Bool. 
 
 #### Shift
-Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
+Shift operations are logical (non-arithmetic) and are performed as Bits in the size delineated in the following table, without exceeding its word size, or 8K bits. The right operand, the _shift distance_, must be Unsigned; negative shifts are not supported. The result is Bits in the size performed.
 
 |Op| Result Bitsize|
 |:--:| :---:|
