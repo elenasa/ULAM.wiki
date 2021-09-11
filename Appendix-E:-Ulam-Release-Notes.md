@@ -8,13 +8,14 @@ tbd, 2021
 * Multiple inheritance
 * Shared base classes
 * Union inheritance (like quarks)
-* Casting Bits and classes (<=long)
+* Casting Bits and classes
 * 20-bit consecutive user String indexes (String.sizeof)
 * Cast String to Bool to validate
 * Member constants and typedefs in Class Parameter types and default values
 * Constant atoms and constant atom arrays
 * `constantof` default class value as a constant (unlike `instanceof`)
 * Typedef Search Priority: class hierarchy, locals filescope, global scope
+* Big Bits support, up to 8K bits: <<, >>, ==, !=, |, &, ^.
 
 ***
 
