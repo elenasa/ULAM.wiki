@@ -15,7 +15,8 @@ tbd, 2021
 * Constant atoms and constant atom arrays
 * `constantof` default class value as a constant (unlike `instanceof`)
 * Typedef Search Priority: class hierarchy, locals filescope, global scope
-* Big Bits support, up to 8K bits: <<, >>, ==, !=, |, &, ^.
+* Big Bits support, up to 8K bits: <<, >>, ==, !=, |, &, ^
+* One's Complement (~), and overload.
 
 ***
 
