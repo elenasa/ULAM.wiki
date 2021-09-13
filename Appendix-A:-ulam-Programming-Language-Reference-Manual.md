@@ -203,6 +203,7 @@ Many operators cause conversions. The effect is to bring operands into a common 
 * Any non-class type to Bits that's at least as big;
 * Quark to Bits (and back), explicitly with exact bitsizes;
 * Transient to Bits (and back), explicitly with exact bitsizes;
+* Element to Bits (not back), explicitly with exact bitsizes;
 * Bool to Bool, any sizes;
 * 1-bit Unary or Unsigned to Bool;
 * Unsigned to Int when the Int is bigger;
@@ -349,7 +350,7 @@ The operand of the unary **`+`** operator must have a numeric type, and the resu
 The operand of the unary **`-`** operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 ##### One's Complement Operator
-The operand of the unary bitwise **`~`** operator is a Bits type, or a type that is safely cast to Bits; Classes, _quarks_ and _transients_, must first be explicitly cast to Bits in their same bitsize. The result is the one's complement (all bits flipped). The type of the result is Bits in the bitsize of its operand. However, when the operand is a Class, and an operator overload function exists, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-5).
+The operand of the unary bitwise **`~`** operator is a Bits type, or a type that is safely cast to Bits; Classes must first be explicitly cast to Bits in their same bitsize. The result is the one's complement (all bits flipped). The type of the result is Bits in the bitsize of its operand. However, when the operand is a Class, and an operator overload function exists, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-5).
 
 ##### Logical Negation Operator
 The operand of the **`!`** operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
@@ -357,7 +358,7 @@ The operand of the **`!`** operator is a boolean type, and the result is _true_ 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. A _quark_ or _transient_ may be explicitly cast to Bits when the bitsizes are identical (ulam-5). 
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. Classes may be explicitly cast to Bits when the bitsizes are identical; _quark_ or _transient_ classes may be explicitly cast from Bits (ulam-5).
 
 A String may be cast to a Bool to ascertain its validity (ulam-5).
 
