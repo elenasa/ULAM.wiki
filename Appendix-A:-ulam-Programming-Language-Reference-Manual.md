@@ -124,13 +124,13 @@ Packed storage designations for _ulam_ objects:
 |:--| :---|
 | PACKED | Atom state bits |
 | PACKLOADABLE |  32- or 64-bit 'C' variable |
-| UNPACKED | Atom or Element (including Type), big arrays  |
+| UNPACKED | Atom or Element (including Type), Big arrays, Bits, Transients|
 
 
 **Immediate** types are basic and derived types, scalars and arrays, that are packed into a bit structure or _field_, the size of an atom. Primitive basic types are right-justified; derived Classes, and their ancestor classes are left-justified. Transient classes are temporary bit structures that can exceed the size of an atom.
 
 #### Basic Types
-There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with these exceptions: Bool uses only odd widths, Void is always zero, String is only its default size, and Bits may be up to 8K (ulam-5). Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
+There are several fundamental, primitive types that can be declared in widths (_k_) ranging from 1 to 64 bits, with these exceptions: Bool uses only odd widths, Void is always zero, String is only its default size, and Bits may be up to 8K bits (ulam-5). Single letter type abbreviations appear in the generated code mangled names ([[Appendix C|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names]]).
 
 | Ulam type | Interpretation | Numeric/Ordered | Default (_k_) | Abrv. |
 |:--:| :---:|:--:|:-:|:--:|
@@ -275,7 +275,7 @@ An _lvalue_ expression in **square brackets** is a postfix expression denoting a
 The subscript expression must be a numeric type. Out-of-bound array references undetectable by the compiler will cause a runtime failure. The lefthand side of the square bracket may be an _ident expression_, including function calls returning a custom array object, a reference to an array, or a string (ulam-3).
 
 ##### Function Calls
-A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. 
+A function call is a postfix expression: a function designator/name followed by parentheses containing a possibly empty or comma-separated list of assignment expressions which constitute the ordered arguments to the function. The lefthandside of a function call must be modifiable.
 
 `<FUNC_CALL> := <FUNC_IDENT> + '(' + <ARGS_OR_NONE> + ')' `
 
@@ -349,7 +349,7 @@ The operand of the unary **`+`** operator must have a numeric type, and the resu
 The operand of the unary **`-`** operator must have a signed numeric type, and the result is the negative of its operand. The type of the result is Int in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 ##### One's Complement Operator
-Is not currently supported at this time.
+The operand of the unary bitwise **`~`** operator is a Bits type, or a type that is safely cast to Bits; Classes, _quarks_ and _transients_, must first be explicitly cast to Bits in their same bitsize. The result is the one's complement (all bits flipped). The type of the result is Bits in the bitsize of its operand. However, when the operand is a Class, and an operator overload function exists, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-5).
 
 ##### Logical Negation Operator
 The operand of the **`!`** operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
@@ -357,7 +357,7 @@ The operand of the **`!`** operator is a boolean type, and the result is _true_ 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. A _quark_, or at most a "long" (64-bit) _transient_, may be explicitly cast to Bits when the bitsizes are identical (ulam-5). 
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. A _quark_ or _transient_ may be explicitly cast to Bits when the bitsizes are identical (ulam-5). 
 
 A String may be cast to a Bool to ascertain its validity (ulam-5).
 
@@ -475,7 +475,7 @@ In _ulam_, the **`as`** operator allows an arbitrary atom or element object refe
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
 #### Assignment Expressions
-All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a function. 
+All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a cast. It may be a function that returns a reference.
 
 `<ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + <ASSIGN_EXPRESSION>
                     | <LVAL_EXPRESSION> + <LVAL_UNOP>`
@@ -519,7 +519,7 @@ An empty list, `{}`, initializes a primitive array to all zeros; a class to its 
 
 
 #### Type Specifiers
-In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, and Strings are always the default bitsize. Arrays may be declared using square brackets as in 'C'.
+In _ulam_, type specifiers begin with a capital letter (see Basic Types above). The bit-length within parentheses may declared immediately after the type in widths ranging from 1 to 64 bits, with the exception that Bool uses only odd widths, Strings are always the default bitsize, and Bits can be 8K, the size of the biggest _transient_. Arrays may be declared using square brackets as in 'C'.
 
 Types may also be qualified, to indicate special properties of the objects being declared, such as
 named constant, model parameter, and local file scope. The **typedef** specifier is an _alias_ for a type.
