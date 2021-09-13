@@ -864,7 +864,7 @@ Parameters, essentially variables, are understood to be declared just after the 
 
 Functions with the same name may be overloaded to take different type parameters, and optionally return a different type. Like in C, **native** function definitions can specify a variable number of parameters using ellipsis `...` notation. Further discussion regarding these unspecified parameter types in _ulam_ can be found [[here|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#variable-argument-native-methods]].
 
-Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#Return Statements]] statements are optional. (ulam-3)
+Class Constructors share the same name, _Self_, require at least one parameter, and may be overloaded. There is no explicit return type; however, [[return|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#Return Statement]] statements are optional. (ulam-3)
 
 ### Scope and Linkage
 Unlike C, an _ulam_ **library** needs to be compiled all at one time. _ulam_ encourages source text be kept in a separate _.ulam_ file for each translational unit, and that the name of the file corresponds with the name of an element or quark or transient defined within. Helper classes that reside within the same file as the named class have access to 'local' file scope constants (ulam-3).
