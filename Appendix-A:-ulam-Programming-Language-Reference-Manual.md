@@ -147,8 +147,8 @@ Derived types are constructed from the basic types as follows:
   - **array** of objects of a given type;
   - **function**, returning an object of a given type; a class member;
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
-  - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 32 bits;
-  - **union**, a quark capable of containing any one of several objects of various types from 1 to 32 bits; 
+  - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 64 bits;
+  - **union**, a quark capable of containing any one of several objects of various types from 1 to 64 bits; 
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type. Default atoms are the Empty type.
@@ -358,7 +358,7 @@ The operand of the **`!`** operator is a boolean type, and the result is _true_ 
 #### Casts
 A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
 
-In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int when the `toInt` method is present. Classes may be explicitly cast to Bits when the bitsizes are identical; _quark_ or _transient_ classes may be explicitly cast from Bits (ulam-5).
+In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int(32) when the `toInt` method is present. Classes may be explicitly cast to Bits when the bitsizes are identical; _quark_ or _transient_ classes may be explicitly cast from Bits (ulam-5).
 
 A String may be cast to a Bool to ascertain its validity (ulam-5).
 
@@ -784,7 +784,7 @@ An **`element`** is an object consisting of a sequence of named members of vario
 
 
 
-A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 32 bits and as little as zero. A quark may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the quark.
+A **`quark`**  is an object consisting of a sequence of named members of various types, including other quarks (not an instance of itself) and unions, but not an element nor a transient, and may occupy no more than 64 bits and as little as zero. A quark may inherit from one, or more (ulam-5), quark instances; ancestor sizes contribute to the overall size of the quark.
 
 `<QUARK_DEF> := 'quark' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_OR_UNION_SUPERCLASS> ) +
             ( 0 | <QUARK_OR_UNION_BASECLASSES> ) + <CLASS_BLOCK>`
