@@ -17,7 +17,7 @@ tbd, 2021
 * Typedef Search Priority: class hierarchy, locals filescope, global scope
 * Big Bits support, up to 8K bits: <<, >>, ==, !=, |, &, ^
 * One's Complement (~), and overload
-* 64-bit quarks and unions.
+* 0 to 64-bit quarks and unions.
 
 ***
 
