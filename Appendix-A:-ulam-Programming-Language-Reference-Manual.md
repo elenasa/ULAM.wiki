@@ -148,7 +148,7 @@ Derived types are constructed from the basic types as follows:
   - **function**, returning an object of a given type; a class member;
   - **element**, a _class_ containing a sequence of objects of various types, up to 71 bits;
   - **quark**, a _struct_ containing a sequence of objects of various types, total size from 0 to 64 bits;
-  - **union**, a quark capable of containing any one of several objects of various types from 1 to 64 bits; 
+  - **union**, a quark capable of containing any one of several objects of various types from 0 to 64 bits; 
   - **transient**, a temporary _struct_ containing a sequence of objects of various types, up to 8K bits;
   - **atom**, a _class instance_; size is 96 bits with 25 bits reserved for the MFM type and error correction;
               quarks are the UNDEFINED MFM type. Default atoms are the Empty type.
@@ -803,7 +803,7 @@ A **`quark`**  is an object consisting of a sequence of named members of various
 
 
 
-A **`union`** is a quark that contains, at different times, any one of several members of various types. Its nonzero size is that of the maximum sized data member,excluding any ancestors, where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union, same as quarks, may be a baseclass and may inherit from other quarks or unions (ulam-5). Unions could be useful to "cast" between arrays of the same total bitsize but different ulam types (scalar type and arraysize). 
+A **`union`** is a quark that contains, at different times, any one of several members of various types. Its _non-zero_ (until ulam-5) size is that of the maximum sized data member,excluding any ancestors, where all members begin at the same offset, 0. Unlike quarks, its data members cannot be initialized, including Strings. A union, same as quarks, may be a baseclass and may inherit from other quarks or unions (ulam-5). Unions could be useful to "cast" between arrays of the same total bitsize but different ulam types (scalar type and arraysize). 
 
 `<UNION_DEF> := 'union' + <QUARK_OR_UNION_IDENT> + ( 0 | <QUARK_OR_UNION_SUPERCLASS> ) +
             ( 0 | <QUARK_OR_UNION_BASECLASSES> ) + <CLASS_BLOCK>`
