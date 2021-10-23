@@ -471,7 +471,7 @@ The conditional expression is used in Control Statements to determine the flow o
 
 `<CONDITIONAL_EXPRESSION> := <SIMPLE_COND_DECL> | <ASSIGN_EXPRESSION>`
 
-In _ulam_, the **`as`** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. The `self` keyword is a valid lefthand side identifier (keyword `super` keyword is also adjusted for the scope of the as-block (ulam-5)); `Self` is a valid righthand type.
+In _ulam_, the **`as`** operator allows an arbitrary atom or element object referred to by the lefthand side identifier to access a specific element or quark type designated on the righthand side, when the object either _is_ an element, or inherits from a quark of this type. When the lefthand side object is a transient, the righthand side can be either an inherited transient or quark type. When the lefthand side object is a quark, the righthand side can only be an inherited quark type, unless the object is a reference in which case its _effective-self_ is checked at runtime. The `self` keyword is a valid lefthand side identifier (keyword `super` keyword is also adjusted for the scope of the as-block (ulam-5)); `Self` is a valid righthand type.
 
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
