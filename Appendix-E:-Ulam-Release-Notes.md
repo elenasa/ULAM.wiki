@@ -3,7 +3,7 @@
 In addition to RESOLVED issues and _pesky bug fixes_, here are the major enhancements to the _ulam_ compiler since 2015, by version:
 
 #### _ulam_, v 5 
-tbd, 2021
+June 5, 2022
 
 * Multiple inheritance
 * Shared base classes
