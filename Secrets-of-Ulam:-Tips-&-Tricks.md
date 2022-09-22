@@ -35,7 +35,7 @@ in that the latter refuses to perform the swap unless `isLive()` is true of both
  $ make
 ```
 
-and then start editing in `code/MyElement.ulam` or create addition ulam files like `code/Foo.ulam`, or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
+and then start editing in `code/MyElement.ulam` or create additional ulam files like `code/Foo.ulam`, or whatever you want.  If ulam has been installed from the PPA package archive, this should 'just work'; if you have cloned the ulam and mfm git repos you will probably need to modify the variables `ULAM_BIN_DIR` and `MFM_BIN_DIR` in `code/Makefile`.
 
 In addition to saying just `make` to rebuild your project, other useful ulam project make targets include:
  * `make run` which rebuilds the project as needed and then runs the resulting `.mfz` file in a single step.
