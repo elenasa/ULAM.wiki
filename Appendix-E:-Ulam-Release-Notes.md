@@ -2,6 +2,12 @@
 
 In addition to RESOLVED issues and _pesky bug fixes_, here are the major enhancements to the _ulam_ compiler since 2015, by version:
 
+#### _ulam_, v 6.0 
+develop branch
+
+* New 'positionof' operator
+
+
 #### _ulam_, v 5.0.7 
 6/6/2022
 
