@@ -42,7 +42,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Unsigned| | |if|native| |sizeof| 
 |Void| | |return|operator | |classidof|
 |Self|self| |which|virtual| |constantof|
-|Super|super| |while|@Override| |true,false|
+|Super|super| |while|@Override| |positionof|
 
 Note: Italicized table entry: _goto_ is for internal use only. 'Type' table headers, here, refer to _ulam_ type; the MFM Atom type (bits 0-25) identifies its stored Element type for the current event.
 
@@ -314,7 +314,7 @@ As of ulam-5, multiple inheritance is supported (see [[Class Definition | https:
 
 To explicitly reference a local file scope constant, the first operand is the keyword **`local`** followed by a dot (ulam-3). 
 
-The **Of** postfix operators (minof, maxof, sizeof, lengthof, instanceof, atomof, classidof, constantof), are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#-of-operators]]. 
+The **Of** postfix operators (minof, maxof, sizeof, lengthof, instanceof, atomof, classidof, constantof, positionof), are described separately [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#-of-operators]]. 
 
 ##### Postfix Incrementation
 Postfix incrementation/decrementation (ulam-3) is a unary expression followed by a **`++`** or **`--`** operator. The operand is incremented or decremented by 1. The value of the assigned expression is the value before the incrementation (decrementation). 
@@ -370,11 +370,11 @@ _ulam_ has a class relational operator: **`is`**. Type is Bool.
 The **`is`** operator tests whether an atom or class object referred to by the lefthand side identifier _is_ a specific class type or inherited class type (rhs). The value is _true_ when it is. The `is` operator works in conjunction with the conditional expression `as`, as described [[below|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#conditional-expression]].
 
 #### *-Of Operators
-Five of the seven **of** operators, applied to objects or types, yield constant values of varying types:
+Six of the eight **of** operators, applied to objects or types, yield constant values of varying types:
 
-`<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof'
+`<OF_OPERATOR> :=  <OF_CONSTANT> | 'instanceof' | 'atomof' | 'positionof'
 
-`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof' | 'constantof'
+`<OF_CONSTANT> := 'minof' | 'maxof' | 'sizeof' | 'lengthof' | 'classidof' | 'constantof' | 'positionof'
 
 The **`atomof`** operator, yields a reference to the atom storage of certain class objects (i.e., element or ancestor quark) or reference. Unlike the other Of-operators, it is not a constant, and is store-into-able. The operand is an identifier or reference. The result is a reference to an Atom. This operator behaves like a virtual function in the case of reference operands, including `self` and `super`.
 
@@ -385,6 +385,8 @@ The **`instanceof`** operator yields the default value of a class, based on its 
 The **`constantof`** operator (ulam-5) yields the default value of a class, based on its data members' initial values. Similar to 'instanceof', except the result is a Class constant.
 
 The **`classidof`** operator (ulam-5) yields the unique Registry Number, or _classId_, of a class object, reference or type. The result is an Unsigned constant.
+
+The **`positionof`** operator (ulam-6) yields the absolute position in storage of a class object, reference or type. The result is an Unsigned constant, unless a reference is used.
 
 The **`lengthof`** operator (ulam-3) yields the number of items in an array; for Strings, the number of ASCII characters. For _custom arrays_, when the `alengthof` method exists, it is automatically called. The result is an Unsigned constant.
 
