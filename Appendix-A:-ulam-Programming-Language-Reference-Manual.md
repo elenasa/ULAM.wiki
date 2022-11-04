@@ -478,7 +478,7 @@ In _ulam_, the **`as`** operator allows an arbitrary atom or element object refe
 `<SIMPLE_COND_DECL> := <IDENT> + 'as' + <TYPE_IDENT>`
 
 #### Assignment Expressions
-All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array, and must not have an incomplete type, or be a cast. It may be a function that returns a reference.
+All assignment expressions group left-to-right. All require an _lvalue_ as left operand, and the _lvalue_ must be modifiable: it must not be an array with different types or sizes, and must not have an incomplete type, or be a cast. It may be a function that returns a reference.
 
 `<ASSIGN_EXPRESSION> := <EXPRESSION> | <LVAL_EXPRESSION> + <ASSIGN_OP> + <ASSIGN_EXPRESSION>
                     | <LVAL_EXPRESSION> + <LVAL_UNOP>`
@@ -518,7 +518,7 @@ In the case of arrays, the last initialized value propagates when the array size
 
 `<CLASS_ARRAY_INIT_LIST := <CLASS_INIT> | <CLASS_INIT> + ',' + <CLASS_ARRAY_INIT_LIST>`
 
-An empty list, `{}`, initializes a primitive array to all zeros; a class to its default value. 
+An empty list `{}`, or successive commas in a list, initializes a primitive array to all zeros; a class to its default value. 
 
 
 #### Type Specifiers
@@ -546,7 +546,7 @@ Pointers are invisible to the _ulam_ programmer.
 
 ##### Array Declarators
 When the constant expression is present within square brackets, it must have numeric type, and value 0 or
-greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, `aref` and `aset`, offer the _ulam_ programmer the option of creating _custom arrays_.  When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, `aset` has been replaced by `aref` returning a reference; and overload `operator[]` supercedes `aref`. 
+greater, unless it is initialized.  Multi-dimensional arrays are based on a single-dimensional array. Two method names, `aref` and `aset`, offer the _ulam_ programmer the option of creating _custom arrays_.  When these methods exist, they are automatically used to access the array items on these otherwise apparent scalar types. As of ulam-3, `aset` has been replaced by `aref` returning a reference; and overload `operator[]` supercedes `aref`. Another possible implementation of a multi-dimensional array is an array of a class (quark or transient) with an array data member.
 
 Arrays can be [[initialized|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#initialization]] to a list of constant values. An array of Strings may be initialized to a list of double quoted constant values of varying length (ulam-3).
 
