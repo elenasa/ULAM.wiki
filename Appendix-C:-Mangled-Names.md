@@ -114,9 +114,9 @@ A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class para
 
 `Uq_10133Bar1210131u1510111b11`
  
-Mangled names of a class instance with String template class arguments (ulam-3) will contain the string length and string value encoded in hexadecimal (two digits per character) after the type '102201s'; care must be taken not to exceed the Linux FILENAME_MAX (255) including file extensions. Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b), and is named:
+Mangled names of a class instance with String template class arguments (ulam-3) will contain the string length and string value encoded in hexadecimal (two digits per character) after the type '102181s'; care must be taken not to exceed the Linux FILENAME_MAX (255) including file extensions. Here, the quark instance of 'FString' has one class argument with the value "Hello World", 11 characters long (0x0b), and is named:
 
-`Uq_10107FString11102201s0b48656c6c6f20576f726c64`
+`Uq_10107FString11102181s0b48656c6c6f20576f726c64`
 
 Mangled names of a class instance with a primitive type array class argument (ulam-3) contains the lex encoded values of the constant array, where negative values are preceded by 'n'. For example, the internal name for the default `quark S(BigSite y = cSite, Int x = -3)`, where `BigSite` is a `local typedef Int BigSite[10];` and `cSite` is a `local constant BigSite cSite = { 1, 2, 3, -4, 4 };`, looks like this:
 
@@ -124,7 +124,7 @@ Mangled names of a class instance with a primitive type array class argument (ul
 
 Here, class 'S' is a zero-size quark, type `Uq_10101S`. The `12` following the class name `S` means there are two class parameters, the first one is an array of 10, 32-bit Ints (type, `2102321i`), with single digit values 1,2,3,-4, and the remaining six all 4s; the second parameter is a 32-bit Int with a value of -3, encoded as `n13`. 
 
-As you can see Strings and primitive arrays can quickly expand the length of a template instance class name, and also its filename. Don't let the 256 byte Linux filename limit ruin your day; Use Strings and arrays in moderation. An array can have up to 16 items; and primitive types can have at most 32-bits; String arrays are not supported.
+As you can see Strings and primitive arrays can quickly expand the length of a template instance class name, and also its filename. Don't let the 256 byte Linux filename limit ruin your day; Use Strings and arrays in moderation. An array can have up to 16 items; and primitive types can have at most 32-bits; String arrays are not supported as class parameters.
 
 With the introduction of **constant classes** (ulam-4) came the possibility of template classes with other classes as class parameters. Mangled names of a class instance with another class as a class argument contain the lex encoded hex-value of the class constant. For example, the internal name for an instance of class 'S',`quark S(Bool bp, Q(bp) v)`, with `bp` value of `true`, and a _constant_ value of its second argument `v`, a class (`Q(Bool flag) { Bool b = flag; Int(4) i; }`) with `i` initialized to `7`, looks like:
 
