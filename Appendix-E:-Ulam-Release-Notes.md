@@ -5,7 +5,9 @@ In addition to RESOLVED issues and _pesky bug fixes_, here are the major enhance
 #### _ulam_, v 6.0 
 develop branch
 
-* New 'positionof' operator
+* 18-bit consecutive user String indexes (String.sizeof)
+* C++ generated GetDataMembersSize() for elements also
+* New 'positionof' operator: data members, baseclasses
 
 
 #### _ulam_, v 5.0.7 
