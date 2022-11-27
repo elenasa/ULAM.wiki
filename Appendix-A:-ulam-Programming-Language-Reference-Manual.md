@@ -356,7 +356,7 @@ The operand of the unary bitwise **`~`** operator is a Bits type, or a type that
 The operand of the **`!`** operator is a boolean type, and the result is _true_ if the value of its operand compares equal to _false_, and _false_ otherwise. The type of the result is Bool in the bitsize of its operand. However, when the operand is a Class, the result is the return type of its operator [[overload|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#operator-overload]] function with no arguments (ulam-3).
 
 #### Casts
-A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations.
+A unary expression preceded by the parenthesized name of a type causes an explicit conversion of the value of the expression to the named type. This construction is called a **cast**.  An expression with a cast is not an _lvalue_. Any type may be cast to a Void; a Void type can only be cast to a Void. Reference casts may only be used in reference initializations, including function call arguments, and return statements (ulam-6).
 
 In _ulam_, all primitive numeric type casts saturate in the destination type. Bits do not saturate their bitsize. A _quark_ (or quark ref) automatically casts to an Int(32) when the `toInt` method is present. Classes may be explicitly cast to Bits when the bitsizes are identical; _quark_ or _transient_ classes may be explicitly cast from Bits (ulam-5).
 
