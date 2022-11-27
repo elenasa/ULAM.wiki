@@ -8,6 +8,7 @@ develop branch
 * 18-bit consecutive user String indexes (String.sizeof)
 * C++ generated GetDataMembersSize() for elements also
 * New 'positionof' operator: data members, baseclasses
+* Reference casts in return statements
 
 
 #### _ulam_, v 5.0.7 
