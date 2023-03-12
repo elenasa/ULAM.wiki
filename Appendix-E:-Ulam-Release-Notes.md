@@ -9,6 +9,7 @@ develop branch
 * C++ generated GetDataMembersSize() for elements also
 * New 'positionof' operator: data members, baseclasses
 * Reference casts in return statements
+* Recursive template typedef fixes (20230311)
 
 
 #### _ulam_, v 5.0.7 
