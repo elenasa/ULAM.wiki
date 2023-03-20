@@ -10,6 +10,7 @@ develop branch
 * New 'positionof' operator: data members, baseclasses
 * Reference casts in return statements
 * Recursive template typedef fixes (20230311)
+* Allow local var w same name as a function called (20230320)
 
 
 #### _ulam_, v 5.0.7 
