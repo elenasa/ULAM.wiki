@@ -459,7 +459,7 @@ Logical **or** operator guarantees left-to-right evaluation: the first operand i
 Unlike C++, Class overload functions for the logical operators is not supported (ulam-3).
 
 #### Conditional Operator
-The conditional (or ternary) operator (`?:`) is supported in ulam-3. Question-colon expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. Unlike the control-if statement, these last two expressions must be the same type, safely castable for primitive types, or explicitly cast. Furthermore, the question-colon expression may be an _lvalue_; it may also be used inside a function call argument. 
+The conditional (or ternary) operator (`?:`) is supported in ulam-3. Question-colon expressions are evaluated only if they are chosen. The condition expression, of type Bool, is evaluated first. When it compares to `true` the second expression is executed; otherwise, the third expression is executed. Unlike the control-if statement, these last two expressions must be the same type or its ref, safely castable for primitive types, or explicitly cast. Furthermore, the question-colon expression may be an _lvalue_; it may also be used inside a function call argument. 
 
 `<QUESTION_COLON_EXPRESSION> := <EXPRESSION> + '?' + <EXPRESSION> + ':' + <EXPRESSION>`
 
