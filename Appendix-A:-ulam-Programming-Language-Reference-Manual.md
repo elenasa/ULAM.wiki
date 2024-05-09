@@ -37,7 +37,7 @@ The following identifiers are reserved for use as keywords and may not be used o
 |Bits|atom|constant|break|load|as|atomof|
 |Bool|element|parameter|continue|ulam|is|instanceof| 
 |Int|quark|typedef|else|use|case|lengthof|
-|String|transient|local|for | |otherwise|maxof|
+|String|transient|local|for |@Concrete|otherwise|maxof|
 |Unary|union| |_goto_|`__MACROS__`*| |minof|
 |Unsigned| | |if|native| |sizeof| 
 |Void| | |return|operator | |classidof|
@@ -564,9 +564,11 @@ The keyword **`virtual`** at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2). **Pure** virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. Virtual functions may also be native. The default is non-virtual.
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). **Pure** virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. See the `@Concrete` class keyword to check regular classes, before runtime and before any use, for abstract errors. 
 
 The keyword **`@Override`** preceding a virtual function definition will insure its implementation overrides an ancestors', similar to Java (ulam-3). 
+
+Virtual functions may also be native. The default is non-virtual.
 
 Since every class inherits from _UrSelf_, there are at least [[two entries|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#reserved-method-names]] per virtual function table, _VTable_. Prior to ulam-5, a VTable was arranged by virtual function indexes (named `VTABLE_IDX_` prefix followed by its mangled name with parameters types); with multiple inheritance, its layout includes virtual functions' originating class as well as its function index (renamed with prefix `VOWNED_IDX_`), both known at compile-time.  In ulam-5, virtual functions called on complete objects (i.e., local variables or data members that are not references), bypass the runtime look-up that happens in most cases. To direct the look-up of a virtual function to an ancestor's VTable, rather than the default _effective-self_, the [[member select|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#member-select-expression]] by _baseclass_ expression is specified by the programmer. Except for virtual functions called on data members, the _effective-self_ passed to the called virtual function does not change; the _pos_ in `self`, however, is modified to the position of the virtual function's overriding baseclass within the _effective-self_ (invariant).
 
@@ -831,7 +833,7 @@ A **`transient`**  is a temporary local class object consisting of a sequence of
 
 `<TRANSIENT_ANCESTOR> := ( <TRANSIENT_TYPE> | <QUARK_OR_UNION_TYPE> )`
 
-
+The keyword **`@Concrete`** preceding a class definition will insure its implementation has no pure virtual functions (ulam-6). For regular classes, a use is not needed first. Template class will pass along any concrete requirement to its specific instances to be checked. Without `@Concrete` only regular elements are tested for abstractness before a use.
 
 #### Function Definitions
 Function definitions have the form:
