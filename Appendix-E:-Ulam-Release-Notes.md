@@ -11,6 +11,7 @@ develop branch
 * Reference casts in return statements
 * Recursive template typedef fixes (20230311)
 * Allow local var w same name as a function called (20230320)
+* New keyword '@Concrete' to test classes for abstract errors (20230508)
 
 
 #### _ulam_, v 5.0.7 
