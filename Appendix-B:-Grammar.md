@@ -4,9 +4,7 @@ Below are links to the grammar that is given throughout Appendix A. These text f
 
 **Under development**
 
-[[ulam version 6|https://github.com/elenasa/ULAM/commit/0b99f33ffd73b20900dfa052d1af8ecd62fe39d2/doc/grammar/grammar.txt]]
-
-
+[[ulam version 6|https://github.com/elenasa/ULAM/commit/b60677b0d041f2ab4bf1f36cfee32c3bd50a951b/doc/grammar/grammar.txt]]
 
 ***
  
