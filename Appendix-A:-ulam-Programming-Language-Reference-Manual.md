@@ -564,7 +564,7 @@ The keyword **`virtual`** at the beginning of a function declaration:
 
 `<VIRTUAL_FUNC_DEF> := 'virtual' + ( <ULAM_FUNC_DEF> | <NATIVE_FUNC_DEF> | ';')`
 
-indicates, as in C++, that function may be overridden by a subclass (ulam-2). **Pure** virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. See the `@Concrete` class keyword to check regular classes, before runtime and before any use, for abstract errors. 
+indicates, as in C++, that function may be overridden by a subclass (ulam-2). **Pure** virtual functions have no definition and terminate with a semicolon; A class with one or more _pure virtual_ functions is **abstract** and cannot be instantiated as a data member, local function variable, or function parameter. A pure virtual function call will produce a runtime Failure. See the **`@Concrete`** class keyword to check regular classes for abstract errors, before runtime, and before any use. 
 
 The keyword **`@Override`** preceding a virtual function definition will insure its implementation overrides an ancestors', similar to Java (ulam-3). 
 
@@ -833,7 +833,7 @@ A **`transient`**  is a temporary local class object consisting of a sequence of
 
 `<TRANSIENT_ANCESTOR> := ( <TRANSIENT_TYPE> | <QUARK_OR_UNION_TYPE> )`
 
-The keyword **`@Concrete`** preceding a class definition will insure its implementation has no pure virtual functions (ulam-6). For regular classes, a use is not needed first. Template class will pass along any concrete requirement to its specific instances to be checked. Without `@Concrete` only regular elements are tested for abstractness before a use.
+The keyword **`@Concrete`** preceding a class definition will insure its implementation has no pure virtual functions at compile time (ulam-6). Without **`@Concrete`** only regular **elements** are tested for abstract errors before runtime. For regular classes, a use is not required; and, the programmer expects all virtual functions to be defined without further subclassing. A Template class passes along a **`@Concrete`** expectation to its specific instances; So, although a use is necessary, the benefit of a compile-time check for any class type, to avoid a runtime failure, is available (ulam-6). 
 
 #### Function Definitions
 Function definitions have the form:
