@@ -12,6 +12,7 @@ develop branch
 * Recursive template typedef fixes (20230311)
 * Allow local var w same name as a function called (20230320)
 * New keyword '@Concrete' to test classes for abstract errors (20230508)
+* Mangled name of a zero length array indicated by `n11`, for primitives now, as well as classes (20240610)  
 
 
 #### _ulam_, v 5.0.7 
