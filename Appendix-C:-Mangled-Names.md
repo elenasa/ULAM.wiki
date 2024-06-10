@@ -82,6 +82,11 @@ An array of 10 of these 5-bit integers:
 `Ut_210151i`
 
 
+An zero length array of these 5-bit integers, indicated by negative one `n11` (ulam-6):
+
+`Ut_n11151i`
+
+
 Here's a generated immediate (local) variable declaration of this type, Int(5), named 'iarr[10]':
 
 `Ui_Ut_210151i  Ut_4iarr;`
@@ -110,7 +115,7 @@ An array of 2 of these quarks (hint, one digit changed!):
 `Uq_12133Bar10`
 
 
-An array of 0 of these quarks uses a negative one `n11` to distinguish it from its scalar form that uses the zero array size `10`:
+A zero length array of these quarks uses a negative one `n11` to distinguish it from its scalar form that uses the zero arraysize `10`:
 
 `Uq_n11133Bar10`
 
