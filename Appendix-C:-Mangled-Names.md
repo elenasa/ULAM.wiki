@@ -51,7 +51,7 @@ _Ulam_ __mangled__ names are created using the above codes along with the Type n
 
 Briefly,  
 * Leximited numbers include the number of digits in the number followed by the number; for numbers _longer than eight_ digits, the '9' prefix appears; for zero digits, '10' is used.
-* Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, `-3` would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`. 
+* Leximited expanded to handle negative numbers: the letter 'n' precedes its positive Lex formatted value (for example, `-3` would appear as `n13`); Shorthand for the biggest negative number per word size (S32_MIN, S64_MIN) is `n10`.
 * Leximited names include the number of characters in the name followed by the name; for names _longer than eight_ characters, the '9' prefix is used ([[example|https://github.com/elenasa/ULAM/wiki/Appendix-C%3A-Mangled-Names/#mangled-locals-file-scope-names]]).
 
 
@@ -98,7 +98,7 @@ A generated local variable declaration of this type, Int(5) &, named 'myref' :
 
 
 
-##### Mangled Quark and Element Names
+##### Mangled Quark, Element and Transient Class Names
 
 A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013`), with no class parameters represented by the `10` after the mangled name `3Bar`:
 
@@ -108,6 +108,11 @@ A quark, `Uq_`, named 'Bar', that's a scalar (arraysize 0) with bitsize 3 (`1013
 An array of 2 of these quarks (hint, one digit changed!):
 
 `Uq_12133Bar10`
+
+
+An array of 0 of these quarks uses a negative one `n11` to distinguish it from its scalar form that uses the zero array size `10`:
+
+`Uq_n11133Bar10`
 
 
 A quark instance, scalar (arraysize 0), bitsize 3, named 'Bar' with 2 class parameters (note `12` after the mangled name), followed by the types and values of its arguments: scalar, Unsigned(3) with value 5 encoded as `10131u15`; and scalar, Bool(1) with value `true` encoded as `10111b11`:
