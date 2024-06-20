@@ -13,6 +13,7 @@ develop branch
 * Allow local var w same name as a function called (20230320)
 * New keyword '@Concrete' to test classes for abstract errors (20230508)
 * Mangled name of a zero length array indicated by `n11`, for primitives now, as well as classes (20240610)  
+* Extra runtime check of calculated relative position, e.g. used by refs and casts (20240620)
 
 
 #### _ulam_, v 5.0.7 
