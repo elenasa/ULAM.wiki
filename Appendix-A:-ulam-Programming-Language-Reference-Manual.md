@@ -186,7 +186,7 @@ A **model parameter**, indicated by the keyword `parameter` preceding a declared
 
 A **typedef**, indicated by the keyword `typedef` preceding a type and a type identifier, is an _alias_ for a type. A typedef specifier does not reserve storage.
 
-A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A separate context is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope. There is no inheritance, from `UrSelf` or any base class. Typedefs explicitly specified from another class can be used in a locals scope context. [[Preprocessing|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#preprocessing]] directives, such as `load` or `use`, change the filescope of any local defs defined in the specified file, to be the file containing the directive; When loading non-ulam files, local defs can belong to multiple files (ulam-6).
+A **file scope local def**, indicated by the keyword `local` preceding a typedef or a named constant, is defined outside of a class, for the scope of an ulam file (ulam-3). A local def does not reserve storage, may be shadowed in an inner scope, and specified explicitly by a 'local.' prefix. A separate context is generated to [[represent|https://github.com/elenasa/ULAM/wiki/Appendix-C:-Mangled-Names#mangled-locals-file-scope-names]] the constants and typedefs that belong to each file scope. There is no inheritance, from `UrSelf` or any base class. Typedefs explicitly specified from another class can be used in a locals scope context.
 
 
 ### Objects and Lvalues
@@ -904,7 +904,7 @@ A control line of the form
 
 `use Filename;`
 
-causes the replacement of that line by the entire contents of the file, Filename.ulam, assuming it hasn't been seen before. The named file is searched for in a sequence of implementation-dependent places.
+causes the file, Filename.ulam, to be queued for parsing. The named file is searched for in a sequence of implementation-dependent places.
 
 Similarly, a control line of the form
 
@@ -914,9 +914,7 @@ causes the replacement of that line by the entire contents of the file, Filename
 
 `load "NonUlamFilename";`
 
-Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file.
-
-Caution when using/loading ulam files that contain locals filescope definitions (see [[Type Qualifiers|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#type-qualifiers]]). 
+Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file. 
 
 ###### Line Splicing
 ###### Macro Definition and Expansion
