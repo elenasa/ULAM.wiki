@@ -914,7 +914,7 @@ causes the replacement of that line by the entire contents of the file, Filename
 
 `load "NonUlamFilename";`
 
-Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file. For [[local defs|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#type-qualifier]], the file where the `load` appears is its filescope (ulam-6). 
+Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file. For [[local defs|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#type-qualifiers]], the file where the `load` appears is its filescope (ulam-6).
 
 ###### Line Splicing
 ###### Macro Definition and Expansion
