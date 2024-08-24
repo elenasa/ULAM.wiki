@@ -904,7 +904,7 @@ A control line of the form
 
 `use Filename;`
 
-causes the file, Filename.ulam, to be queued for parsing. The named file is searched for in a sequence of implementation-dependent places.
+causes the file, Filename.ulam, to be queued for parsing. The named file is searched for in a sequence of implementation-dependent places. May be useful when multiple classes are defined in a single ulam file, since only one class name matches the file name.
 
 Similarly, a control line of the form
 
@@ -914,7 +914,7 @@ causes the replacement of that line by the entire contents of the file, Filename
 
 `load "NonUlamFilename";`
 
-Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file. 
+Alternatively, a double-quoted filename may be used when the suffix of the file is not `.ulam` to avoid a separate compilation (ulam-3). The `NonUlamFilename` string may include its path and suffix as necessary to fully identify the file. For [[local defs|https://github.com/elenasa/ULAM/wiki/Appendix-A%3A-ulam-Programming-Language-Reference-Manual/#type-qualifier]], the file where the `load` appears is its filescope (ulam-6). 
 
 ###### Line Splicing
 ###### Macro Definition and Expansion
