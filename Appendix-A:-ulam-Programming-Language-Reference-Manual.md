@@ -904,7 +904,7 @@ A control line of the form
 
 `use Filename;`
 
-causes the file, Filename.ulam, to be queued for parsing. The named file is searched for in a sequence of implementation-dependent places. May be useful when multiple classes are defined in a single ulam file, since only one class name matches the file name.
+causes the file, Filename.ulam, to be queued for parsing (ulam-6); previously, it behaved like a `load`. The named file is searched for in a sequence of implementation-dependent places. May be useful when multiple classes are defined in a single ulam file, since only one class name matches the file name.
 
 Similarly, a control line of the form
 
