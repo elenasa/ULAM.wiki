@@ -15,6 +15,7 @@ develop branch
 * Mangled name of a zero length array indicated by `n11`, for primitives now, as well as classes (20240610)  
 * Extra runtime check of calculated relative position, e.g. used by refs and casts (20240620)
 * Preprocessing directives (load/use) on files that contain locals filescope defs (20240822)
+* Insure DM are initialized with constants only, even same name; look for first one in hierarchy (20240928)
 
 #### _ulam_, v 5.0.7 
 6/6/2022
